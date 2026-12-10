@@ -1,0 +1,177 @@
+{
+  "required": [
+    {
+      "name": "Body text on page",
+      "fg": "graphite.900",
+      "bg": "steel.50",
+      "min": 4.5
+    },
+    {
+      "name": "Body text on raised card",
+      "fg": "graphite.900",
+      "bg": "white",
+      "min": 4.5
+    },
+    {
+      "name": "Secondary text on page",
+      "fg": "steel.600",
+      "bg": "steel.50",
+      "min": 4.5
+    },
+    {
+      "name": "Secondary text on raised card",
+      "fg": "steel.600",
+      "bg": "white",
+      "min": 4.5
+    },
+    {
+      "name": "Secondary text on sunken",
+      "fg": "steel.600",
+      "bg": "steel.100",
+      "min": 4.5
+    },
+    {
+      "name": "Text on inverse",
+      "fg": "steel.50",
+      "bg": "graphite.900",
+      "min": 4.5
+    },
+    {
+      "name": "Secondary text on inverse",
+      "fg": "steel.300",
+      "bg": "graphite.900",
+      "min": 4.5
+    },
+    {
+      "name": "Primary button label",
+      "fg": "white",
+      "bg": "graphite.900",
+      "min": 4.5
+    },
+    {
+      "name": "Primary button label hover",
+      "fg": "white",
+      "bg": "graphite.700",
+      "min": 4.5
+    },
+    {
+      "name": "Primary button on dark",
+      "fg": "graphite.900",
+      "bg": "steel.50",
+      "min": 4.5
+    },
+    {
+      "name": "Link / on-text on page",
+      "fg": "firouzeh.700",
+      "bg": "steel.50",
+      "min": 4.5
+    },
+    {
+      "name": "Link / on-text on raised",
+      "fg": "firouzeh.700",
+      "bg": "white",
+      "min": 4.5
+    },
+    {
+      "name": "Link pressed on page",
+      "fg": "firouzeh.800",
+      "bg": "steel.50",
+      "min": 4.5
+    },
+    {
+      "name": "On-text on inverse",
+      "fg": "firouzeh.500",
+      "bg": "graphite.900",
+      "min": 4.5
+    },
+    {
+      "name": "Warning text on page",
+      "fg": "signal.warn",
+      "bg": "steel.50",
+      "min": 4.5
+    },
+    {
+      "name": "Error text on page",
+      "fg": "signal.bad",
+      "bg": "steel.50",
+      "min": 4.5
+    },
+    {
+      "name": "Warning text on raised",
+      "fg": "signal.warn",
+      "bg": "white",
+      "min": 4.5
+    },
+    {
+      "name": "Error text on raised",
+      "fg": "signal.bad",
+      "bg": "white",
+      "min": 4.5
+    },
+    {
+      "name": "On indicator (dot, ring) on page",
+      "fg": "firouzeh.700",
+      "bg": "steel.50",
+      "min": 3.0
+    },
+    {
+      "name": "On indicator on raised",
+      "fg": "firouzeh.700",
+      "bg": "white",
+      "min": 3.0
+    },
+    {
+      "name": "On indicator on inverse",
+      "fg": "firouzeh.500",
+      "bg": "graphite.900",
+      "min": 3.0
+    },
+    {
+      "name": "Focus ring on page",
+      "fg": "firouzeh.700",
+      "bg": "steel.50",
+      "min": 3.0
+    },
+    {
+      "name": "Focus ring on inverse",
+      "fg": "firouzeh.500",
+      "bg": "graphite.900",
+      "min": 3.0
+    },
+    {
+      "name": "Field border on raised",
+      "fg": "steel.500",
+      "bg": "white",
+      "min": 3.0
+    },
+    {
+      "name": "Strong border on page",
+      "fg": "steel.500",
+      "bg": "steel.50",
+      "min": 3.0
+    },
+    {
+      "name": "Heat (flame tip) on inverse",
+      "fg": "ember.500",
+      "bg": "graphite.900",
+      "min": 3.0
+    }
+  ],
+  "forbidden": [
+    {
+      "name": "Bright firouzeh on page",
+      "fg": "firouzeh.500",
+      "bg": "steel.50"
+    },
+    {
+      "name": "Secondary text on brushed steel",
+      "fg": "steel.600",
+      "bg": "steel.300"
+    },
+    {
+      "name": "Ember as text on page",
+      "fg": "ember.500",
+      "bg": "steel.50"
+    }
+  ]
+}

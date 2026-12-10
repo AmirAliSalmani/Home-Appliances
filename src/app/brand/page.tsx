@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Logo, LogoMark } from "@/components/Logo";
+import { Logo, LogoMark } from "@/components/ui/Logo";
 import { pairs, palette } from "@/lib/brand";
 import { contrastRatio, grade } from "@/lib/color";
 import { formatNumber } from "@/lib/persian";

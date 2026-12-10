@@ -11,41 +11,9 @@ def lum(h):
     return .2126*f(c[0]) + .7152*f(c[1]) + .0722*f(c[2])
 def cr(a, b):
     x, y = sorted([lum(a), lum(b)], reverse=True); return (x+.05)/(y+.05)
-# (name, fg, bg, minimum)  4.5 text, 3.0 large text and non-text UI
-P = [
- ("Body text on page", "graphite.900", "steel.50", 4.5),
- ("Body text on raised card", "graphite.900", "white", 4.5),
- ("Secondary text on page", "steel.600", "steel.50", 4.5),
- ("Secondary text on raised card", "steel.600", "white", 4.5),
- ("Secondary text on sunken", "steel.600", "steel.100", 4.5),
- ("Text on inverse", "steel.50", "graphite.900", 4.5),
- ("Secondary text on inverse", "steel.300", "graphite.900", 4.5),
- ("Primary button label", "white", "graphite.900", 4.5),
- ("Primary button label hover", "white", "graphite.700", 4.5),
- ("Primary button on dark", "graphite.900", "steel.50", 4.5),
- ("Link / on-text on page", "firouzeh.700", "steel.50", 4.5),
- ("Link / on-text on raised", "firouzeh.700", "white", 4.5),
- ("Link pressed on page", "firouzeh.800", "steel.50", 4.5),
- ("On-text on inverse", "firouzeh.500", "graphite.900", 4.5),
- ("Warning text on page", "signal.warn", "steel.50", 4.5),
- ("Error text on page", "signal.bad", "steel.50", 4.5),
- ("Warning text on raised", "signal.warn", "white", 4.5),
- ("Error text on raised", "signal.bad", "white", 4.5),
- ("On indicator (dot, ring) on page", "firouzeh.700", "steel.50", 3.0),
- ("On indicator on raised", "firouzeh.700", "white", 3.0),
- ("On indicator on inverse", "firouzeh.500", "graphite.900", 3.0),
- ("Focus ring on page", "firouzeh.700", "steel.50", 3.0),
- ("Focus ring on inverse", "firouzeh.500", "graphite.900", 3.0),
- ("Field border on raised", "steel.500", "white", 3.0),
- ("Strong border on page", "steel.500", "steel.50", 3.0),
- ("Heat (flame tip) on inverse", "ember.500", "graphite.900", 3.0),
-]
-# Pairs that must NEVER be used (documented failures)
-N = [
- ("Bright firouzeh on page", "firouzeh.500", "steel.50"),
- ("Secondary text on brushed steel", "steel.600", "steel.300"),
- ("Ember as text on page", "ember.500", "steel.50"),
-]
+pairs = json.loads((pathlib.Path(__file__).parent / "contrast-pairs.json").read_text())
+P = [(p["name"], p["fg"], p["bg"], p["min"]) for p in pairs["required"]]
+N = [(p["name"], p["fg"], p["bg"]) for p in pairs["forbidden"]]
 rows, bad = [], 0
 for n, f, b, m in P:
     r = cr(get(f), get(b)); ok = r >= m; bad += (not ok)

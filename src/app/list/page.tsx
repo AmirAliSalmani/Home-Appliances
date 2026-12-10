@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { ListView } from "@/components/shop/ListView";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
+import { ListView } from "@/components/features/shop/ListView";
 
 export const metadata: Metadata = {
   title: "فهرست درخواست",

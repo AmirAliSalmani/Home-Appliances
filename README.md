@@ -25,18 +25,22 @@ npm run dev                  # http://localhost:3000
 Checks (also run in CI):
 
 ```bash
-npm run lint
-npm run typecheck
-npm test
+npm run check          # eslint, stylelint, types, unit tests
+npm run tokens:check   # generated CSS tokens match docs/design-system/tokens.json
 npm run build
+npm run test:e2e       # visual, accessibility (axe) and budget tests against the build
+npm run lighthouse     # Lighthouse mobile gates on an indexable build
 ```
+
+The gates and their thresholds are described in `docs/quality-gates.md`.
 
 ## Layout
 
 ```
 src/
   app/          routes: home, products, category/[slug], product/[slug], search, contact, policies/[slug], api/inquiry
-  components/   presentational pieces (cards, header, dimension diagram, forms)
+  components/   ui (small blocks), blocks (sections), scenes (drawn art), features (stateful), see docs/architecture.md
+  styles/       cascade layers, generated design tokens, legacy styles (shrinking)
   lib/
     catalog/    the only place the UI reads products from (swap the source later, see docs/architecture.md)
     persian.ts  normalisation, Persian-aware search key, Toman formatting

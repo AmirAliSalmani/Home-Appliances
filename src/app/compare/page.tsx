@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { ProductVisual } from "@/components/ProductVisual";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
+import { ProductVisual } from "@/components/scenes/ProductVisual";
 import { getProductBySku, type Product } from "@/lib/catalog";
 import { buildCompareRows } from "@/lib/compare";
 import type { RawParams } from "@/lib/listing";

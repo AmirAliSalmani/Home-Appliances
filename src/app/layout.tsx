@@ -1,8 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import { Footer } from "@/components/Footer";
-import { Header } from "@/components/Header";
-import { JsonLd } from "@/components/JsonLd";
-import { ShopProvider } from "@/components/shop/ShopProvider";
+import { Footer } from "@/components/blocks/Footer";
+import { Header } from "@/components/blocks/Header";
+import { JsonLd } from "@/components/ui/JsonLd";
+import { WebVitals } from "@/components/features/vitals/WebVitals";
+import { ShopProvider } from "@/components/features/shop/ShopProvider";
 import { storeJsonLd } from "@/lib/seo";
 import { site } from "@/lib/site";
 import "./globals.css";
@@ -40,6 +41,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Footer />
         </ShopProvider>
         <JsonLd data={storeJsonLd()} />
+        <WebVitals />
       </body>
     </html>
   );

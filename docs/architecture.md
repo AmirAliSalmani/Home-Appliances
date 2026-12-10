@@ -12,6 +12,33 @@
 - **Typed domain model:** `src/lib/catalog/types.ts` is the contract. Tests in `catalog.test.ts` enforce
   unique slugs and SKUs, valid categories and sane prices on whatever data is loaded.
 
+## Code structure (since phase R2)
+
+```
+src/
+  app/                 routes only; each page composes blocks and features
+  components/
+    ui/                small, stateless building blocks (Icon, KnobMark, Price, Breadcrumbs ...)
+    blocks/            page sections (Header, Footer, ProductCard, ProductListing, InquiryForm)
+    scenes/            drawn scenes and illustrations (hero kitchen, product illustrations, dimension diagrams)
+    features/          behaviour with state: shop (list, compare), fit, search, vitals, design
+  lib/                 pure logic with tests: catalog, search, fit, motion, contrast, tokens, vitals
+  styles/              reset, generated tokens, fonts, base, utilities, legacy (the old site, shrinking)
+docs/design-system/    tokens.json (single source), contrast, icons, logo, board
+e2e/                   Playwright: visual, accessibility, budgets
+```
+
+Rule of thumb: `ui` never imports from `blocks`, `blocks` never from `app`; `features` own their state and are the only place that uses client-side stores.
+
+## Styles (since phase R2)
+
+- Cascade layers, lowest to highest: `reset, tokens, legacy, base, components, utilities` (declared in `src/app/globals.css`).
+- `legacy` is the old stylesheet, kept verbatim so no page changed. It only shrinks as pages are rebuilt (phase R3 onward); when it is empty the file is deleted.
+- Tokens: `docs/design-system/tokens.json` is the source. `npm run tokens` generates `src/styles/tokens.css` (`--ds-*` variables). A test fails if they differ.
+- New components import a co-located CSS file whose rules sit in `@layer components`, use `ds-` prefixed BEM-style classes, tokens only and logical properties only. Stylelint enforces this (`.stylelintrc.json`).
+- New element defaults are scoped to `.ds` until the page they belong to is migrated, then the scope is removed.
+- Motion: durations are tokens and collapse to 1 ms under `prefers-reduced-motion`. In code use `useMotionAllowed()` (`src/lib/use-motion-allowed.ts`) before starting decorative motion.
+
 ## Decisions
 
 | Decision | Why |
@@ -34,6 +61,8 @@
 | `/contact` | Store details and inquiry form (accepts `?sku=&name=` to prefill) |
 | `/policies/[slug]` | Shipping, returns, warranty (draft text, needs review) |
 | `/api/inquiry` | Validates and stores an inquiry; honeypot and in-memory rate limit |
+| `/api/vitals` | Receives real-user Core Web Vitals (our server only) |
+| `/design` | Private design-system reference (noindex, not in the sitemap) |
 
 ## Phase 2 (when there is revenue)
 

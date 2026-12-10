@@ -1,0 +1,6 @@
+/* Layer: reset. Deliberately tiny: the legacy layer still carries the old site's own base rules. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}

@@ -28,3 +28,24 @@ describe("validateInquiry", () => {
     expect(r.ok && r.spam).toBe(true);
   });
 });
+
+describe("validateInquiry with a product list", () => {
+  const items = [{ sku: "SNK-1201", name: "سینک", qty: 2 }];
+  it("accepts a list without a free-text message", () => {
+    const r = validateInquiry({ name: "علی", phone: "09121234567", items });
+    expect(r.ok).toBe(true);
+    if (r.ok) expect(r.value.items).toEqual(items);
+  });
+  it("still requires a message when there are no items", () => {
+    expect(validateInquiry({ name: "علی", phone: "09121234567", message: "" }).ok).toBe(false);
+  });
+  it("rejects bad quantities and oversized lists", () => {
+    expect(validateInquiry({ name: "علی", phone: "09121234567", items: [{ sku: "A", name: "x", qty: 0 }] }).ok).toBe(false);
+    expect(validateInquiry({ name: "علی", phone: "09121234567", items: [{ sku: "A", name: "x", qty: 1.5 }] }).ok).toBe(false);
+    const many = Array.from({ length: 31 }, (_, i) => ({ sku: `S${i}`, name: "x", qty: 1 }));
+    expect(validateInquiry({ name: "علی", phone: "09121234567", items: many }).ok).toBe(false);
+  });
+  it("rejects items of the wrong shape", () => {
+    expect(validateInquiry({ name: "علی", phone: "09121234567", items: [{ sku: 5, name: "x", qty: 1 }] }).ok).toBe(false);
+  });
+});

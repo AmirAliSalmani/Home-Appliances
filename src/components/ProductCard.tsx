@@ -4,6 +4,8 @@ import { formatNumber } from "@/lib/persian";
 import { AvailabilityBadge } from "./Availability";
 import { Price } from "./Price";
 import { ProductVisual } from "./ProductVisual";
+import { AddToListButton } from "./shop/AddToListButton";
+import { CompareToggle } from "./shop/CompareToggle";
 
 export function ProductCard({ product }: { product: Product }) {
   const d = product.dimensions;
@@ -25,6 +27,10 @@ export function ProductCard({ product }: { product: Product }) {
           </div>
         </div>
       </Link>
+      <div className="card__actions">
+        <AddToListButton sku={product.sku} slug={product.slug} name={product.name} variant="ghost" compact />
+        <CompareToggle sku={product.sku} name={product.name} />
+      </div>
     </article>
   );
 }

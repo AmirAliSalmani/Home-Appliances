@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { JsonLd } from "@/components/JsonLd";
+import { ShopProvider } from "@/components/shop/ShopProvider";
 import { storeJsonLd } from "@/lib/seo";
 import { site } from "@/lib/site";
 import "./globals.css";
@@ -32,9 +33,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a href="#content" className="skip">
           پرش به محتوا
         </a>
-        <Header />
-        <main id="content">{children}</main>
-        <Footer />
+        <ShopProvider>
+          <Header />
+          <main id="content">{children}</main>
+          <Footer />
+        </ShopProvider>
         <JsonLd data={storeJsonLd()} />
       </body>
     </html>

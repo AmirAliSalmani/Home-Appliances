@@ -8,6 +8,9 @@ import { JsonLd } from "@/components/JsonLd";
 import { Price } from "@/components/Price";
 import { ProductCard } from "@/components/ProductCard";
 import { ProductVisual } from "@/components/ProductVisual";
+import { AddToListButton } from "@/components/shop/AddToListButton";
+import { CompareToggle } from "@/components/shop/CompareToggle";
+import { FitChecker } from "@/components/shop/FitChecker";
 import { getCategory, getProduct, listAllProducts, relatedProducts } from "@/lib/catalog";
 import { formatNumber } from "@/lib/persian";
 import { breadcrumbJsonLd, productJsonLd } from "@/lib/seo";
@@ -76,12 +79,16 @@ export default async function ProductPage({ params }: Props) {
               <AvailabilityBadge value={product.availability} />
             </div>
             <div className="buybox__cta">
-              <Link href={`/contact?sku=${encodeURIComponent(product.sku)}&name=${encodeURIComponent(product.name)}`} className="btn btn--primary">
-                درخواست قیمت و مشاوره
+              <AddToListButton sku={product.sku} slug={product.slug} name={product.name} />
+              <Link href={`/contact?sku=${encodeURIComponent(product.sku)}&name=${encodeURIComponent(product.name)}`} className="btn btn--ghost">
+                درخواست مشاوره
               </Link>
               <a href={`tel:${site.contact.phoneHref}`} className="btn btn--ghost">
                 تماس تلفنی
               </a>
+            </div>
+            <div className="buybox__extra">
+              <CompareToggle sku={product.sku} name={product.name} />
             </div>
             <p className="buybox__note">
               ارسال به سراسر کشور توسط فروشگاه. <Link href="/policies/shipping">ارسال و تحویل</Link> ·{" "}
@@ -107,6 +114,8 @@ export default async function ProductPage({ params }: Props) {
           )}
         </div>
       </div>
+
+      {d && <FitChecker dimensions={d} categorySlug={product.categorySlug} />}
 
       <section className="pdp__details" aria-labelledby="specs">
         <h2 id="specs">مشخصات فنی</h2>
@@ -144,6 +153,17 @@ export default async function ProductPage({ params }: Props) {
           </div>
         </section>
       )}
+
+      <div className="buybar">
+        <div className="buybar__price">
+          <Price amount={product.priceToman} />
+          <AvailabilityBadge value={product.availability} />
+        </div>
+        <AddToListButton sku={product.sku} slug={product.slug} name={product.name} compact showLink={false} />
+        <a href={`tel:${site.contact.phoneHref}`} className="btn btn--ghost btn--sm" aria-label="تماس تلفنی با فروشگاه">
+          تماس
+        </a>
+      </div>
 
       <JsonLd data={[productJsonLd(product, category?.name ?? ""), breadcrumbJsonLd(crumbs)]} />
     </div>

@@ -31,6 +31,10 @@ export function getProduct(slug: string): Product | undefined {
   return source.products().find((p) => p.slug === slug);
 }
 
+export function getProductBySku(sku: string): Product | undefined {
+  return source.products().find((p) => p.sku === sku);
+}
+
 export function listAllProducts(): Product[] {
   return source.products();
 }

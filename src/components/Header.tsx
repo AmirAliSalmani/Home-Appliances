@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { listCategories } from "@/lib/catalog";
 import { site } from "@/lib/site";
+import { SearchBox } from "./SearchBox";
+import { ListLink } from "./shop/ListLink";
 
 export function Header() {
   const categories = listCategories();
@@ -19,7 +21,7 @@ export function Header() {
 
         <nav className="nav" aria-label="منوی اصلی">
           <Link href="/products">همه محصولات</Link>
-          {categories.slice(0, 4).map((c) => (
+          {categories.slice(0, 3).map((c) => (
             <Link key={c.slug} href={`/category/${c.slug}`}>
               {c.name}
             </Link>
@@ -27,13 +29,9 @@ export function Header() {
           <Link href="/contact">تماس و نشانی</Link>
         </nav>
 
-        <form action="/search" role="search" className="search">
-          <label htmlFor="q" className="sr-only">
-            جستجوی محصول
-          </label>
-          <input id="q" name="q" type="search" placeholder="جستجو: سینک، هود، لولا…" autoComplete="off" />
-          <button type="submit">جستجو</button>
-        </form>
+        <SearchBox />
+
+        <ListLink />
 
         <details className="menu">
           <summary>منو</summary>

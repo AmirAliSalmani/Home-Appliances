@@ -1,8 +1,8 @@
 import Image from "next/image";
 import type { Product } from "@/lib/catalog";
-import { CategoryIcon } from "./CategoryIcon";
+import { ProductIllustration } from "./ProductIllustration";
 
-/** Shows the main product photo, or a neutral drawn placeholder until real photos exist. */
+/** Shows the main product photo, or a clearly labelled drawn sample until real photography exists. */
 export function ProductVisual({ product, priority = false, sizes }: { product: Product; priority?: boolean; sizes?: string }) {
   const src = product.images[0];
   if (src) {
@@ -13,8 +13,9 @@ export function ProductVisual({ product, priority = false, sizes }: { product: P
     );
   }
   return (
-    <div className="visual visual--placeholder" role="img" aria-label={`تصویر ${product.name} به‌زودی`}>
-      <CategoryIcon slug={product.categorySlug} size={56} />
+    <div className="visual visual--placeholder" role="img" aria-label={`تصویر نمونه‌ی ${product.name}`}>
+      <ProductIllustration product={product} />
+      <span className="visual__tag">تصویر نمونه</span>
     </div>
   );
 }

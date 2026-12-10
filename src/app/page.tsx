@@ -21,6 +21,11 @@ export default function HomePage() {
               سینک، هود، فر، اجاق، شیرآلات، یراق‌آلات و ورق MDF. ابعاد دقیق هر کالا را ببینید، با کابینت‌تان مقایسه کنید و
               پیش از خرید با ما مشورت کنید.
             </p>
+            <ul className="herochips" aria-label="مزیت‌ها">
+              <li>{formatNumber(site.yearsInBusiness)} سال سابقه</li>
+              <li>ارسال به سراسر کشور</li>
+              <li>ابعاد دقیق همه‌ی کالاها</li>
+            </ul>
             <div className="hero__cta">
               <Link href="/products" className="btn btn--primary">
                 مشاهده محصولات
@@ -79,10 +84,36 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="section" aria-labelledby="feat">
+      <section className="section" aria-labelledby="how">
         <div className="wrap">
           <header className="section__head">
             <span className="section__no">۰۳</span>
+            <h2 id="how">چطور سفارش می‌دهید؟</h2>
+          </header>
+          <ol className="steps">
+            <li>
+              <span className="steps__no" aria-hidden="true">۱</span>
+              <h3>محصولات را انتخاب کنید</h3>
+              <p>کالاها را به فهرست درخواست اضافه کنید یا مستقیم با ما تماس بگیرید. اندازه‌ی کابینت را با ابزار «جا می‌شود؟» بسنجید.</p>
+            </li>
+            <li>
+              <span className="steps__no" aria-hidden="true">۲</span>
+              <h3>قیمت و موجودی را تأیید می‌کنیم</h3>
+              <p>کارشناس فروشگاه با شما تماس می‌گیرد، مشاوره می‌دهد و قیمت نهایی و موجودی را اعلام می‌کند.</p>
+            </li>
+            <li>
+              <span className="steps__no" aria-hidden="true">۳</span>
+              <h3>ارسال به سراسر کشور</h3>
+              <p>پس از هماهنگی، سفارش توسط خود فروشگاه به دست شما می‌رسد.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section className="section" aria-labelledby="feat">
+        <div className="wrap">
+          <header className="section__head">
+            <span className="section__no">۰۴</span>
             <h2 id="feat">محصولات موجود</h2>
             <Link href="/products" className="section__more">
               مشاهده همه
@@ -93,6 +124,56 @@ export default function HomePage() {
               <ProductCard key={p.slug} product={p} />
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="band band--paper" aria-labelledby="about">
+        <div className="wrap about">
+          <div>
+            <header className="section__head">
+              <span className="section__no">۰۵</span>
+              <h2 id="about">درباره‌ی فروشگاه</h2>
+            </header>
+            {/* TODO(client): replace with the shop's own story and real photos. */}
+            <p className="lead">
+              بیش از {formatNumber(site.yearsInBusiness)} سال است که سینک، هود، فر، اجاق، شیرآلات، یراق‌آلات و ورق MDF می‌فروشیم.
+              اینجا همان تجربه را ساده‌تر در اختیار شما می‌گذاریم: ابعاد دقیق، مشاوره‌ی کارشناس و ارسال به سراسر کشور.
+            </p>
+            <Link href="/contact" className="btn btn--ghost">
+              نشانی و تماس
+            </Link>
+          </div>
+          <ul className="photos" aria-label="تصاویر نمونه از فروشگاه">
+            <li className="photo photo--a"><span>عکس فروشگاه (نمونه)</span></li>
+            <li className="photo photo--b"><span>عکس انبار (نمونه)</span></li>
+            <li className="photo photo--c"><span>عکس ارسال (نمونه)</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <section className="section" aria-labelledby="faq">
+        <div className="wrap faq">
+          <header className="section__head">
+            <span className="section__no">۰۶</span>
+            <h2 id="faq">پرسش‌های متداول</h2>
+          </header>
+          {/* TODO(client): confirm each answer matches how the shop works. */}
+          <details>
+            <summary>آیا قیمت‌ها نهایی هستند؟</summary>
+            <p>قیمت‌ها راهنما هستند. قیمت نهایی و موجودی هنگام هماهنگی با کارشناس فروشگاه تأیید می‌شود.</p>
+          </details>
+          <details>
+            <summary>پرداخت چطور انجام می‌شود؟</summary>
+            <p>فعلاً سفارش پس از هماهنگی با فروشگاه ثبت می‌شود. پرداخت آنلاین در مرحله‌ی بعد به سایت اضافه می‌شود.</p>
+          </details>
+          <details>
+            <summary>ارسال به شهر من انجام می‌شود؟</summary>
+            <p>ارسال به سراسر کشور انجام می‌شود. هزینه و زمان ارسال بر اساس مقصد، وزن و حجم کالا اعلام می‌شود.</p>
+          </details>
+          <details>
+            <summary>اگر اندازه‌ی کابینت‌ام را دقیق نمی‌دانم؟</summary>
+            <p>در صفحه‌ی سینک و فر، ابزار «جا می‌شود؟» اندازه‌ها را مقایسه می‌کند. همچنین می‌توانید با کارشناس فروشگاه تماس بگیرید.</p>
+          </details>
         </div>
       </section>
 

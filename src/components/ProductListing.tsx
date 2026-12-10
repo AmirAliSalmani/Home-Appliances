@@ -4,6 +4,7 @@ import { buildHref, PAGE_SIZE, SORT_LABELS } from "@/lib/listing";
 import { formatNumber } from "@/lib/persian";
 import { availabilityLabels } from "./Availability";
 import { ProductCard } from "./ProductCard";
+import { CompareBar } from "./shop/CompareBar";
 
 interface Props {
   basePath: string;
@@ -81,6 +82,7 @@ export function ProductListing({ basePath, query, keep = {} }: Props) {
           </nav>
         )}
       </div>
+      <CompareBar />
     </div>
   );
 }

@@ -11,6 +11,12 @@ How to read it:
 - **Size**: `S` = a small task, `M` = about a day of focused work, `L` = several days. These are relative, not calendar promises.
 - A phase is finished only when its **exit check** passes.
 
+## Progress log
+
+- **Built so far in phase 1:** motion tokens and reduced-motion handling, scroll reveals, press feedback, the self-drawing hero with category hotspots, drawn sample product illustrations (clearly labelled as samples), the "will it fit?" checker for sinks and ovens, the request list (quote basket) with API support, product compare, live search suggestions, a sticky mobile buy bar, and new home sections (how ordering works, about, FAQ).
+- **Sample data in use** (replace with the client's data): shop name, tagline, phone, address, hours, products, photos, the about text, FAQ answers and policy text. Each is marked `TODO(client)` in the code or documented in `docs/content-todo.md`.
+- **Next up:** the rest of 1B (component library and a `/design` page), 1C (gallery with real photos, home carousel, mobile filter drawer), the MDF estimator (1D.4) and the importer (1E).
+
 ---
 
 ## 0. Principles that apply to every step
@@ -118,7 +124,7 @@ Goal: turn the current visual start into a complete, consistent, beautiful syste
 - [ ] 1B.4 (C, S) Type scale and rhythm: headings, body, captions, numerals, price style. Check long product names wrap well.
 - [ ] 1B.5 (C, M) Icon set: consistent 2 px line icons for categories, features (weight, size, warranty, installation, delivery, phone), and UI.
 - [ ] 1B.6 (C, S) Spacing, radius and border tokens written down in one place.
-- [ ] 1B.7 (C, S) Motion tokens: durations, easings, distances; one file, used everywhere.
+- [x] 1B.7 (C, S) Motion tokens: durations, easings, distances; one file, used everywhere.
 
 ### Component library
 
@@ -132,12 +138,12 @@ Goal: turn the current visual start into a complete, consistent, beautiful syste
 
 ### Motion layer (all progressive enhancement)
 
-- [ ] 1B.15 (C, M) Global reduced-motion handling and a single helper so no component forgets it.
-- [ ] 1B.16 (C, M) Scroll reveal for sections and card grids using CSS scroll-driven animations, with a no-motion fallback. Staggered, subtle (small upward move plus fade).
+- [x] 1B.15 (C, M) Global reduced-motion handling and a single helper so no component forgets it.
+- [x] 1B.16 (C, M) Scroll reveal for sections and card grids using CSS scroll-driven animations, with a no-motion fallback. Staggered, subtle (small upward move plus fade).
 - [ ] 1B.17 (C, M) Page transitions with the browser's view-transition feature where available (shared element for product image from card to product page). Plain navigation elsewhere.
-- [ ] 1B.18 (C, S) Button and link feedback: press scale, underline draw, arrow nudge.
-- [ ] 1B.19 (C, M) Line-drawing utility: SVG stroke drawing on enter or hover, reusable for icons, hero and dimension lines.
-- [ ] 1B.20 (C, S) Sticky header behaviour: compact on scroll down, returns on scroll up.
+- [x] 1B.18 (C, S) Button and link feedback: press scale, underline draw, arrow nudge.
+- [x] 1B.19 (C, M) Line-drawing utility: SVG stroke drawing on enter or hover, reusable for icons, hero and dimension lines.
+- [ ] 1B.20 (C, S) Sticky header behaviour: compact on scroll down, returns on scroll up. _(partly done: a soft shadow under the header appears on scroll; compact-on-scroll not built)_
 - [ ] 1B.21 (C, S) Check no animation causes layout shift or long tasks (performance trace on a throttled run).
 
 **Exit check:** `/design` page covers all components; contrast, keyboard and reduced-motion checks pass; motion adds no layout shift.
@@ -150,10 +156,10 @@ Each page gets design, copy, states, and interaction. Order is by importance to 
 
 ### Product page (most important)
 
-- [ ] 1C.1 (C, L) Gallery: swipe on mobile, thumbnails on desktop, zoom on tap or hover, keyboard navigation, loads the first image eagerly and the rest lazily.
-- [ ] 1C.2 (C, M) Sticky buy box on desktop; sticky bottom bar on mobile with price and "request quote" and "call".
+- [ ] 1C.1 (C, L) Gallery: swipe on mobile, thumbnails on desktop, zoom on tap or hover, keyboard navigation, loads the first image eagerly and the rest lazily. _(not started: gallery needs real photos; drawn sample illustrations are in place)_
+- [ ] 1C.2 (C, M) Sticky buy box on desktop; sticky bottom bar on mobile with price and "request quote" and "call". _(partly done: sticky bottom bar on mobile is built; sticky desktop buy box is not)_
 - [ ] 1C.3 (C, M) Interactive dimension diagram: hover or tap a dimension to highlight it; shows front, side and top views for bulky goods.
-- [ ] 1C.4 (C, L) "Will it fit?" checker: the customer types their cabinet width, depth and height (or opening size); the diagram overlays a cabinet and animates to show fit, a tight fit, or too big, with the numbers.
+- [x] 1C.4 (C, L) "Will it fit?" checker: the customer types their cabinet width, depth and height (or opening size); the diagram overlays a cabinet and animates to show fit, a tight fit, or too big, with the numbers.
 - [ ] 1C.5 (C, M) Spec table with grouped sections, copy-code button for the SKU, print-friendly layout.
 - [ ] 1C.6 (C, S) Delivery and installation notes block, written from phase 1A answers.
 - [ ] 1C.7 (C, S) "Often bought together" (for example sink with faucet; hood with cooktop), set manually by the shop in the data.
@@ -162,10 +168,10 @@ Each page gets design, copy, states, and interaction. Order is by importance to 
 
 ### Home page
 
-- [ ] 1C.10 (C, L) Hero: the kitchen elevation draws itself once on load (about 1 second), dimension lines follow; hotspots on the hood, sink, cooktop and cabinets link to categories. Static version for reduced motion.
+- [x] 1C.10 (C, L) Hero: the kitchen elevation draws itself once on load (about 1 second), dimension lines follow; hotspots on the hood, sink, cooktop and cabinets link to categories. Static version for reduced motion.
 - [ ] 1C.11 (C, M) Category section with line icons that draw on hover and a fill sweep.
 - [ ] 1C.12 (C, M) Trust strip with real facts only: years in business, brands, delivery coverage.
-- [ ] 1C.13 (C, M) "Our story" section with real photos of the shop and team.
+- [ ] 1C.13 (C, M) "Our story" section with real photos of the shop and team. _(placeholder section with sample photo frames; needs the real story and photos)_
 - [ ] 1C.14 (C, M) Featured products carousel with swipe, arrows and keyboard support, no autoplay.
 - [ ] 1C.15 (C, S) "Visit the shop" block with address, hours, map links.
 
@@ -173,7 +179,7 @@ Each page gets design, copy, states, and interaction. Order is by importance to 
 
 - [ ] 1C.16 (C, M) Filters that apply instantly without a full reload, with animated re-ordering of cards; still work as plain links without JavaScript.
 - [ ] 1C.17 (C, M) Category-specific filters: sinks (size, bowls, mounting, material), hoods (width, type, suction), ovens (capacity, type), cooktops (burners, surface), faucets (type, finish), hardware (type, size, load), MDF (thickness, finish, size).
-- [ ] 1C.18 (C, M) Live search suggestions with keyboard navigation, grouped by category and product, using the Persian-aware search.
+- [x] 1C.18 (C, M) Live search suggestions with keyboard navigation, grouped by category and product, using the Persian-aware search.
 - [ ] 1C.19 (C, S) Active-filter chips, clear all, result count that updates politely for screen readers.
 - [ ] 1C.20 (C, S) Mobile filter drawer.
 
@@ -195,9 +201,9 @@ Each page gets design, copy, states, and interaction. Order is by importance to 
 
 These are the features that make this site different from a plain catalog, and they work without payment.
 
-- [ ] 1D.1 (C, L) **Request list (quote basket):** the customer adds products to a list from any page; the list is saved in the browser; one form sends the whole list to the shop as a single inquiry. Animated add-to-list feedback and a header counter.
-- [ ] 1D.2 (C, M) Extend the inquiry API and storage to accept a list of items with quantities and validate it. Add tests.
-- [ ] 1D.3 (C, M) **Compare:** pick up to three products in a category and see a side-by-side table that highlights differences. Sticky first column on mobile.
+- [x] 1D.1 (C, L) **Request list (quote basket):** the customer adds products to a list from any page; the list is saved in the browser; one form sends the whole list to the shop as a single inquiry. Animated add-to-list feedback and a header counter.
+- [x] 1D.2 (C, M) Extend the inquiry API and storage to accept a list of items with quantities and validate it. Add tests.
+- [x] 1D.3 (C, M) **Compare:** pick up to three products in a category and see a side-by-side table that highlights differences. Sticky first column on mobile.
 - [ ] 1D.4 (C, L) **MDF and sheet estimator:** the customer enters the cabinet run (or pieces and sizes) and gets an approximate number of sheets with a waste factor, clearly labelled as an estimate to confirm with the shop.
 - [ ] 1D.5 (C, M) **Hood and cooktop helper:** pick the cooktop width and the kitchen size to get a suitable hood width and suction range, with the reasoning shown. Content must be reviewed by the shop.
 - [ ] 1D.6 (C, S) "Call me back" quick form with a time-of-day choice.

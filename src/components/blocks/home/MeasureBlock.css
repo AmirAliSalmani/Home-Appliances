@@ -1,0 +1,10 @@
+@layer components {
+  .ds-measure { background: var(--ds-surface-sunken); }
+  .ds-measure__grid { display: grid; gap: var(--ds-space-6); align-items: start; }
+  .ds-measure .ds-section__title { margin-block-end: var(--ds-space-4); }
+  .ds-measure__lead { max-inline-size: var(--ds-measure-narrow); margin: 0; color: var(--ds-text-secondary); font-size: var(--ds-text-lead-size); line-height: var(--ds-text-lead-line); }
+
+  @media (width >= 64rem) {
+    .ds-measure__grid { grid-template-columns: 1fr 1fr; gap: var(--ds-space-8); }
+  }
+}

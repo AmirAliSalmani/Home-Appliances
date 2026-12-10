@@ -14,6 +14,10 @@
       box-shadow var(--ds-dur-state) var(--ds-ease-out);
   }
 
+  .ds-tile--lead { align-content: end; background: var(--ds-surface-sunken); }
+
+  .ds-tile--lead .ds-tile__name { font-size: var(--ds-text-title-l-size); line-height: var(--ds-text-title-l-line); }
+
   .ds-tile__icon { margin-block-end: var(--ds-space-3); }
 
   /* The "on" hook: reach for the tile and the appliance lights. */

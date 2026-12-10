@@ -1,6 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import { Footer } from "@/components/legacy/blocks/Footer";
-import { Header } from "@/components/legacy/blocks/Header";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { WebVitals } from "@/components/features/vitals/WebVitals";
 import { ShopProvider } from "@/components/features/shop/ShopProvider";
@@ -27,18 +25,9 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="fa" dir="rtl">
-      <head>
-        <link rel="preload" href="/fonts/Vazirmatn-Variable.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
-        <link rel="preload" href="/fonts/Lalezar-Arabic.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
-      </head>
       <body>
-        <a href="#content" className="skip">
-          پرش به محتوا
-        </a>
         <ShopProvider>
-          <Header />
-          <main id="content">{children}</main>
-          <Footer />
+          {children}
         </ShopProvider>
         <JsonLd data={storeJsonLd()} />
         <WebVitals />

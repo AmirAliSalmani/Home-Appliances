@@ -34,7 +34,8 @@
   .ds-hero__scene { min-inline-size: 0; }
 
   @media (width >= 64rem) {
-    .ds-hero { padding-block: var(--ds-space-9); }
+    /* The header is transparent over the hero on large screens, so the hero slides up behind it. */
+    .ds-hero { padding-block: calc(4.5rem + var(--ds-space-7)) var(--ds-space-9); margin-block-start: -4.5rem; }
     .ds-hero__grid { grid-template-columns: 5fr 6fr; gap: var(--ds-space-8); }
     .ds-hero .ds-kitchen__stage { aspect-ratio: 9 / 7; }
   }

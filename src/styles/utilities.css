@@ -15,3 +15,18 @@
   inline-size: min(var(--ds-layout-max), 100% - 2 * var(--ds-layout-gutter));
   margin-inline: auto;
 }
+
+/* The skip link: out of sight until it receives keyboard focus. */
+.ds-skip {
+  position: absolute;
+  inset-block-start: -4rem;
+  inset-inline-start: var(--ds-space-4);
+  z-index: 100;
+  padding: var(--ds-space-3) var(--ds-space-4);
+  color: var(--ds-action-primary-text);
+  font-weight: 500;
+  background: var(--ds-action-primary-bg);
+  border-radius: var(--ds-radius-field);
+}
+
+.ds-skip:focus { inset-block-start: var(--ds-space-2); }

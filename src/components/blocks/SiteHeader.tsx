@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { Dialog } from "@/components/ui/Dialog";
 import "./SiteHeader.css";
@@ -11,10 +12,12 @@ export type NavItem = { label: string; href: string; children?: NavLeaf[] };
 type Props = {
   brand: ReactNode;
   items: NavItem[];
-  /** Search and the saved list. Rendered in the bar on desktop and under the menu on mobile. */
+  /** The search field. Sits in the bar on desktop and on its own row under the bar on phones. */
+  search?: ReactNode;
+  /** Small icon-sized actions such as the saved list. Always in the bar. */
   actions?: ReactNode;
-  /** Sits transparent on top of a dark hero until the page scrolls, then becomes solid. */
-  overHero?: boolean;
+  /** Paths whose first section is a dark hero: there the header sits transparent on top until the page scrolls, then becomes solid. */
+  overHeroOnPaths?: string[];
   /** Text of the mobile menu button. */
   menuLabel?: string;
   /** Accessible name of the main navigation. Give it a distinct name if two navigations ever share a page. */
@@ -25,13 +28,15 @@ type Props = {
  * The site header. Compacts once the page scrolls (an IntersectionObserver on a sentinel, so there is no scroll handler),
  * opens category menus as buttons (never hover-only), and uses a drawer on small screens.
  */
-export function SiteHeader({ brand, items, actions, overHero = false, menuLabel = "منو", navLabel = "منوی اصلی" }: Props) {
+export function SiteHeader({ brand, items, search, actions, overHeroOnPaths = [], menuLabel = "منو", navLabel = "منوی اصلی" }: Props) {
   const sentinel = useRef<HTMLDivElement>(null);
   const bar = useRef<HTMLElement>(null);
   const [compact, setCompact] = useState(false);
   const [openId, setOpenId] = useState<string | null>(null);
   const [drawer, setDrawer] = useState(false);
   const base = useId();
+  const pathname = usePathname();
+  const overHero = overHeroOnPaths.includes(pathname);
 
   useEffect(() => {
     const el = sentinel.current;
@@ -118,6 +123,8 @@ export function SiteHeader({ brand, items, actions, overHero = false, menuLabel 
             </ul>
           </nav>
 
+          {search && <div className="ds-header__search">{search}</div>}
+
           <div className="ds-header__actions">{actions}</div>
 
           <button type="button" className="ds-header__menu-button" onClick={() => setDrawer(true)} aria-haspopup="dialog">
@@ -152,7 +159,6 @@ export function SiteHeader({ brand, items, actions, overHero = false, menuLabel 
             ))}
           </ul>
         </nav>
-        {actions && <div className="ds-mobile-nav__actions">{actions}</div>}
       </Dialog>
     </>
   );

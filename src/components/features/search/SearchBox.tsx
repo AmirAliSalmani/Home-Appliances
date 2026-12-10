@@ -3,11 +3,12 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import type { Suggestion } from "@/lib/suggest";
+import "./SearchBox.css";
 
 /**
  * Search with live suggestions (ARIA combobox). Works as a normal GET form when scripting is off.
  */
-export function SearchBox() {
+export function SearchBox({ ds = false }: { ds?: boolean } = {}) {
   const router = useRouter();
   const listId = useId();
   const [value, setValue] = useState("");
@@ -70,8 +71,8 @@ export function SearchBox() {
   const expanded = open && items.length > 0;
 
   return (
-    <form action="/search" role="search" className="search" ref={box} autoComplete="off">
-      <label htmlFor="q" className="sr-only">جستجوی محصول</label>
+    <form action="/search" role="search" className={ds ? "ds-search" : "search"} ref={box} autoComplete="off">
+      <label htmlFor="q" className="sr-only ds-visually-hidden">جستجوی محصول</label>
       <input
         id="q"
         name="q"
@@ -88,7 +89,7 @@ export function SearchBox() {
         aria-activedescendant={active >= 0 ? `${listId}-${active}` : undefined}
       />
       <button type="submit">جستجو</button>
-      <ul id={listId} role="listbox" className="suggest" hidden={!expanded}>
+      <ul id={listId} role="listbox" className={ds ? "ds-search__list" : "suggest"} hidden={!expanded}>
         {items.map((s, i) => (
           <li key={s.href} id={`${listId}-${i}`} role="option" aria-selected={i === active}>
             <a href={s.href} onClick={() => setOpen(false)} tabIndex={-1}>

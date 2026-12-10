@@ -1,0 +1,14 @@
+@layer components {
+  .ds-demobar {
+    padding-block: var(--ds-space-2);
+    padding-inline: var(--ds-space-4);
+    color: var(--ds-text-on-inverse);
+    font-size: var(--ds-text-caption-size);
+    text-align: center;
+    background: var(--ds-color-graphite-900);
+  }
+
+  .ds-demobar p { margin: 0; }
+
+  .ds-site-brand { display: inline-flex; color: inherit; }
+}

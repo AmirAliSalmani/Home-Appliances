@@ -1,0 +1,74 @@
+@layer components {
+  .ds-search {
+    position: relative;
+    display: flex;
+    min-inline-size: 0;
+    color: var(--ds-text-primary);
+  }
+
+  .ds-search input {
+    flex: 1;
+    min-inline-size: 0;
+    min-block-size: 2.75rem;
+    padding-inline: var(--ds-space-4);
+    color: inherit;
+    font: inherit;
+    background: var(--ds-surface-raised);
+    border: var(--ds-border-strong) solid var(--ds-color-steel-500);
+    border-inline-end: 0;
+    border-radius: var(--ds-radius-knob) 0 0 var(--ds-radius-knob);
+  }
+
+  :dir(rtl) .ds-search input { border-radius: 0 var(--ds-radius-knob) var(--ds-radius-knob) 0; }
+
+  .ds-search input::placeholder { color: var(--ds-text-secondary); opacity: 1; }
+
+  .ds-search button {
+    min-block-size: 2.75rem;
+    padding-inline: var(--ds-space-4);
+    color: var(--ds-action-primary-text);
+    font: inherit;
+    font-weight: 500;
+    background: var(--ds-action-primary-bg);
+    border: 0;
+    border-radius: 0 var(--ds-radius-knob) var(--ds-radius-knob) 0;
+    cursor: pointer;
+  }
+
+  :dir(rtl) .ds-search button { border-radius: var(--ds-radius-knob) 0 0 var(--ds-radius-knob); }
+
+  .ds-search button:is(:hover, [data-ds-state="hover"]) { background: var(--ds-action-primary-bg-hover); }
+
+  .ds-search__list {
+    position: absolute;
+    inset-block-start: calc(100% + var(--ds-space-1));
+    inset-inline: 0;
+    z-index: 50;
+    padding: var(--ds-space-1);
+    margin: 0;
+    list-style: none;
+    background: var(--ds-surface-raised);
+    border: var(--ds-border-default) solid var(--ds-color-steel-300);
+    border-radius: var(--ds-radius-panel);
+    box-shadow: var(--ds-elevation-overlay);
+  }
+
+  .ds-search__list[hidden] { display: none; }
+
+  .ds-search__list a {
+    display: flex;
+    gap: var(--ds-space-3);
+    align-items: baseline;
+    justify-content: space-between;
+    min-block-size: 2.75rem;
+    padding-inline: var(--ds-space-3);
+    color: inherit;
+    text-decoration: none;
+    border-radius: var(--ds-radius-field);
+  }
+
+  .ds-search__list li[aria-selected="true"] a,
+  .ds-search__list a:hover { background: var(--ds-color-steel-100); }
+
+  .ds-search__list small { color: var(--ds-text-secondary); }
+}

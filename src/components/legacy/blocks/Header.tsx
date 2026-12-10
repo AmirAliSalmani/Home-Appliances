@@ -15,7 +15,7 @@ export function Header() {
         </p>
       )}
       <div className="wrap header__row">
-        <Link href="/" className="brand" aria-label={`${site.name}، صفحه اصلی`}>
+        <Link href="/" prefetch={false} className="brand" aria-label={`${site.name}، صفحه اصلی`}>
           <Logo name={site.name} />
         </Link>
 

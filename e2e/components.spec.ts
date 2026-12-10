@@ -56,10 +56,10 @@ test.describe("components", () => {
   });
 
   test("header menu opens as a button, closes with Escape", async ({ page }) => {
-    const trigger = page.getByRole("button", { name: "سینک", exact: true });
+    const trigger = page.locator(".ds-demo-frame").getByRole("button", { name: "سینک", exact: true });
     await trigger.click();
     await expect(trigger).toHaveAttribute("aria-expanded", "true");
-    await expect(page.locator(".ds-header__mega-link").first()).toBeVisible();
+    await expect(page.locator(".ds-demo-frame .ds-header__mega-link").first()).toBeVisible();
     await page.keyboard.press("Escape");
     await expect(trigger).toHaveAttribute("aria-expanded", "false");
   });

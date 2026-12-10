@@ -9,11 +9,13 @@ const KB = 1024;
 /**
  * Gates. JavaScript: the Next.js and React runtime alone is about 141 KB compressed (measured on an empty
  * route), so the gate is "framework floor + 30 KB for our own code" (170 KB), not the 120 KB first imagined.
- * Fonts: the old identity ships two full font files (about 160 KB). `legacyFontAllowance` lets the current
- * pages pass until phase R3 swaps in the 83 KB subset fonts; it is then deleted and the 140 KB gate applies.
+ * Fonts: pages on the new design system use the two subset fonts (about 83 KB) and must stay under 140 KB.
+ * Pages still on the previous identity ship two full font files (about 160 KB); `legacyFontAllowance` lets them
+ * pass until each is rebuilt. Add a route to `rebuiltRoutes` when it moves; delete the allowance when none are left.
  */
 const legacyFontAllowance = 165 * KB;
-export const budgets = { js: 170 * KB, css: 35 * KB, fonts: Math.max(140 * KB, legacyFontAllowance), thirdParty: 0 };
+const rebuiltRoutes = new Set(["home"]);
+export const budgets = { js: 170 * KB, css: 35 * KB, fonts: 140 * KB, thirdParty: 0 };
 const budgetRoutes = routes.filter((r) => ["home", "category", "product", "contact"].includes(r.name));
 
 for (const route of budgetRoutes) {
@@ -41,7 +43,7 @@ for (const route of budgetRoutes) {
     expect.soft(foreign, "third-party requests").toHaveLength(budgets.thirdParty);
     expect.soft(totals.js, `JS ${totals.js} B`).toBeLessThanOrEqual(budgets.js);
     expect.soft(totals.css, `CSS ${totals.css} B`).toBeLessThanOrEqual(budgets.css);
-    expect.soft(totals.fonts, `fonts ${totals.fonts} B`).toBeLessThanOrEqual(budgets.fonts);
+    expect.soft(totals.fonts, `fonts ${totals.fonts} B`).toBeLessThanOrEqual(rebuiltRoutes.has(route.name) ? budgets.fonts : legacyFontAllowance);
     console.log(`[budget] ${route.name}: js ${(totals.js / KB).toFixed(1)} KB, css ${(totals.css / KB).toFixed(1)} KB, fonts ${(totals.fonts / KB).toFixed(1)} KB`);
   });
 }

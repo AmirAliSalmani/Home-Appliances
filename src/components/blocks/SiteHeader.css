@@ -17,17 +17,20 @@
 
   .ds-header[data-compact="true"] { box-shadow: var(--ds-elevation-lift); }
 
-  /* Transparent over a dark hero until the page scrolls. */
-  .ds-header[data-over-hero="true"] {
-    --ds-header-fg: var(--ds-text-on-inverse);
+  /* Transparent over a dark hero until the page scrolls. Large screens only: on phones the search row needs a solid bar. */
+  @media (width >= 64rem) {
+    .ds-header[data-over-hero="true"] {
+      --ds-header-fg: var(--ds-text-on-inverse);
 
-    background: transparent;
-    border-color: transparent;
+      background: transparent;
+      border-color: transparent;
+    }
   }
 
   .ds-header__row {
     display: flex;
-    gap: var(--ds-space-5);
+    flex-wrap: wrap;
+    gap: var(--ds-space-2) var(--ds-space-5);
     align-items: center;
     min-block-size: 4.5rem;
     transition: min-block-size var(--ds-dur-state) var(--ds-ease-out);
@@ -106,6 +109,9 @@
     border-block-start: var(--ds-border-hairline) solid var(--ds-color-steel-300);
   }
 
+  /* On phones the search takes its own full-width row under the bar. */
+  .ds-header__search { order: 5; flex: 1 0 100%; padding-block-end: var(--ds-space-3); }
+
   .ds-header__actions { display: flex; gap: var(--ds-space-2); align-items: center; margin-inline-start: auto; }
 
   .ds-header__menu-button {
@@ -138,8 +144,6 @@
 
   .ds-mobile-nav__sub .ds-mobile-nav__link { color: var(--ds-text-secondary); font-weight: 400; }
 
-  .ds-mobile-nav__actions { padding-block-start: var(--ds-space-5); margin-block-start: var(--ds-space-5); border-block-start: var(--ds-border-hairline) solid var(--ds-color-steel-300); }
-
   @keyframes ds-header-pop {
     from { opacity: 0; transform: translateY(0.25rem); }
   }
@@ -148,6 +152,8 @@
     .ds-header__nav { display: block; }
     .ds-header__menu-button { display: none; }
     .ds-header__actions { margin-inline-start: 0; }
+    .ds-header__search { order: 0; flex: 0 1 18rem; padding-block-end: 0; }
+    .ds-header__row { flex-wrap: nowrap; }
   }
 
   @media (prefers-reduced-motion: reduce) {

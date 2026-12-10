@@ -1,0 +1,6 @@
+@layer components {
+  .ds-stockhead { display: flex; flex-wrap: wrap; gap: var(--ds-space-3); align-items: baseline; justify-content: space-between; margin-block-end: var(--ds-space-5); }
+  .ds-stockhead .ds-section__title { margin: 0; }
+  .ds-stockhead__all { font-weight: 500; }
+  .ds-product__visual > * { inline-size: 100%; block-size: 100%; }
+}

@@ -35,10 +35,11 @@ def lockup(color, cls=""):
  f'<line x1="24" y1="24" x2="24" y2="9" transform="rotate(45 24 24)" stroke="#F1F3F2" stroke-width="5" stroke-linecap="round"/></svg>\n')
 def standalone(color, name):
     w = 104; sc = w / W; h = H * sc
-    mk = mark().replace('<svg class="mark on" viewBox="0 0 48 48" aria-hidden="true" focusable="false">', '<g>').replace('</svg>', '</g>').replace('class="notch" ', 'transform="rotate(45 24 24)" ').replace(' class="arc"', '')
+    import re
+    mk = re.sub(r'<svg[^>]*>', '<g>', mark()).replace('</svg>', '</g>').replace('class="notch" ', 'transform="rotate(45 24 24)" ').replace(' class="arc"', '')
     (here / name).write_text(
      f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {48+14+w} 48" role="img" aria-label="{wm["name"]}">'
-     f'{mk}<path d="{wm["d"]}" fill="{color}" transform="translate({48+14-x0*sc:.2f} {24-h/2-y0*sc:.2f}) scale({sc:.5f})"/></svg>\n')
+     f'<g transform="translate({w+14} 0)">{mk}</g><path d="{wm["d"]}" fill="{color}" transform="translate({-x0*sc:.2f} {24-h/2-y0*sc:.2f}) scale({sc:.5f})"/></svg>\n')
 standalone("#14181B", "logo-on-light.svg"); standalone("#F1F3F2", "logo-on-dark.svg")
 
 # ---- colour -----------------------------------------------------------------

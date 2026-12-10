@@ -25,12 +25,12 @@
   text-underline-offset: 0.2em;
 }
 
-.ds :where(:focus-visible) {
+.ds :where(:focus-visible, [data-ds-state="focus"]) {
   outline: var(--ds-border-focus) solid var(--ds-focus-ring-light);
   outline-offset: 3px;
 }
 
-.ds :where(.ds-dark) :where(:focus-visible) {
+.ds :where(.ds-dark) :where(:focus-visible, [data-ds-state="focus"]) {
   outline-color: var(--ds-focus-ring-dark);
 }
 

@@ -17,13 +17,15 @@ type Props = {
   overHero?: boolean;
   /** Text of the mobile menu button. */
   menuLabel?: string;
+  /** Accessible name of the main navigation. Give it a distinct name if two navigations ever share a page. */
+  navLabel?: string;
 };
 
 /**
  * The site header. Compacts once the page scrolls (an IntersectionObserver on a sentinel, so there is no scroll handler),
  * opens category menus as buttons (never hover-only), and uses a drawer on small screens.
  */
-export function SiteHeader({ brand, items, actions, overHero = false, menuLabel = "منو" }: Props) {
+export function SiteHeader({ brand, items, actions, overHero = false, menuLabel = "منو", navLabel = "منوی اصلی" }: Props) {
   const sentinel = useRef<HTMLDivElement>(null);
   const bar = useRef<HTMLElement>(null);
   const [compact, setCompact] = useState(false);
@@ -68,7 +70,7 @@ export function SiteHeader({ brand, items, actions, overHero = false, menuLabel 
         <div className="ds-wrap ds-header__row">
           <div className="ds-header__brand">{brand}</div>
 
-          <nav className="ds-header__nav" aria-label="منوی اصلی">
+          <nav className="ds-header__nav" aria-label={navLabel}>
             <ul className="ds-header__list">
               {items.map((item) => {
                 const id = `${base}-${item.href}`;

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { listCategories } from "@/lib/catalog";
 import { site } from "@/lib/site";
+import { Logo } from "./Logo";
 import { SearchBox } from "./SearchBox";
 import { ListLink } from "./shop/ListLink";
 
@@ -15,8 +16,7 @@ export function Header() {
       )}
       <div className="wrap header__row">
         <Link href="/" className="brand" aria-label={`${site.name}، صفحه اصلی`}>
-          <span className="brand__mark" aria-hidden="true" />
-          <span className="brand__name">{site.name}</span>
+          <Logo name={site.name} />
         </Link>
 
         <nav className="nav" aria-label="منوی اصلی">

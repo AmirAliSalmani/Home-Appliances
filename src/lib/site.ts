@@ -3,8 +3,13 @@
  * Every value marked TODO(client) is a placeholder until the client confirms the real one.
  */
 export const site = {
-  /** TODO(client): real store name */
-  name: "فروشگاه نمونه",
+  /**
+   * TODO(client): real store name. "اندازه" ("measure") is a WORKING brand name chosen to show the identity;
+   * change it here and the logo wordmark, titles, footer and structured data all follow.
+   */
+  name: "اندازه",
+  /** Small line under the wordmark in the full logo lockup. */
+  logoSub: "آشپزخانه و یراق‌آلات",
   /** TODO(client): real tagline */
   tagline: "سینک، هود، فر و یراق‌آلات آشپزخانه",
   /** The store has been trading for 20 years (confirmed by the owner). */

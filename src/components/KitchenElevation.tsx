@@ -51,13 +51,13 @@ export function KitchenElevation() {
 
         <Hot href="/category/sinks" label="سینک و شیر" labelX={95} labelY={158} box={[60, 164, 72, 48]}>
           <rect x="64" y="200" width="62" height="10" {...d()} />
-          <path d="M110 200v-26a8 8 0 0 1 8-8h14" {...d()} />
+          <path d="M110 200v-26a8 8 0 0 1 8-8h14" stroke="var(--copper-300)" strokeWidth="2.4" {...d()} />
         </Hot>
 
         <Hot href="/category/cooktops" label="اجاق" labelX={375} labelY={188} box={[324, 190, 100, 22]}>
           <rect x="328" y="203" width="94" height="7" {...d()} />
-          <line x1="350" y1="199" x2="358" y2="199" {...d()} />
-          <line x1="392" y1="199" x2="400" y2="199" {...d()} />
+          <line x1="350" y1="199" x2="358" y2="199" stroke="var(--copper-300)" strokeWidth="2.4" {...d()} />
+          <line x1="392" y1="199" x2="400" y2="199" stroke="var(--copper-300)" strokeWidth="2.4" {...d()} />
         </Hot>
 
         <Hot href="/category/ovens" label="فر توکار" labelX={315} labelY={246} box={[260, 224, 110, 110]}>
@@ -71,10 +71,10 @@ export function KitchenElevation() {
           <rect x="150" y="224" width="110" height="110" {...d()} />
           <line x1="95" y1="224" x2="95" y2="334" opacity="0.5" {...d()} />
           <line x1="205" y1="224" x2="205" y2="334" opacity="0.5" {...d()} />
-          <circle cx="88" cy="262" r="2" {...d()} />
-          <circle cx="102" cy="262" r="2" {...d()} />
-          <circle cx="198" cy="262" r="2" {...d()} />
-          <circle cx="212" cy="262" r="2" {...d()} />
+          <circle cx="88" cy="262" r="2.4" stroke="var(--copper-300)" {...d()} />
+          <circle cx="102" cy="262" r="2.4" stroke="var(--copper-300)" {...d()} />
+          <circle cx="198" cy="262" r="2.4" stroke="var(--copper-300)" {...d()} />
+          <circle cx="212" cy="262" r="2.4" stroke="var(--copper-300)" {...d()} />
         </Hot>
 
         <rect x="370" y="224" width="90" height="110" {...d()} />
@@ -83,7 +83,7 @@ export function KitchenElevation() {
       </g>
 
       {/* dimension lines */}
-      <g stroke="var(--accent)" strokeWidth="1.2" fill="none" strokeLinecap="round">
+      <g stroke="var(--dim, var(--accent))" strokeWidth="1.4" fill="none" strokeLinecap="round">
         <line x1="22" y1="40" x2="22" y2="344" {...d()} />
         <line x1="16" y1="40" x2="28" y2="40" {...d()} />
         <line x1="16" y1="344" x2="28" y2="344" {...d()} />

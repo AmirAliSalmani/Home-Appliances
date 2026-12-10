@@ -15,25 +15,36 @@ export default function HomePage() {
       <section className="hero">
         <div className="wrap hero__grid">
           <div className="hero__text">
-            <p className="eyebrow">بیش از {formatNumber(site.yearsInBusiness)} سال تجربه</p>
-            <h1>هر آنچه برای ساخت یک آشپزخانه‌ی ماندگار لازم است</h1>
+            <p className="eyebrow">فروشگاه تخصصی آشپزخانه، با {formatNumber(site.yearsInBusiness)} سال سابقه</p>
+            <h1>
+              هر آنچه برای ساخت یک آشپزخانه‌ی <em>ماندگار</em> لازم است
+            </h1>
             <p className="lead">
               سینک، هود، فر، اجاق، شیرآلات، یراق‌آلات و ورق MDF. ابعاد دقیق هر کالا را ببینید، با کابینت‌تان مقایسه کنید و
               پیش از خرید با ما مشورت کنید.
             </p>
-            <ul className="herochips" aria-label="مزیت‌ها">
-              <li>{formatNumber(site.yearsInBusiness)} سال سابقه</li>
-              <li>ارسال به سراسر کشور</li>
-              <li>ابعاد دقیق همه‌ی کالاها</li>
-            </ul>
             <div className="hero__cta">
-              <Link href="/products" className="btn btn--primary">
+              <Link href="/products" className="btn btn--primary btn--lg">
                 مشاهده محصولات
               </Link>
-              <a href={`tel:${site.contact.phoneHref}`} className="btn btn--ghost">
+              <a href={`tel:${site.contact.phoneHref}`} className="btn btn--ghost btn--lg">
                 تماس با فروشگاه
               </a>
             </div>
+            <dl className="stats" aria-label="درباره‌ی فروشگاه">
+              <div>
+                <dt>سال سابقه</dt>
+                <dd>{formatNumber(site.yearsInBusiness)}+</dd>
+              </div>
+              <div>
+                <dt>گروه کالا</dt>
+                <dd>{formatNumber(categories.length)}</dd>
+              </div>
+              <div>
+                <dt>ارسال توسط خود فروشگاه</dt>
+                <dd>سراسر کشور</dd>
+              </div>
+            </dl>
           </div>
           <div className="hero__art">
             <KitchenElevation />
@@ -44,7 +55,6 @@ export default function HomePage() {
       <section className="section" aria-labelledby="cats">
         <div className="wrap">
           <header className="section__head">
-            <span className="section__no">۰۱</span>
             <h2 id="cats">دسته‌بندی محصولات</h2>
           </header>
           <ul className="cats">
@@ -64,7 +74,6 @@ export default function HomePage() {
       <section className="band" aria-labelledby="why">
         <div className="wrap">
           <header className="section__head section__head--light">
-            <span className="section__no">۰۲</span>
             <h2 id="why">خرید با اطمینان از یک فروشگاه قدیمی</h2>
           </header>
           <ul className="points">
@@ -87,7 +96,6 @@ export default function HomePage() {
       <section className="section" aria-labelledby="how">
         <div className="wrap">
           <header className="section__head">
-            <span className="section__no">۰۳</span>
             <h2 id="how">چطور سفارش می‌دهید؟</h2>
           </header>
           <ol className="steps">
@@ -113,7 +121,6 @@ export default function HomePage() {
       <section className="section" aria-labelledby="feat">
         <div className="wrap">
           <header className="section__head">
-            <span className="section__no">۰۴</span>
             <h2 id="feat">محصولات موجود</h2>
             <Link href="/products" className="section__more">
               مشاهده همه
@@ -131,7 +138,6 @@ export default function HomePage() {
         <div className="wrap about">
           <div>
             <header className="section__head">
-              <span className="section__no">۰۵</span>
               <h2 id="about">درباره‌ی فروشگاه</h2>
             </header>
             {/* TODO(client): replace with the shop's own story and real photos. */}
@@ -154,7 +160,6 @@ export default function HomePage() {
       <section className="section" aria-labelledby="faq">
         <div className="wrap faq">
           <header className="section__head">
-            <span className="section__no">۰۶</span>
             <h2 id="faq">پرسش‌های متداول</h2>
           </header>
           {/* TODO(client): confirm each answer matches how the shop works. */}

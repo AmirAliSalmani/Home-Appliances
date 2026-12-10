@@ -360,3 +360,5 @@ products from 1E. Nothing launches before 1G and 1H pass.
 - Does the owner prefer instant price display for everything, or "call for price" on volatile items?
 - Is there a staff member who can photograph products if given the guide?
 - Which messenger does the owner actually use most for customers?
+
+- Brand identity pass: "Steel and Copper" palette, Lalezar display face, animated logo, favicon, `/brand` reference page, contrast tests (`src/lib/brand.test.ts`), restyled header, hero, categories, cards, footer. Docs: `docs/brand.md`. The store name "اندازه" is a working name until the client's real name arrives.

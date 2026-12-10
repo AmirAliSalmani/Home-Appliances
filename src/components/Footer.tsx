@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { listCategories } from "@/lib/catalog";
+import { Logo } from "./Logo";
 import { site } from "@/lib/site";
 
 export function Footer() {
@@ -7,7 +8,7 @@ export function Footer() {
     <footer className="footer">
       <div className="wrap footer__grid">
         <section>
-          <h2 className="footer__title">{site.name}</h2>
+          <Logo name={site.name} sub={site.logoSub} tone="light" />
           <p>{site.tagline}. بیش از {new Intl.NumberFormat("fa-IR").format(site.yearsInBusiness)} سال تجربه.</p>
           <p>
             تلفن:{" "}

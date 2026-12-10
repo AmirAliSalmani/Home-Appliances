@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { CategoryIcon } from "@/components/ui/CategoryIcon";
 import { KitchenElevation } from "@/components/scenes/KitchenElevation";
-import { ProductCard } from "@/components/blocks/ProductCard";
+import { ProductCard } from "@/components/legacy/blocks/ProductCard";
 import { listCategories, queryProducts } from "@/lib/catalog";
 import { formatNumber } from "@/lib/persian";
 import { site } from "@/lib/site";

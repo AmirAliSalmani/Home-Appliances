@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { listCategories } from "@/lib/catalog";
-import { Logo } from "@/components/ui/Logo";
+import { Logo } from "@/components/legacy/ui/Logo";
 import { site } from "@/lib/site";
 
 export function Footer() {

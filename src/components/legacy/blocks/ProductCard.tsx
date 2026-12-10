@@ -1,8 +1,8 @@
 import Link from "next/link";
 import type { Product } from "@/lib/catalog";
 import { formatNumber } from "@/lib/persian";
-import { AvailabilityBadge } from "@/components/ui/Availability";
-import { Price } from "@/components/ui/Price";
+import { AvailabilityBadge } from "@/components/legacy/ui/Availability";
+import { Price } from "@/components/legacy/ui/Price";
 import { ProductVisual } from "@/components/scenes/ProductVisual";
 import { AddToListButton } from "@/components/features/shop/AddToListButton";
 import { CompareToggle } from "@/components/features/shop/CompareToggle";

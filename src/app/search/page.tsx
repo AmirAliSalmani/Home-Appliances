@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
-import { ProductListing } from "@/components/blocks/ProductListing";
+import { Breadcrumbs } from "@/components/legacy/ui/Breadcrumbs";
+import { ProductListing } from "@/components/legacy/blocks/ProductListing";
 import { parseListingParams, type RawParams } from "@/lib/listing";
 
 // Search result pages are thin and infinite: keep them out of the index.

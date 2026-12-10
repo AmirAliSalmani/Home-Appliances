@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Footer } from "@/components/blocks/Footer";
-import { Header } from "@/components/blocks/Header";
+import { Footer } from "@/components/legacy/blocks/Footer";
+import { Header } from "@/components/legacy/blocks/Header";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { WebVitals } from "@/components/features/vitals/WebVitals";
 import { ShopProvider } from "@/components/features/shop/ShopProvider";

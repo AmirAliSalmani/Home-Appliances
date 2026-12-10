@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
+import { Breadcrumbs } from "@/components/legacy/ui/Breadcrumbs";
 import { ListView } from "@/components/features/shop/ListView";
 
 export const metadata: Metadata = {

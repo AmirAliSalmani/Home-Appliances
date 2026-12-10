@@ -29,7 +29,8 @@ Set `CHROME_PATH` to a Chromium binary if Lighthouse cannot find one.
 ## Visual baselines
 
 Baselines live in `e2e/__screenshots__/` and were generated from the pre-redesign site, so that moving the code to the new architecture could be proved to change nothing (all 30 matched). From phase R3 on, a page that is intentionally redesigned gets its baselines updated in the same pull request, and reviewers look at the images.
-Baselines are generated with the same Chromium build CI installs. If CI differs from a local run by anti-aliasing only, regenerate them from CI output rather than loosening the threshold.
+Committed baselines are generated **by CI**, because a different machine renders text slightly differently (about 1 % of pixels in our first run). To refresh them, push a commit whose message contains `[update-baselines]`: the `update-baselines` job regenerates the images and uploads them as an artifact (`gh run download <id> -n visual-baselines`), which you copy into `e2e/__screenshots__` and commit.
+For quick checks on your own machine use `E2E_SNAPSHOTS=local npm run test:e2e:update` once to record local baselines (git-ignored), then `E2E_SNAPSHOTS=local npm run test:e2e` to compare.
 
 ## Measured on the pre-redesign site (R2 baseline, local, simulated mobile)
 

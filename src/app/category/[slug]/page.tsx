@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
+import { Breadcrumbs } from "@/components/legacy/ui/Breadcrumbs";
 import { JsonLd } from "@/components/ui/JsonLd";
-import { ProductListing } from "@/components/blocks/ProductListing";
+import { ProductListing } from "@/components/legacy/blocks/ProductListing";
 import { getCategory, listCategories } from "@/lib/catalog";
 import { parseListingParams, type RawParams } from "@/lib/listing";
 import { breadcrumbJsonLd } from "@/lib/seo";

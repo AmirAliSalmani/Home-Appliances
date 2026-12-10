@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
-import { InquiryForm } from "@/components/blocks/InquiryForm";
+import { Breadcrumbs } from "@/components/legacy/ui/Breadcrumbs";
+import { InquiryForm } from "@/components/legacy/blocks/InquiryForm";
 import { site } from "@/lib/site";
 import type { RawParams } from "@/lib/listing";
 

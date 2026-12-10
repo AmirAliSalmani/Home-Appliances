@@ -2,8 +2,8 @@ import Link from "next/link";
 import { listBrands, queryProducts, type ProductQuery } from "@/lib/catalog";
 import { buildHref, PAGE_SIZE, SORT_LABELS } from "@/lib/listing";
 import { formatNumber } from "@/lib/persian";
-import { availabilityLabels } from "@/components/ui/Availability";
-import { ProductCard } from "@/components/blocks/ProductCard";
+import { availabilityLabels } from "@/components/legacy/ui/Availability";
+import { ProductCard } from "@/components/legacy/blocks/ProductCard";
 import { CompareBar } from "@/components/features/shop/CompareBar";
 
 interface Props {

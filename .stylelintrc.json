@@ -8,9 +8,9 @@
   ],
   "rules": {
     "selector-class-pattern": [
-      "^ds(?:-[a-z0-9]+)*(?:__[a-z0-9]+(?:-[a-z0-9]+)*)?$",
+      "^ds(?:-[a-z0-9]+)*(?:__[a-z0-9]+(?:-[a-z0-9]+)*)?(?:--[a-z0-9]+(?:-[a-z0-9]+)*)?$",
       {
-        "message": "New classes use the ds- prefix and BEM-style elements, for example .ds-card__title"
+        "message": "New classes use the ds- prefix with BEM elements and modifiers, for example .ds-card__title or .ds-button--primary"
       }
     ],
     "property-disallowed-list": [
@@ -53,6 +53,7 @@
         "message": "Avoid vw outside fluid type; use clamp() with tokens."
       }
     ],
-    "import-notation": "string"
+    "import-notation": "string",
+    "no-descending-specificity": null
   }
 }

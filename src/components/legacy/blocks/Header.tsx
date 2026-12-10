@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { listCategories } from "@/lib/catalog";
 import { site } from "@/lib/site";
-import { Logo } from "@/components/ui/Logo";
+import { Logo } from "@/components/legacy/ui/Logo";
 import { SearchBox } from "@/components/features/search/SearchBox";
 import { ListLink } from "@/components/features/shop/ListLink";
 

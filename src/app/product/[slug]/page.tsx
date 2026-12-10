@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { AvailabilityBadge } from "@/components/ui/Availability";
-import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
+import { AvailabilityBadge } from "@/components/legacy/ui/Availability";
+import { Breadcrumbs } from "@/components/legacy/ui/Breadcrumbs";
 import { DimensionDiagram } from "@/components/scenes/DimensionDiagram";
 import { JsonLd } from "@/components/ui/JsonLd";
-import { Price } from "@/components/ui/Price";
-import { ProductCard } from "@/components/blocks/ProductCard";
+import { Price } from "@/components/legacy/ui/Price";
+import { ProductCard } from "@/components/legacy/blocks/ProductCard";
 import { ProductVisual } from "@/components/scenes/ProductVisual";
 import { AddToListButton } from "@/components/features/shop/AddToListButton";
 import { CompareToggle } from "@/components/features/shop/CompareToggle";

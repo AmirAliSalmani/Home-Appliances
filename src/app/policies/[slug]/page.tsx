@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
+import { Breadcrumbs } from "@/components/legacy/ui/Breadcrumbs";
 import { getPolicy, policies } from "@/lib/policies";
 
 type Props = { params: Promise<{ slug: string }> };

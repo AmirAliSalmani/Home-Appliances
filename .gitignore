@@ -14,3 +14,4 @@ next-env.d.ts
 .next-lh/
 test-results/
 playwright-report/
+e2e/__screenshots-local__/

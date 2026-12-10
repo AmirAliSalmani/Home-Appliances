@@ -29,3 +29,7 @@ Everything lives in `src/components` and is shown, with every state, on the inte
 ## Still to do
 
 - Swap the old fonts for the subset fonts and drop the temporary font allowance in `e2e/budgets.spec.ts` (done together with the first page that moves over, R5).
+
+## The home hero (R4)
+
+`blocks/HomeHero` shows a headline and two actions beside `scenes/LivingKitchenScene`, a server-rendered SVG kitchen. The island `features/hero/LivingKitchen` only flips `data-flame`, `data-hood`, `data-tap` and `data-oven` on its wrapper; all movement is CSS driven from those attributes (transform, opacity and stroke offset only). Controls are real toggle buttons plus a native radio group for the six finishes, so the page works without touching the drawing. The entrance (hood light, then flame) plays once per session and never with reduced motion, Save-Data or low device memory. Preview at `/design/hero`; it replaces the old home hero in R5. The finish choice is remembered for the visit; wiring it to a product filter waits for the MDF filter (R7).

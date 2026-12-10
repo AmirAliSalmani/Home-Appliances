@@ -55,4 +55,4 @@ docs/           architecture, Iran-specific constraints, catalog import, open co
 3. Set `DEMO_MODE=false` and the real `SITE_URL`.
 4. Check performance from inside Iran, not only from abroad.
 
-See `docs/` for the reasoning behind these steps.
+See `docs/` for the reasoning behind these steps, and `docs/roadmap.md` for the full phase-by-phase build plan.

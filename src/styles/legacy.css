@@ -13,7 +13,9 @@
   src: url("/fonts/Vazirmatn-Variable.woff2") format("woff2");
   font-weight: 100 900;
   font-style: normal;
-  font-display: swap;
+  /* "optional" so late font arrival never reflows body text (legacy pages cannot preload without
+     leaking hints into the rebuilt routes). Removed with the legacy pages. */
+  font-display: optional;
 }
 /* Display face: headings and the wordmark only. One weight, so never fake-bold it. */
 @font-face {

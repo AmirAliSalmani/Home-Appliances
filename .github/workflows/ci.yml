@@ -66,6 +66,7 @@ jobs:
         if: always()
         with:
           name: lighthouse-reports
+          include-hidden-files: true
           path: .lighthouseci
           retention-days: 7
 

@@ -1,0 +1,36 @@
+@layer components {
+  .ds-tile {
+    display: grid;
+    gap: var(--ds-space-2);
+    align-content: start;
+    padding: var(--ds-space-5);
+    color: var(--ds-text-primary);
+    text-decoration: none;
+    background: var(--ds-surface-raised);
+    border: var(--ds-border-default) solid var(--ds-color-steel-300);
+    border-radius: var(--ds-radius-panel);
+    transition:
+      border-color var(--ds-dur-state) var(--ds-ease-out),
+      box-shadow var(--ds-dur-state) var(--ds-ease-out);
+  }
+
+  .ds-tile__icon { margin-block-end: var(--ds-space-3); }
+
+  /* The "on" hook: reach for the tile and the appliance lights. */
+  .ds-tile:is(:hover, :focus-visible, [data-ds-state="hover"]) .ds-icon__live { opacity: 1; }
+
+  .ds-tile:is(:hover, :focus-visible, [data-ds-state="hover"]) {
+    border-color: var(--ds-on-light);
+    box-shadow: var(--ds-elevation-lift);
+  }
+
+  .ds-tile__name { font-size: var(--ds-text-title-m-size); font-weight: var(--ds-text-title-m-weight); line-height: var(--ds-text-title-m-line); }
+
+  .ds-tile__summary { color: var(--ds-text-secondary); font-size: var(--ds-text-body-size); }
+
+  .ds-tile__count { color: var(--ds-text-secondary); font-size: var(--ds-text-caption-size); font-variant-numeric: tabular-nums; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ds-tile { transition: none; }
+  }
+}

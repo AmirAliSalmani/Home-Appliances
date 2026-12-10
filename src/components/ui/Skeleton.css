@@ -1,0 +1,35 @@
+@layer components {
+  .ds-skeleton {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    background: var(--ds-color-steel-200);
+    border-radius: var(--ds-radius-field);
+  }
+
+  .ds-skeleton--round { border-radius: 50%; }
+
+  /* The shimmer moves with transform only, so it costs no layout or paint. */
+  .ds-skeleton::after {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, var(--ds-color-steel-50), transparent);
+    transform: translateX(100%);
+    animation: ds-shimmer 1.4s var(--ds-ease-in-out) infinite;
+    content: "";
+  }
+
+  :where(.ds-dark) .ds-skeleton { background: var(--ds-color-graphite-700); }
+
+  :where(.ds-dark) .ds-skeleton::after {
+    background: linear-gradient(90deg, transparent, var(--ds-color-graphite-600), transparent);
+  }
+
+  @keyframes ds-shimmer {
+    to { transform: translateX(-100%); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ds-skeleton::after { animation: none; }
+  }
+}

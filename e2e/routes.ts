@@ -11,5 +11,6 @@ export const routes = [
   { name: "policy", path: "/policies/shipping" },
   { name: "design", path: "/design" },
   { name: "components", path: "/design/components" },
+  { name: "hero", path: "/design/hero" },
   { name: "not-found", path: "/this-page-does-not-exist" },
 ] as const;

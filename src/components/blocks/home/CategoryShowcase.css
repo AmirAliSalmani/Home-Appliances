@@ -16,7 +16,7 @@
   .ds-cats__cell > * { grid-area: 1 / 1; }
   .ds-cats__cell--lead { grid-column: 1 / -1; }
 
-  @media (width >= 48rem) {
+  @media (width >= 64rem) {
     .ds-cats { grid-template-columns: repeat(4, 1fr); gap: var(--ds-space-4); }
     .ds-cats__cell--lead { grid-column: span 2; grid-row: span 2; }
 

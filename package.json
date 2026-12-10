@@ -16,7 +16,7 @@
     "test": "vitest run",
     "test:e2e": "playwright test",
     "test:e2e:update": "playwright test --update-snapshots",
-    "lighthouse": "npm run build:lh && lhci autorun",
+    "lighthouse": "npm run build:lh && lhci collect && lhci assert",
     "check": "npm run lint && npm run lint:css && npm run typecheck && npm test"
   },
   "dependencies": {

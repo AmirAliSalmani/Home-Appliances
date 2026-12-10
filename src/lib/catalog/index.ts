@@ -1,0 +1,82 @@
+/**
+ * The only module the UI imports to read catalog data.
+ *
+ * Phase 1 reads the in-repo data file. When the real catalog is large (or edited by staff),
+ * only this file changes: swap `source` for a database or spreadsheet-backed implementation
+ * that satisfies `CatalogSource`. Pages and components do not change.
+ */
+import { categories, products } from "@/data/sample-catalog";
+import { searchKey } from "@/lib/persian";
+import type { Category, Product, ProductQuery } from "./types";
+
+export interface CatalogSource {
+  categories(): Category[];
+  products(): Product[];
+}
+
+const source: CatalogSource = {
+  categories: () => categories,
+  products: () => products,
+};
+
+export function listCategories(): Category[] {
+  return [...source.categories()].sort((a, b) => a.order - b.order);
+}
+
+export function getCategory(slug: string): Category | undefined {
+  return source.categories().find((c) => c.slug === slug);
+}
+
+export function getProduct(slug: string): Product | undefined {
+  return source.products().find((p) => p.slug === slug);
+}
+
+export function listAllProducts(): Product[] {
+  return source.products();
+}
+
+export function listBrands(categorySlug?: string): string[] {
+  const set = new Set<string>();
+  for (const p of source.products()) {
+    if (!categorySlug || p.categorySlug === categorySlug) set.add(p.brand);
+  }
+  return [...set].sort((a, b) => a.localeCompare(b, "fa"));
+}
+
+export function queryProducts(query: ProductQuery = {}): Product[] {
+  const { categorySlug, brand, availability, sort = "newest", text } = query;
+  const needle = text ? searchKey(text) : "";
+  let result = source.products().filter((p) => {
+    if (categorySlug && p.categorySlug !== categorySlug) return false;
+    if (brand && p.brand !== brand) return false;
+    if (availability && p.availability !== availability) return false;
+    if (needle) {
+      const haystack = searchKey(
+        [p.name, p.brand, p.sku, p.summary, ...p.features, ...p.specs.map((s) => s.value)].join(" "),
+      );
+      if (!haystack.includes(needle)) return false;
+    }
+    return true;
+  });
+
+  if (sort === "price-asc" || sort === "price-desc") {
+    const dir = sort === "price-asc" ? 1 : -1;
+    // Products without a public price always go last, whichever direction.
+    result = [...result].sort((a, b) => {
+      if (a.priceToman === null && b.priceToman === null) return 0;
+      if (a.priceToman === null) return 1;
+      if (b.priceToman === null) return -1;
+      return (a.priceToman - b.priceToman) * dir;
+    });
+  }
+  return result;
+}
+
+export function relatedProducts(product: Product, limit = 4): Product[] {
+  return source
+    .products()
+    .filter((p) => p.categorySlug === product.categorySlug && p.slug !== product.slug)
+    .slice(0, limit);
+}
+
+export type { Category, Product, ProductQuery, SortKey, Availability, Dimensions, InstallationNeed, SpecRow } from "./types";

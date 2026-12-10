@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Taste board: Switched on (R0)</title>
+<meta name="claude:search" content="A design taste board for a Persian kitchen appliance shop redesign. It shows a colour palette with contrast ratios, three Persian typeface candidates set with sample product content, an on-state colour rule you can click, and three hero compositions as drawn sketches. Dark graphite and white enamel with turquoise accents.">
+<style>
+@font-face{font-family:"Estedad";src:url(fonts/estedad-arabic-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0600-06FF,U+200C-200D,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Estedad";src:url(fonts/estedad-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF}
+@font-face{font-family:"Noto Kufi Arabic";src:url(fonts/noto-kufi-arabic-arabic-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0600-06FF,U+200C-200D,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Vazirmatn";src:url(fonts/Vazirmatn-Variable.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{
+  --graphite:#14181B;--enamel:#F1F3F2;--steel:#C9D0D4;--shade:#5E6A72;--fz:#19B3A6;--fz-deep:#0B6E69;--ember:#FF7A3D;
+  --finish:#3A4045;
+  --display:"Estedad","Vazirmatn",system-ui,sans-serif;--kufi:"Noto Kufi Arabic","Vazirmatn",sans-serif;--text:"Vazirmatn",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--enamel);color:var(--graphite);font:400 17px/1.9 var(--text);font-feature-settings:"ss01" 0}
+a{color:inherit}
+.wrap{width:min(1240px,100% - 48px);margin-inline:auto}
+section{padding-block:clamp(48px,7vw,96px)}
+.note{text-align:start;font:400 14px/1.7 var(--text);color:var(--shade);margin:0;max-width:62ch}
+.en{direction:ltr;unicode-bidi:isolate;font-family:system-ui,sans-serif}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;line-height:1.35}
+h2{font-size:clamp(28px,3.4vw,44px);font-weight:800}
+h3{font-size:20px;font-weight:700}
+.top{background:var(--graphite);color:var(--enamel);padding-block:clamp(40px,6vw,72px)}
+.top h1{font-size:clamp(34px,5vw,64px);font-weight:800;max-width:18ch}
+.top p{max-width:60ch;color:#c9d0d4;margin:16px 0 0}
+.top .meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.chip{display:inline-flex;align-items:center;gap:8px;border:1px solid #3a4348;border-radius:99px;padding:2px 14px;font-size:14px;color:#c9d0d4}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--fz);box-shadow:0 0 10px 1px rgba(25,179,166,.7)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:36px}
+/* palette */
+.pal{display:grid;grid-template-columns:repeat(6,1fr);gap:0;border:1px solid var(--steel);border-radius:6px;overflow:hidden}
+.pal div{padding:20px 16px 18px;min-height:200px;display:flex;flex-direction:column;justify-content:flex-end;font-size:14px;line-height:1.6}
+.pal b{font:700 18px/1.4 var(--display);display:block}
+.pal code{font:500 13px/1.5 ui-monospace,monospace;direction:ltr;unicode-bidi:isolate;display:block}
+.pairs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-top:28px}
+.pair{border:1px solid var(--steel);border-radius:6px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;font-size:15px}
+.pair .r{font:600 13px ui-monospace,monospace;direction:ltr}
+.pass{color:var(--fz-deep)} .fail{color:#a32b2b}
+/* on-rule */
+.dark{background:var(--graphite);color:var(--enamel)}
+.rule{display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:6px;overflow:hidden;border:1px solid var(--steel);margin-top:8px}
+.rule>div{padding:32px;display:grid;gap:22px;align-content:start}
+.rule .l{background:#fff;color:var(--graphite)}.rule .d{background:var(--graphite);color:var(--enamel)}
+.row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.sw-t{position:relative;width:54px;height:30px;border-radius:99px;border:1.5px solid var(--shade);background:transparent;cursor:pointer;padding:0;transition:background .2s,border-color .2s}
+.sw-t::after{content:"";position:absolute;inset-block:3px;inset-inline-start:3px;width:20px;border-radius:50%;background:var(--shade);transition:transform .2s,background .2s}
+.sw-t[aria-pressed=true]{border-color:var(--fz-deep);background:rgba(11,110,105,.14)}
+.sw-t[aria-pressed=true]::after{transform:translateX(-24px);background:var(--fz-deep)}
+.d .sw-t{border-color:#6f7b82}.d .sw-t::after{background:#6f7b82}
+.d .sw-t[aria-pressed=true]{border-color:var(--fz);background:rgba(25,179,166,.18)}
+.d .sw-t[aria-pressed=true]::after{background:var(--fz);box-shadow:0 0 12px 2px rgba(25,179,166,.7)}
+.st{display:inline-flex;align-items:center;gap:8px;font-size:15px}
+.st i{width:10px;height:10px;border-radius:50%;background:var(--fz-deep)}
+.st.bad i{background:#fff;box-shadow:0 0 0 2px var(--fz);}
+.d .st i{background:var(--fz);box-shadow:0 0 10px 1px rgba(25,179,166,.8)}
+.fpill{border:1.5px solid var(--steel);border-radius:99px;padding:0 16px;font:500 15px/34px var(--text);background:transparent;color:inherit;cursor:pointer}
+.fpill[aria-pressed=true]{border-color:var(--fz-deep);box-shadow:inset 0 0 0 1px var(--fz-deep);color:var(--fz-deep);font-weight:700}
+.d .fpill{border-color:#3a4348}.d .fpill[aria-pressed=true]{border-color:var(--fz);box-shadow:inset 0 0 0 1px var(--fz);color:var(--fz)}
+.btn{font:700 16px/48px var(--text);border:0;border-radius:6px;padding-inline:28px;background:var(--graphite);color:#fff;cursor:pointer}
+.d .btn{background:var(--enamel);color:var(--graphite)}
+.btn:focus-visible,.fpill:focus-visible,.sw-t:focus-visible,.sw:focus-visible{outline:3px solid var(--fz-deep);outline-offset:3px}
+.d .btn:focus-visible,.d .fpill:focus-visible,.d .sw-t:focus-visible{outline-color:var(--fz)}
+/* type */
+.types{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{border:1px solid var(--steel);border-radius:6px;padding:28px;background:#fff;display:grid;gap:18px;align-content:start}
+.card .big{font-size:clamp(34px,4vw,52px);font-weight:800;line-height:1.3}
+.k1 .big,.k1 .nm{font-family:var(--display)}.k2 .big,.k2 .nm{font-family:var(--kufi)}.k3 .big,.k3 .nm{font-family:var(--text)}
+.price{font-weight:800;font-size:28px;font-variant-numeric:tabular-nums}
+.price small{font-weight:500;font-size:15px;color:var(--shade)}
+.dim{direction:rtl;font-size:15px;color:var(--shade)}
+.dim bdi{direction:ltr}
+.ladder{display:flex;gap:14px;font-size:24px;flex-wrap:wrap}
+.tag{font:600 13px/1 ui-monospace,monospace;direction:ltr;color:var(--shade)}
+.verdict{margin-top:28px;padding:22px 26px;border-inline-start:4px solid var(--fz-deep);background:#fff;max-width:80ch}
+/* hero sketches */
+.sk{display:grid;gap:56px}
+.sketch{border:1px solid var(--steel);border-radius:6px;overflow:hidden;background:#fff}
+.sketch .cap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:16px 22px;border-bottom:1px solid var(--steel);font-size:15px}
+.stageA{display:grid;grid-template-columns:5fr 7fr;align-items:center;gap:24px;padding:48px 40px 28px;background:var(--enamel)}
+.stageA h3{font-size:clamp(34px,4.2vw,58px);font-weight:800;line-height:1.3}
+.stageA p{margin:18px 0 26px;max-width:36ch}
+.stageA .btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn2{font:700 16px/46px var(--text);border:1.5px solid var(--graphite);background:transparent;border-radius:6px;padding-inline:24px;color:var(--graphite)}
+.scene{width:100%;height:auto;display:block}
+.finish-fill{fill:var(--finish);transition:fill .3s}
+.swrow{display:flex;gap:12px;align-items:center;margin-top:24px;flex-wrap:wrap}
+.sw{width:34px;height:34px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1.5px var(--shade);background:var(--c);cursor:pointer;padding:0}
+.sw[aria-pressed=true]{box-shadow:0 0 0 2px var(--graphite),0 0 0 5px var(--enamel),0 0 0 7px var(--fz-deep)}
+.stageB{display:grid;grid-template-columns:6fr 6fr;align-items:center;gap:32px;background:var(--graphite);color:var(--enamel);padding:48px 40px}
+.stageB h3{font-size:clamp(32px,4vw,54px);font-weight:800}
+.stageB .btn{background:var(--enamel);color:var(--graphite)}
+.stageB p{color:#c9d0d4;max-width:36ch;margin:16px 0 26px}
+.stageB .scene{max-width:480px;margin-inline:auto}
+.stageC{display:grid;grid-template-columns:6fr 6fr;align-items:center;gap:32px;background:var(--enamel);padding:48px 40px}
+.stageC h3{font-size:clamp(30px,3.8vw,50px);font-weight:800}
+.stageC .scene{max-width:440px;margin-inline:auto}
+.pros{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.pros div{padding:18px 22px;font-size:15px;border-top:1px solid var(--steel)}
+.pros div+div{border-inline-start:1px solid var(--steel)}
+.pros b{display:block;font-family:var(--display)}
+/* refs */
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:12px 14px;border-bottom:1px solid var(--steel);text-align:start;vertical-align:top}
+th{font:700 15px var(--display)}
+.rec{font:700 14px var(--text);color:var(--fz-deep)}
+@media (max-width:900px){
+ .pal{grid-template-columns:repeat(2,1fr)}.types,.rule,.stageA,.stageB,.stageC,.pros{grid-template-columns:1fr}
+ .pros div+div{border-inline-start:0}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <h1>تخته‌ی سلیقه: آشپزخانه‌ای که روشن می‌شود</h1>
+  <p dir="ltr" lang="en">This is the R0 taste board for the redesign: the palette with measured contrast, three typeface candidates set with real Persian shop content, and three hero compositions to choose from. Everything here is sample copy and sample data. Nothing is final until you decide.</p>
+  <div class="meta"><span class="chip"><span class="dot"></span>Concept: Switched on</span><span class="chip">Phase R0 · direction lock</span><span class="chip">Sample content only</span></div>
+</div></header>
+
+<section id="palette"><div class="wrap">
+  <div class="head"><h2>پالت رنگ</h2><p dir="ltr" class="note">Six core values. Bright firouzeh is a light source, so it lives on graphite or as a glow. On light surfaces the same meaning is carried by deep firouzeh. Ember is only the hot tip of a flame.</p></div>
+  <div class="pal">
+    <div style="background:#14181B;color:#F1F3F2"><b>Graphite</b><code>#14181B</code>text, buttons, showroom</div>
+    <div style="background:#F1F3F2"><b>Enamel</b><code>#F1F3F2</code>page background</div>
+    <div style="background:#C9D0D4"><b>Brushed steel</b><code>#C9D0D4</code>lines, quiet surfaces</div>
+    <div style="background:#5E6A72;color:#fff"><b>Steel shade</b><code>#5E6A72</code>secondary text</div>
+    <div style="background:#19B3A6;color:#14181B"><b>Firouzeh</b><code>#19B3A6</code>on graphite, glow<br><span class="en">deep #0B6E69</span> on light</div>
+    <div style="background:#FF7A3D;color:#14181B"><b>Ember</b><code>#FF7A3D</code>flame tip only</div>
+  </div>
+  <div class="pairs">
+    <div class="pair"><span>Graphite on enamel</span><span class="r pass">16.02 : 1 · AAA</span></div>
+    <div class="pair"><span>Steel shade on enamel</span><span class="r pass">4.98 : 1 · AA</span></div>
+    <div class="pair"><span>Deep firouzeh on enamel</span><span class="r pass">5.46 : 1 · AA</span></div>
+    <div class="pair"><span>Firouzeh on graphite</span><span class="r pass">6.84 : 1 · AA</span></div>
+    <div class="pair"><span>Enamel on graphite</span><span class="r pass">16.02 : 1 · AAA</span></div>
+    <div class="pair"><span>Firouzeh on enamel</span><span class="r fail">2.34 : 1 · fails</span></div>
+    <div class="pair"><span>Steel shade on brushed steel</span><span class="r fail">3.56 : 1 · fails for text</span></div>
+  </div>
+  <p dir="ltr" class="note" style="margin-top:18px"><b>Two findings that change the plan:</b> bright firouzeh fails on enamel (2.34), so the "on" indicator on light surfaces must use deep firouzeh. And steel shade text must never sit on a brushed steel surface.</p>
+</div></section>
+
+<section class="dark"><div class="wrap">
+  <div class="head"><h2>قانون «روشن»</h2><p dir="ltr" class="note" style="color:#c9d0d4">Turquoise appears only where something is on or live. Click the controls to feel it. The same states on a light and a dark surface.</p></div>
+  <div class="rule">
+    <div class="l"><h3>On a light surface (deep firouzeh)</h3>
+      <div class="row"><span>چراغ هود</span><button class="sw-t" type="button" aria-pressed="false" aria-label="چراغ هود"></button></div>
+      <div class="row"><span class="st"><i></i>موجود در انبار</span><span class="st bad" style="color:var(--shade)"><i></i>خلاف قانون: فیروزه‌ای روشن روی زمینه‌ی روشن</span></div>
+      <div class="row"><button class="fpill" aria-pressed="true">عرض ۶۰</button><button class="fpill" aria-pressed="false">عرض ۹۰</button><button class="fpill" aria-pressed="false">عرض ۱۲۰</button></div>
+      <div class="row"><button class="btn">درخواست قیمت</button></div>
+    </div>
+    <div class="d"><h3>On graphite (bright firouzeh)</h3>
+      <div class="row"><span>شعله‌ی اجاق</span><button class="sw-t" type="button" aria-pressed="true" aria-label="شعله‌ی اجاق"></button></div>
+      <div class="row"><span class="st"><i></i>موجود در انبار</span></div>
+      <div class="row"><button class="fpill" aria-pressed="true">فولاد ضدزنگ</button><button class="fpill" aria-pressed="false">سفید براق</button></div>
+      <div class="row"><button class="btn">تماس با فروشگاه</button></div>
+    </div>
+  </div>
+  <p dir="ltr" class="note" style="color:#c9d0d4;margin-top:20px">Buttons stay graphite or enamel, never turquoise. The accent never has to carry text.</p>
+</div></section>
+
+<section id="type"><div class="wrap">
+  <div class="head"><h2>حروف‌چینی</h2><p dir="ltr" class="note">Three candidates, set with real shop content. Morabba, the font named in the plan, could not be obtained from a trusted source, so I replaced it with Noto Kufi Arabic, which has the same squarish panel geometry. All three are free under the SIL Open Font License.</p></div>
+  <div class="types">
+    <article class="card k1"><span class="tag">A · Estedad (variable, OFL) · display candidate</span>
+      <div class="big">سینک توکار ۱۲۰ سانتی‌متر</div>
+      <div class="nm" style="font-weight:700;font-size:22px">هود شومینه‌ای ۹۰ سانتی‌متر</div>
+      <div class="price" style="font-family:inherit">۱۴٬۵۰۰٬۰۰۰ <small>تومان</small></div>
+      <div class="dim">ابعاد: <bdi>۱۲۰ × ۵۰ × ۲۰</bdi> سانتی‌متر</div>
+      <div class="ladder" style="font-family:var(--display)"><span style="font-weight:300">سبک</span><span style="font-weight:500">متوسط</span><span style="font-weight:700">ضخیم</span><span style="font-weight:900">سیاه</span></div>
+    </article>
+    <article class="card k2"><span class="tag">B · Noto Kufi Arabic (variable, OFL) · display candidate</span>
+      <div class="big">سینک توکار ۱۲۰ سانتی‌متر</div>
+      <div class="nm" style="font-weight:700;font-size:22px">هود شومینه‌ای ۹۰ سانتی‌متر</div>
+      <div class="price" style="font-family:var(--kufi)">۱۴٬۵۰۰٬۰۰۰ <small>تومان</small></div>
+      <div class="dim">ابعاد: <bdi>۱۲۰ × ۵۰ × ۲۰</bdi> سانتی‌متر</div>
+      <div class="ladder" style="font-family:var(--kufi)"><span style="font-weight:300">سبک</span><span style="font-weight:500">متوسط</span><span style="font-weight:700">ضخیم</span><span style="font-weight:900">سیاه</span></div>
+    </article>
+    <article class="card k3"><span class="tag">C · Vazirmatn (variable, OFL) · text and UI, already in the repo</span>
+      <div class="big">سینک توکار ۱۲۰ سانتی‌متر</div>
+      <div class="nm" style="font-weight:700;font-size:22px">هود شومینه‌ای ۹۰ سانتی‌متر</div>
+      <div class="price">۱۴٬۵۰۰٬۰۰۰ <small>تومان</small></div>
+      <div class="dim">ابعاد: <bdi>۱۲۰ × ۵۰ × ۲۰</bdi> سانتی‌متر</div>
+      <div class="ladder"><span style="font-weight:300">سبک</span><span style="font-weight:500">متوسط</span><span style="font-weight:700">ضخیم</span><span style="font-weight:900">سیاه</span></div>
+    </article>
+  </div>
+  <div class="types" style="margin-top:20px">
+    <article class="card"><span class="tag">Body text · Vazirmatn 17 / 1.9 · 62 characters per line</span>
+      <p style="margin:0;max-width:62ch">این سینک از فولاد ضدزنگ ضخیم ساخته شده و روی کابینت ۶۰ سانتی‌متری نصب می‌شود. قبل از خرید، عرض و عمق کابینت خود را بنویسید تا ببینید جا می‌شود یا نه.</p></article>
+    <article class="card"><span class="tag">Headline at hero size · Estedad 800, tight, no coloured word</span>
+      <div style="font:800 40px/1.3 var(--display)">آشپزخانه‌ای که هر روز کار می‌کند</div></article>
+    <article class="card"><span class="tag">Headline at hero size · Noto Kufi 800</span>
+      <div style="font:800 36px/1.4 var(--kufi)">آشپزخانه‌ای که هر روز کار می‌کند</div></article>
+  </div>
+  <div class="verdict" dir="ltr" lang="en"><b class="rec">Recommendation:</b> Estedad for headlines (it is warmer and more legible at small display sizes, and its weight range is wide) with Vazirmatn for text, prices and UI. Noto Kufi is the stronger "appliance panel" character but gets heavy and wide in long product names. Final pick is yours; the system works with either.</div>
+</div></section>
+
+<section class="dark" id="heroes"><div class="wrap">
+  <div class="head"><h2>سه ترکیب برای صفحه‌ی اول</h2><p dir="ltr" class="note" style="color:#c9d0d4">The same concept in three compositions. A is the plan's recommendation. Finish swatches in A are clickable.</p></div>
+  <div class="sk" style="color:var(--graphite)">
+
+  <div class="sketch"><div class="cap"><b>A · The Living Kitchen (recommended)</b><span class="en">full scene, every appliance a button</span></div>
+    <div class="stageA">
+      <div><h3>آشپزخانه‌ای که هر روز کار می‌کند</h3><p>سینک، هود، فر و اجاق را همین‌جا روشن کنید و ببینید. بعد با ابعاد دقیق انتخاب کنید.</p>
+        <div class="btns"><button class="btn">مشاهده محصولات</button><button class="btn2">درخواست مشاوره</button></div>
+        <div class="swrow" role="group" aria-label="رنگ کابینت"><button class="sw" type="button" style="--c:#3A4045" aria-label="Matte graphite" data-c="#3A4045"></button><button class="sw" type="button" style="--c:#F4F6F6" aria-label="Gloss white" data-c="#F4F6F6"></button><button class="sw" type="button" style="--c:#E9E2D0" aria-label="Ivory" data-c="#E9E2D0"></button><button class="sw" type="button" style="--c:#9DB3A0" aria-label="Sage" data-c="#9DB3A0"></button><button class="sw" type="button" style="--c:#CDB894" aria-label="Sand" data-c="#CDB894"></button><button class="sw" type="button" style="--c:#26384F" aria-label="Navy" data-c="#26384F"></button></div></div>
+      <div>
+<svg class="scene" viewBox="0 0 1000 560" role="img" aria-label="Sketch of the Living Kitchen hero: a drawn kitchen with hood light on, two burners lit and the tap running">
+<defs>
+ <linearGradient id="steel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9aa5ab"/><stop offset=".35" stop-color="#e3e8ea"/><stop offset=".6" stop-color="#b4bec3"/><stop offset="1" stop-color="#8c979d"/></linearGradient>
+ <linearGradient id="cone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#19B3A6" stop-opacity=".42"/><stop offset="1" stop-color="#19B3A6" stop-opacity="0"/></linearGradient>
+ <linearGradient id="fl" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#2d5bff"/><stop offset=".55" stop-color="#19B3A6"/><stop offset="1" stop-color="#bff6ee"/></linearGradient>
+ <radialGradient id="ovenGlow" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#9ff2e8"/><stop offset="1" stop-color="#19B3A6"/></radialGradient>
+ <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a3237"/><stop offset="1" stop-color="#14181B"/></linearGradient>
+</defs>
+<rect width="1000" height="560" fill="#E4E8E8"/>
+<g stroke="#cfd6d8" stroke-width="1"><line x1="0" y1="0" x2="0" y2="330"/><line x1="50" y1="0" x2="50" y2="330"/><line x1="100" y1="0" x2="100" y2="330"/><line x1="150" y1="0" x2="150" y2="330"/><line x1="200" y1="0" x2="200" y2="330"/><line x1="250" y1="0" x2="250" y2="330"/><line x1="300" y1="0" x2="300" y2="330"/><line x1="350" y1="0" x2="350" y2="330"/><line x1="400" y1="0" x2="400" y2="330"/><line x1="450" y1="0" x2="450" y2="330"/><line x1="500" y1="0" x2="500" y2="330"/><line x1="550" y1="0" x2="550" y2="330"/><line x1="600" y1="0" x2="600" y2="330"/><line x1="650" y1="0" x2="650" y2="330"/><line x1="700" y1="0" x2="700" y2="330"/><line x1="750" y1="0" x2="750" y2="330"/><line x1="800" y1="0" x2="800" y2="330"/><line x1="850" y1="0" x2="850" y2="330"/><line x1="900" y1="0" x2="900" y2="330"/><line x1="950" y1="0" x2="950" y2="330"/><line x1="1000" y1="0" x2="1000" y2="330"/><line x1="0" y1="0" x2="1000" y2="0"/><line x1="0" y1="50" x2="1000" y2="50"/><line x1="0" y1="100" x2="1000" y2="100"/><line x1="0" y1="150" x2="1000" y2="150"/><line x1="0" y1="200" x2="1000" y2="200"/><line x1="0" y1="250" x2="1000" y2="250"/><line x1="0" y1="300" x2="1000" y2="300"/></g>
+<!-- light cone -->
+<polygon points="655,152 815,152 885,334 585,334" fill="url(#cone)"/>
+<!-- upper cabinets -->
+<g class="finish-fill" stroke="#14181B" stroke-opacity=".55" stroke-width="1.5">
+ <rect x="60" y="64" width="104" height="170" rx="3"/><rect x="164" y="64" width="104" height="170" rx="3"/><rect x="268" y="64" width="104" height="170" rx="3"/><rect x="372" y="64" width="104" height="170" rx="3"/>
+</g>
+<g stroke="#14181B" stroke-opacity=".7" stroke-width="2" stroke-linecap="round"><line x1="150" y1="210" x2="150" y2="186"/><line x1="178" y1="210" x2="178" y2="186"/><line x1="254" y1="210" x2="254" y2="186"/><line x1="282" y1="210" x2="282" y2="186"/><line x1="358" y1="210" x2="358" y2="186"/><line x1="386" y1="210" x2="386" y2="186"/><line x1="462" y1="210" x2="462" y2="186"/></g>
+<!-- hood -->
+<rect x="706" y="30" width="58" height="76" fill="url(#steel)" stroke="#14181B" stroke-opacity=".5"/>
+<polygon points="640,152 830,152 792,104 678,104" fill="url(#steel)" stroke="#14181B" stroke-opacity=".6" stroke-width="1.5"/>
+<rect x="662" y="148" width="146" height="7" rx="3.5" fill="#bff6ee"/>
+<rect x="662" y="148" width="146" height="7" rx="3.5" fill="#19B3A6" opacity=".6"/>
+<!-- fan blades hint -->
+<g stroke="#14181B" stroke-opacity=".35" stroke-width="1.5"><line x1="690" y1="128" x2="780" y2="128"/><line x1="696" y1="118" x2="774" y2="118"/></g>
+<!-- counter -->
+<rect x="30" y="330" width="940" height="18" fill="#1B2024"/>
+<rect x="30" y="330" width="940" height="2" fill="#fff" opacity=".18"/>
+<!-- base cabinets -->
+<g class="finish-fill" stroke="#14181B" stroke-opacity=".55" stroke-width="1.5">
+ <rect x="60" y="352" width="134" height="162" rx="3"/><rect x="194" y="352" width="134" height="162" rx="3"/><rect x="328" y="352" width="116" height="162" rx="3"/><rect x="444" y="352" width="116" height="162" rx="3"/><rect x="900" y="352" width="70" height="162" rx="3"/>
+</g>
+<g stroke="#14181B" stroke-opacity=".7" stroke-width="2" stroke-linecap="round"><line x1="172" y1="372" x2="172" y2="400"/><line x1="216" y1="372" x2="216" y2="400"/><line x1="426" y1="372" x2="426" y2="400"/><line x1="466" y1="372" x2="466" y2="400"/></g>
+<!-- oven column -->
+<rect x="560" y="352" width="340" height="162" rx="3" fill="#2a3035" stroke="#14181B"/>
+<rect x="578" y="360" width="304" height="36" rx="3" fill="#39424a"/>
+<g fill="#cfd6d8" stroke="#14181B" stroke-opacity=".5"><circle cx="624" cy="378" r="11"/><circle cx="676" cy="378" r="11"/><circle cx="728" cy="378" r="11"/><circle cx="780" cy="378" r="11"/></g>
+<g stroke="#14181B" stroke-width="2" stroke-linecap="round"><line x1="624" y1="378" x2="624" y2="369"/><line x1="676" y1="378" x2="681" y2="371"/><line x1="728" y1="378" x2="728" y2="369"/><line x1="780" y1="378" x2="780" y2="369"/></g>
+<circle cx="624" cy="378" r="17" fill="none" stroke="#19B3A6" stroke-width="2" opacity=".9"/>
+<circle cx="676" cy="378" r="17" fill="none" stroke="#19B3A6" stroke-width="2" opacity=".9"/>
+<rect x="590" y="408" width="280" height="96" rx="4" fill="url(#glass)" stroke="#9aa5ab" stroke-width="2"/>
+<rect x="612" y="430" width="236" height="56" rx="3" fill="url(#ovenGlow)" opacity=".92"/>
+<rect x="640" y="442" width="180" height="3" fill="#fff" opacity=".5"/><rect x="640" y="460" width="180" height="3" fill="#fff" opacity=".35"/>
+<rect x="640" y="410" width="180" height="4" rx="2" fill="#cfd6d8"/>
+<!-- cooktop + burners -->
+<rect x="630" y="322" width="210" height="8" rx="2" fill="#14181B"/>
+<g fill="#5E6A72" stroke="#14181B" stroke-opacity=".5"><path d="M668 322 l6 -9 h22 l6 9z"/><path d="M732 322 l6 -9 h22 l6 9z"/><path d="M786 322 l6 -9 h20 l6 9z"/></g>
+<g class="flames">
+ <g transform="translate(685 0)"><path d="M-8 312 q-3 -9 0 -18 q3 9 0 18z" fill="url(#fl)"/><path d="M-3 312 q-3 -9 0 -18 q3 9 0 18z" fill="url(#fl)"/><path d="M2 312 q-3 -9 0 -18 q3 9 0 18z" fill="url(#fl)"/><path d="M7 312 q-3 -9 0 -18 q3 9 0 18z" fill="url(#fl)"/></g>
+ <g transform="translate(749 0)"><path d="M-8 312 q-3 -9 0 -18 q3 9 0 18z" fill="url(#fl)"/><path d="M-3 312 q-3 -9 0 -18 q3 9 0 18z" fill="url(#fl)"/><path d="M2 312 q-3 -9 0 -18 q3 9 0 18z" fill="url(#fl)"/><path d="M7 312 q-3 -9 0 -18 q3 9 0 18z" fill="url(#fl)"/></g>
+</g>
+<!-- sink + tap -->
+<rect x="104" y="326" width="196" height="7" rx="3" fill="url(#steel)" stroke="#14181B" stroke-opacity=".5"/>
+<path d="M170 326 V272 Q170 240 206 240 Q242 240 242 268 V282" fill="none" stroke="#14181B" stroke-opacity=".75" stroke-width="9" stroke-linecap="round"/>
+<path d="M170 326 V272 Q170 240 206 240 Q242 240 242 268 V282" fill="none" stroke="url(#steel)" stroke-width="5" stroke-linecap="round"/>
+<line x1="242" y1="286" x2="242" y2="326" stroke="#19B3A6" stroke-width="3" stroke-linecap="round" opacity=".9"/>
+<ellipse cx="242" cy="329" rx="16" ry="3" fill="none" stroke="#19B3A6" stroke-width="1.5"/><ellipse cx="242" cy="329" rx="28" ry="5" fill="none" stroke="#19B3A6" stroke-width="1" opacity=".5"/>
+<!-- floor -->
+<rect x="0" y="514" width="1000" height="46" fill="#cfd6d8"/><line x1="0" y1="514" x2="1000" y2="514" stroke="#14181B" stroke-opacity=".5"/>
+<!-- dimension utility (kept as a tool, not the identity) -->
+<g stroke="#5E6A72" stroke-width="1" fill="none"><line x1="30" y1="540" x2="970" y2="540"/><line x1="30" y1="534" x2="30" y2="546"/><line x1="970" y1="534" x2="970" y2="546"/></g>
+<text x="500" y="555" text-anchor="middle" font-size="11" fill="#5E6A72" font-family="monospace">3600</text>
+</svg>
+</div>
+    </div>
+    <div class="pros"><div><b>Why</b>Memorable and on-subject. Doubles as navigation. Finish choice carries into filters.</div><div><b>Watch</b>Needs the best drawing of the three. Mobile crops to the cooktop and hood. The scene must stay under 25 KB.</div></div>
+  </div>
+
+  <div class="sketch"><div class="cap"><b>B · The first flame (macro)</b><span class="en">one object, large, ignites on tap</span></div>
+    <div class="stageB">
+      <div><h3>شعله‌ی اول را خودتان روشن کنید</h3><p>هر اجاق، هود و فر را با اندازه و قیمت دقیق ببینید و مقایسه کنید.</p><div class="btns"><button class="btn">مشاهده اجاق‌ها</button></div></div>
+      <div>
+<svg class="scene" viewBox="0 0 520 520" role="img" aria-label="Sketch of the macro hero: a gas burner seen from above with a ring of flame">
+<defs>
+ <linearGradient id="fl" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#2d5bff"/><stop offset=".55" stop-color="#19B3A6"/><stop offset="1" stop-color="#bff6ee"/></linearGradient>
+ <radialGradient id="halo" cx=".5" cy=".5" r=".5"><stop offset=".45" stop-color="#19B3A6" stop-opacity=".55"/><stop offset="1" stop-color="#19B3A6" stop-opacity="0"/></radialGradient>
+ <radialGradient id="cap" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#e3e8ea"/><stop offset="1" stop-color="#5E6A72"/></radialGradient>
+ <linearGradient id="glassTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2d353b"/><stop offset="1" stop-color="#0f1316"/></linearGradient>
+</defs>
+<rect x="6" y="6" width="508" height="508" rx="14" fill="url(#glassTop)"/>
+<path d="M6 120 L400 6 H500 Q514 6 514 20 V40 L110 514 H20 Q6 514 6 500Z" fill="#fff" opacity=".05"/>
+<circle cx="260" cy="260" r="250" fill="url(#halo)"/>
+<circle cx="260" cy="260" r="150" fill="none" stroke="#5E6A72" stroke-width="22"/>
+<circle cx="260" cy="260" r="150" fill="none" stroke="#c9d0d4" stroke-width="2" opacity=".5"/>
+<g transform="rotate(0.00 260 260)"><path d="M253 110 Q253.7 94.0 260 78 Q266.3 94.0 267 110 Z" fill="url(#fl)"/><circle cx="260" cy="107" r="2.2" fill="#FF7A3D" opacity=".9"/></g><g transform="rotate(10.00 260 260)"><path d="M253 110 Q253.7 94.0 260 78 Q266.3 94.0 267 110 Z" fill="url(#fl)"/><circle cx="260" cy="107" r="2.2" fill="#FF7A3D" opacity=".9"/></g><g transform="rotate(20.00 260 260)"><path d="M253 110 Q253.7 94.0 260 78 Q266.3 94.0 267 110 Z" fill="url(#fl)"/><circle cx="260" cy="107" r="2.2" fill="#FF7A3D" opacity=".9"/></g><g transform="rotate(30.00 260 260)"><path d="M253 110 Q253.7 94.0 260 78 Q266.3 94.0 267 110 Z" fill="url(#fl)"/><circle cx="260" cy="107" r="2.2" fill="#FF7A3D" opacity=".9"/></g><g transform="rotate(40.00 260 260)"><path d="M253 110 Q253.7 94.0 260 78 Q266.3 94.0 267 110 Z" fill="url(#fl)"/><circle cx="260" cy="107" r="2.2" fill="#FF7A3D" opacity=".9"/></g><g transform="rotate(50.00 260 260)"><path d="M253 110 Q253.7 94.0 260 78 Q266.3 94.0 267 110 Z" fill="url(#fl)"/><circle cx="260" cy="107" r="2.2" fill="#FF7A3D" opacity=".9"/></g><g transform="rotate(60.00 260 260)"><path d="M253 110 Q253.7 94.0 260 78 Q266.3 94.0 267 110 Z" fill="url(#fl)"/><circle cx="260" cy="107" r="2.2" fill="#FF7A3D" opacity=".9"/></g><g transform="rotate(70.00 260 260)"><path d="M253 110 Q253.7 94.0 260 78 Q266.3 94.0 267 110 Z" fill="url(#fl)"/><circle cx="260" cy="107" r="2.2" fill="#FF7A3D" opacity=".9"/></g><g transform="rotate(80.00 260 260)"><path d="M253 110 Q253.7 94.0 260 78 Q266.3 94.0 267 110 Z" fill="url(#fl)"/><circle cx="260" cy="107" r="2.2" fill="#FF7A3D" opacity=".9"/></g><g transform="rotate(90.00 260 260)"><path d="M253 110 Q253.7 94.0 260 78 Q266.3 94.0 267 110 Z" fill="url(#fl)"/><circle cx="260" cy="107" r="2.2" fill="#FF7A3D" opacity=".9"/></g><g transform="rotate(100.00 260 260)"><path d="M253 110 Q253.7 94.0 260 78 Q266.3 94.0 267 110 Z" fill="url(#fl)"/><circle cx="260" cy="107" r="2.2" fill="#FF7A3D" opacity=".9"/></g><g transform="rotate(110.00 260 260)"><path d="M253 110 Q253.7 94.0 260 78 Q266.3 94.0 267 110 Z" fill="url(#fl)"/><circle cx="260" cy="107" r="2.2" fill="#FF7A3D" opacity=".9"/></g><g transform="rotate(120.00 260 260)"><path d="M253 110 Q253.7 94.0 260 78 Q266.3 94.0 267 110 Z" fill="url(#fl)"/><circle cx="260" cy="107" r="2.2" fill="#FF7A3D" opacity=".9"/></g><g transform="rotate(130.00 260 260)"><path d="M253 110 Q253.7 94.0 260 78 Q266.3 94.0 267 110 Z" fill="url(#fl)"/><circle cx="260" cy="107" r="2.2" fill="#FF7A3D" opacity=".9"/></g><g transform="rotate(140.00 260 260)"><path d="M253 110 Q253.7 94.0 260 78 Q266.3 94.0 267 110 Z" fill="url(#fl)"/><circle cx="260" cy="107" r="2.2" fill="#FF7A3D" opacity=".9"/></g><g transform="rotate(150.00 260 260)"><path d="M253 110 Q253.7 94.0 260 78 Q266.3 94.0 267 110 Z" fill="url(#fl)"/><circle cx="260" cy="107" r="2.2" fill="#FF7A3D" opacity=".9"/></g><g transform="rotate(160.00 260 260)"><path d="M253 110 Q253.7 94.0 260 78 Q266.3 94.0 267 110 Z" fill="url(#fl)"/><circle cx="260" cy="107" r="2.2" fill="#FF7A3D" opacity=".9"/></g><g transform="rotate(170.00 260 260)"><path d="M253 110 Q253.7 94.0 260 78 Q266.3 94.0 267 110 Z" fill="url(#fl)"/><circle cx="260" cy="107" r="2.2" fill="#FF7A3D" opacity=".9"/></g><g transform="rotate(180.00 260 260)"><path d="M253 110 Q253.7 94.0 260 78 Q266.3 94.0 267 110 Z" fill="url(#fl)"/><circle cx="260" cy="107" r="2.2" fill="#FF7A3D" opacity=".9"/></g><g transform="rotate(190.00 260 260)"><path d="M253 110 Q253.7 94.0 260 78 Q266.3 94.0 267 110 Z" fill="url(#fl)"/><circle cx="260" cy="107" r="2.2" fill="#FF7A3D" opacity=".9"/></g><g transform="rotate(200.00 260 260)"><path d="M253 110 Q253.7 94.0 260 78 Q266.3 94.0 267 110 Z" fill="url(#fl)"/><circle cx="260" cy="107" r="2.2" fill="#FF7A3D" opacity=".9"/></g><g transform="rotate(210.00 260 260)"><path d="M253 110 Q253.7 94.0 260 78 Q266.3 94.0 267 110 Z" fill="url(#fl)"/><circle cx="260" cy="107" r="2.2" fill="#FF7A3D" opacity=".9"/></g><g transform="rotate(220.00 260 260)"><path d="M253 110 Q253.7 94.0 260 78 Q266.3 94.0 267 110 Z" fill="url(#fl)"/><circle cx="260" cy="107" r="2.2" fill="#FF7A3D" opacity=".9"/></g><g transform="rotate(230.00 260 260)"><path d="M253 110 Q253.7 94.0 260 78 Q266.3 94.0 267 110 Z" fill="url(#fl)"/><circle cx="260" cy="107" r="2.2" fill="#FF7A3D" opacity=".9"/></g><g transform="rotate(240.00 260 260)"><path d="M253 110 Q253.7 94.0 260 78 Q266.3 94.0 267 110 Z" fill="url(#fl)"/><circle cx="260" cy="107" r="2.2" fill="#FF7A3D" opacity=".9"/></g><g transform="rotate(250.00 260 260)"><path d="M253 110 Q253.7 94.0 260 78 Q266.3 94.0 267 110 Z" fill="url(#fl)"/><circle cx="260" cy="107" r="2.2" fill="#FF7A3D" opacity=".9"/></g><g transform="rotate(260.00 260 260)"><path d="M253 110 Q253.7 94.0 260 78 Q266.3 94.0 267 110 Z" fill="url(#fl)"/><circle cx="260" cy="107" r="2.2" fill="#FF7A3D" opacity=".9"/></g><g transform="rotate(270.00 260 260)"><path d="M253 110 Q253.7 94.0 260 78 Q266.3 94.0 267 110 Z" fill="url(#fl)"/><circle cx="260" cy="107" r="2.2" fill="#FF7A3D" opacity=".9"/></g><g transform="rotate(280.00 260 260)"><path d="M253 110 Q253.7 94.0 260 78 Q266.3 94.0 267 110 Z" fill="url(#fl)"/><circle cx="260" cy="107" r="2.2" fill="#FF7A3D" opacity=".9"/></g><g transform="rotate(290.00 260 260)"><path d="M253 110 Q253.7 94.0 260 78 Q266.3 94.0 267 110 Z" fill="url(#fl)"/><circle cx="260" cy="107" r="2.2" fill="#FF7A3D" opacity=".9"/></g><g transform="rotate(300.00 260 260)"><path d="M253 110 Q253.7 94.0 260 78 Q266.3 94.0 267 110 Z" fill="url(#fl)"/><circle cx="260" cy="107" r="2.2" fill="#FF7A3D" opacity=".9"/></g><g transform="rotate(310.00 260 260)"><path d="M253 110 Q253.7 94.0 260 78 Q266.3 94.0 267 110 Z" fill="url(#fl)"/><circle cx="260" cy="107" r="2.2" fill="#FF7A3D" opacity=".9"/></g><g transform="rotate(320.00 260 260)"><path d="M253 110 Q253.7 94.0 260 78 Q266.3 94.0 267 110 Z" fill="url(#fl)"/><circle cx="260" cy="107" r="2.2" fill="#FF7A3D" opacity=".9"/></g><g transform="rotate(330.00 260 260)"><path d="M253 110 Q253.7 94.0 260 78 Q266.3 94.0 267 110 Z" fill="url(#fl)"/><circle cx="260" cy="107" r="2.2" fill="#FF7A3D" opacity=".9"/></g><g transform="rotate(340.00 260 260)"><path d="M253 110 Q253.7 94.0 260 78 Q266.3 94.0 267 110 Z" fill="url(#fl)"/><circle cx="260" cy="107" r="2.2" fill="#FF7A3D" opacity=".9"/></g><g transform="rotate(350.00 260 260)"><path d="M253 110 Q253.7 94.0 260 78 Q266.3 94.0 267 110 Z" fill="url(#fl)"/><circle cx="260" cy="107" r="2.2" fill="#FF7A3D" opacity=".9"/></g>
+<circle cx="260" cy="260" r="112" fill="url(#cap)" stroke="#14181B" stroke-opacity=".5"/>
+<circle cx="260" cy="260" r="64" fill="#2a3035" stroke="#9aa5ab" stroke-width="2"/>
+<circle cx="260" cy="260" r="22" fill="url(#cap)"/>
+</svg>
+</div>
+    </div>
+    <div class="pros"><div><b>Why</b>Very bold, tiny file, easiest to make look perfect. Strong on mobile.</div><div><b>Watch</b>Says "cooktops" more than "a kitchen shop". The other six categories need another route in.</div></div>
+  </div>
+
+  <div class="sketch"><div class="cap"><b>C · The finish wall</b><span class="en">MDF sheets fanned out, choose a colour</span></div>
+    <div class="stageC">
+      <div><h3>رنگ کابینت را انتخاب کنید، بقیه‌ی آشپزخانه دنبالش می‌آید</h3><p style="max-width:36ch">ورق‌های MDF مات و های‌گلاس را کنار هم ببینید و نمونه بخواهید.</p><div class="btns"><button class="btn">مشاهده رنگ‌ها</button></div></div>
+      <div>
+<svg class="scene" viewBox="0 0 520 560" role="img" aria-label="Sketch of the finish wall hero: six MDF sheets in different finishes fanned out">
+<defs><linearGradient id="sheen" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".0"/><stop offset=".35" stop-color="#fff" stop-opacity=".28"/><stop offset=".5" stop-color="#fff" stop-opacity=".0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient></defs>
+<g transform="rotate(-22.5 260 560)"><rect x="200" y="70" width="120" height="460" rx="6" fill="#3A4045" stroke="#14181B" stroke-opacity=".35"/><rect x="200" y="70" width="120" height="460" rx="6" fill="url(#sheen)"/></g><g transform="rotate(-13.5 260 560)"><rect x="200" y="70" width="120" height="460" rx="6" fill="#F4F6F6" stroke="#14181B" stroke-opacity=".35"/><rect x="200" y="70" width="120" height="460" rx="6" fill="url(#sheen)"/></g><g transform="rotate(-4.5 260 560)"><rect x="200" y="70" width="120" height="460" rx="6" fill="#E9E2D0" stroke="#14181B" stroke-opacity=".35"/><rect x="200" y="70" width="120" height="460" rx="6" fill="url(#sheen)"/></g><g transform="rotate(4.5 260 560)"><rect x="200" y="70" width="120" height="460" rx="6" fill="#9DB3A0" stroke="#14181B" stroke-opacity=".35"/><rect x="200" y="70" width="120" height="460" rx="6" fill="url(#sheen)"/></g><g transform="rotate(13.5 260 560)"><rect x="200" y="70" width="120" height="460" rx="6" fill="#CDB894" stroke="#14181B" stroke-opacity=".35"/><rect x="200" y="70" width="120" height="460" rx="6" fill="url(#sheen)"/></g><g transform="rotate(22.5 260 560)"><rect x="200" y="70" width="120" height="460" rx="6" fill="#26384F" stroke="#14181B" stroke-opacity=".35"/><rect x="200" y="70" width="120" height="460" rx="6" fill="url(#sheen)"/></g>
+</svg>
+</div>
+    </div>
+    <div class="pros"><div><b>Why</b>Calm, premium, great for MDF and the kitchen-builder customer.</div><div><b>Watch</b>Less "alive" and less unique. Weak until real finish photos exist.</div></div>
+  </div>
+  </div>
+</div></section>
+
+<section id="refs"><div class="wrap">
+  <div class="head"><h2>مرجع‌ها و آنچه کپی نمی‌کنیم</h2><p dir="ltr" class="note">I took these from general knowledge of premium appliance and kitchen brands. I could not browse and screenshot them from this environment, so please judge by opening them yourself. This is a list of lessons, not copies.</p></div>
+  <table>
+    <thead><tr><th>Reference</th><th>Learn from</th><th>Do not copy</th></tr></thead>
+    <tbody>
+      <tr><td class="en">Miele</td><td>Product pages that lead with a calm photo and precise specs</td><td>Heavy navigation depth</td></tr>
+      <tr><td class="en">Bosch Home</td><td>Clear comparison tools and finish selectors</td><td>Corporate density</td></tr>
+      <tr><td class="en">SMEG</td><td>Colour as the product's personality</td><td>Retro-kitsch styling</td></tr>
+      <tr><td class="en">Bang &amp; Olufsen</td><td>Restraint and material close-ups</td><td>Luxury price-first tone</td></tr>
+      <tr><td class="en">Apple (product pages)</td><td>Scroll storytelling that never blocks content</td><td>Scroll-jacking and heavy video</td></tr>
+      <tr><td class="en">IKEA Kitchen planner</td><td>Practical measure-first tools</td><td>Crowded catalogue grids</td></tr>
+      <tr><td class="en">Digikala</td><td>Persian e-commerce conventions customers already know (price, status, filters)</td><td>Information overload</td></tr>
+      <tr><td class="en">Linear / Stripe</td><td>Quiet motion that answers a click</td><td>The SaaS gradient look</td></tr>
+    </tbody>
+  </table>
+</div></section>
+
+<script>
+document.querySelectorAll('.sw-t,.fpill').forEach(function(b){b.addEventListener('click',function(){
+  if(b.classList.contains('fpill')){b.parentNode.querySelectorAll('.fpill').forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true')}
+  else b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true')})});
+var sws=document.querySelectorAll('.sw');
+sws.forEach(function(s,i){if(i===0)s.setAttribute('aria-pressed','true');s.addEventListener('click',function(){sws.forEach(function(x){x.setAttribute('aria-pressed','false')});s.setAttribute('aria-pressed','true');document.documentElement.style.setProperty('--finish',s.dataset.c)})});
+</script>
+</body>
+</html>

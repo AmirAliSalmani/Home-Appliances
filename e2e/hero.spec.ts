@@ -1,66 +1,57 @@
 import { expect, test } from "@playwright/test";
 
-/** The Living Kitchen hero: every appliance is a real button, state is announced, and it respects settings. */
+/** The home hero: each appliance in the drawing is a real button for one category, and choosing one shows what a buyer needs. */
 test.describe("hero", () => {
   test.beforeEach(async ({ page }, testInfo) => {
     test.skip(testInfo.project.name !== "desktop", "behaviour is identical on every size; run once");
     await page.goto("/design/hero", { waitUntil: "networkidle" });
   });
 
-  test("each appliance toggles with aria-pressed and is announced", async ({ page }) => {
-    const kitchen = page.locator(".ds-kitchen");
-    const status = page.locator(".ds-kitchen [role=status]");
-    const flame = page.getByRole("button", { name: "شعله", exact: true });
-    await expect(flame).toHaveAttribute("aria-pressed", "false");
-    await flame.focus();
+  test("starts with the intro and one button per category", async ({ page }) => {
+    await expect(page.locator(".ds-shop")).toHaveCount(0);
+    await expect(page.locator(".ds-hero__intro")).toBeVisible();
+    await expect(page.locator("[data-hit]")).toHaveCount(7);
+  });
+
+  test("keyboard: Enter on an appliance shows its models, price and sizes, and Escape closes", async ({ page }) => {
+    const oven = page.locator('[data-hit="ovens"]');
+    await oven.focus();
     await page.keyboard.press("Enter");
-    await expect(flame).toHaveAttribute("aria-pressed", "true");
-    await expect(kitchen).toHaveAttribute("data-flame", "on");
-    await expect(status).toHaveText("شعله روشن شد");
-    await page.keyboard.press("Space");
-    await expect(kitchen).toHaveAttribute("data-flame", "off");
-    await expect(status).toHaveText("شعله خاموش شد");
+    const panel = page.locator(".ds-shop");
+    await expect(panel).toBeVisible();
+    await expect(panel.getByRole("heading")).toHaveText("فر توکار");
+    await expect(panel).toContainText("مدل");
+    await expect(panel).toContainText("تومان");
+    await expect(page.locator(".ds-kitchen")).toHaveAttribute("data-oven", "on");
+    await page.keyboard.press("Escape");
+    await expect(panel).toHaveCount(0);
+    await expect(page.locator(".ds-kitchen")).toHaveAttribute("data-oven", "off");
   });
 
-  test("clicking the drawing does the same as the button", async ({ page }) => {
-    await page.locator('[data-hit="hood"]').click({ force: true });
+  test("clicking the drawing selects, clicking again or the close button clears", async ({ page }) => {
+    await page.locator('[data-hit="hoods"]').click({ force: true });
+    await expect(page.locator(".ds-kitchen")).toHaveAttribute("data-active", "hoods");
     await expect(page.locator(".ds-kitchen")).toHaveAttribute("data-hood", "on");
-    await expect(page.getByRole("button", { name: "هود", exact: true })).toHaveAttribute("aria-pressed", "true");
+    await page.getByRole("button", { name: "بستن" }).click();
+    await expect(page.locator(".ds-shop")).toHaveCount(0);
   });
 
-  test("the water stops by itself after four seconds", async ({ page }) => {
-    await page.getByRole("button", { name: "شیر آب", exact: true }).click();
-    await expect(page.locator(".ds-kitchen")).toHaveAttribute("data-tap", "on");
-    await expect(page.locator(".ds-kitchen")).toHaveAttribute("data-tap", "off", { timeout: 6000 });
+  test("the panel links to the category, to a product, and to the size check where one exists", async ({ page }) => {
+    await page.locator('[data-hit="sinks"]').click({ force: true });
+    const panel = page.locator(".ds-shop");
+    await expect(panel.getByRole("link", { name: /مشاهده همه/ })).toHaveAttribute("href", "/category/sinks");
+    await expect(panel.getByRole("link", { name: "بررسی جا شدن" })).toHaveAttribute("href", "/#home-measure");
+    await expect(panel.locator(".ds-shop__product").first()).toHaveAttribute("href", /\/product\//);
+    await page.locator('[data-hit="hoods"]').click({ force: true });
+    await expect(panel.getByRole("link", { name: "بررسی جا شدن" })).toHaveCount(0);
   });
 
-  test("finish picker is a radio group, repaints, and is remembered for the visit", async ({ page }) => {
-    const oak = page.getByRole("radio", { name: "بلوط روشن" });
-    await oak.check({ force: true });
-    await expect(page.locator(".ds-kitchen")).toHaveAttribute("data-finish", "oak");
-    await page.reload({ waitUntil: "networkidle" });
-    await expect(page.locator(".ds-kitchen")).toHaveAttribute("data-finish", "oak");
-    await expect(page.getByRole("radio", { name: "بلوط روشن" })).toBeChecked();
-  });
-
-  test("with reduced motion the scene stays still on arrival", async ({ page }) => {
-    // The suite runs with reduced motion on, so the page from beforeEach is the case under test.
-    await page.waitForTimeout(1500);
-    await expect(page.locator(".ds-kitchen")).toHaveAttribute("data-flame", "off");
-    await expect(page.locator(".ds-kitchen")).toHaveAttribute("data-hood", "off");
-  });
-
-  test("first visit plays the entrance once: hood light, then flame", async ({ browser, baseURL }) => {
-    const ctx = await browser.newContext({ reducedMotion: "no-preference", baseURL });
-    const page = await ctx.newPage();
-    await page.goto("/design/hero", { waitUntil: "networkidle" });
-    await expect(page.locator(".ds-kitchen")).toHaveAttribute("data-hood", "on", { timeout: 3000 });
-    await expect(page.locator(".ds-kitchen")).toHaveAttribute("data-flame", "on", { timeout: 3000 });
-    // A second load in the same tab does not replay it.
-    await page.getByRole("button", { name: "شعله", exact: true }).click();
-    await page.reload({ waitUntil: "networkidle" });
-    await page.waitForTimeout(1600);
-    await expect(page.locator(".ds-kitchen")).toHaveAttribute("data-flame", "off");
-    await ctx.close();
+  test("tapping an appliance never moves the page's layout below it", async ({ page }) => {
+    const rail = page.locator(".ds-rail");
+    const before = await rail.boundingBox();
+    await page.locator('[data-hit="cooktops"]').click({ force: true });
+    await expect(page.locator(".ds-shop")).toBeVisible();
+    const after = await rail.boundingBox();
+    expect(Math.abs(after!.y - before!.y)).toBeLessThan(2);
   });
 });

@@ -7,10 +7,6 @@
     background: var(--ds-surface-inverse);
   }
 
-  .ds-hero__grid { display: grid; gap: var(--ds-space-4); align-items: center; }
-
-  .ds-hero__copy { display: grid; gap: var(--ds-space-4); justify-items: start; }
-
   .ds-hero__title {
     max-inline-size: var(--ds-measure-headline);
     margin: 0;
@@ -20,6 +16,8 @@
     font-weight: var(--ds-text-hero-weight);
     line-height: var(--ds-text-display-line);
   }
+
+  .ds-hero__intro { display: grid; gap: var(--ds-space-4); justify-items: start; }
 
   .ds-hero__lead {
     max-inline-size: var(--ds-measure-narrow);
@@ -33,20 +31,25 @@
 
   .ds-hero__hint { margin: 0; color: var(--ds-text-secondary-on-inverse); font-size: var(--ds-text-caption-size); }
 
-  .ds-hero__scene,
-  .ds-hero__rail { min-inline-size: 0; }
+  .ds-hero__rail,
+  .ds-hero__region { min-inline-size: 0; }
 
-  /* Below desktop: headline, the kitchen and the picker, nothing else, so all three share the first screen. */
+  .ds-hero .ds-kitchen {
+    grid-template-areas: "heading" "stage" "region";
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--ds-space-3);
+  }
+
+  .ds-hero__heading { grid-area: heading; }
+  .ds-hero .ds-kitchen__stage { grid-area: stage; }
+  .ds-hero__region { grid-area: region; }
+
+  /* Below desktop the intro shrinks to its one-line hint, so headline, kitchen and picker share the first screen. */
   .ds-hero__lead,
-  .ds-hero__actions,
-  .ds-hero__hint { display: none; }
-
-  .ds-hero .ds-kitchen { gap: var(--ds-space-2); }
-  .ds-hero .ds-kitchen__stage { aspect-ratio: 900 / 640; }
+  .ds-hero__actions { display: none; }
 
   @media (width >= 64rem) {
-    .ds-hero__lead,
-    .ds-hero__hint { display: revert; }
+    .ds-hero__lead { display: revert; }
     .ds-hero__actions { display: flex; }
 
     /* The header is transparent over the hero on large screens, so the hero slides up behind it and fills the screen. */
@@ -57,30 +60,24 @@
       margin-block-start: -4.5rem;
     }
 
-    /* The kitchen is the centrepiece: shown whole at its own proportions, as large as the screen's height allows.
-       Its controls move beside the headline so the picker below still fits on the first screen. */
-    .ds-hero__grid {
-      grid-template: "stage copy" auto "stage controls" auto / 8fr 5fr;
+    /* The kitchen is the centrepiece: shown whole at its own proportions, as large as the screen's height allows. */
+    .ds-hero .ds-kitchen {
+      grid-template: "stage heading" auto "stage region" auto / 8fr 5fr;
+      gap: var(--ds-space-3) var(--ds-space-8);
       align-content: center;
-      gap: var(--ds-space-5) var(--ds-space-8);
     }
-    .ds-hero__copy { grid-area: copy; align-self: end; }
-
-    .ds-hero__scene,
-    .ds-hero .ds-kitchen { display: contents; }
+    .ds-hero__heading { align-self: end; }
+    .ds-hero__region { align-self: start; }
 
     .ds-hero .ds-kitchen__stage {
-      grid-area: stage;
       inline-size: min(100%, calc((100svh - 21rem) * 900 / 640));
-      place-self: center center;
+      place-self: center;
     }
-    .ds-hero .ds-kitchen__controls { grid-area: controls; align-self: start; display: grid; justify-content: start; gap: var(--ds-space-4); }
   }
 
-  /* Short screens: give the picker priority over the intro text. */
+  /* Short screens: give the picker priority over the intro text and the product links. */
   @media (height < 50rem) {
-    .ds-hero__hint,
-    .ds-hero__lead { display: none; }
+    .ds-hero__lead,
+    .ds-shop__products { display: none; }
   }
-
 }

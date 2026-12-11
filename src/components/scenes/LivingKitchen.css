@@ -127,7 +127,29 @@
 
   .ds-kitchen__hints circle { fill: none; stroke: var(--ds-color-firouzeh-300); stroke-width: 2; opacity: 0; }
 
-  .ds-kitchen__hits rect { fill: transparent; cursor: pointer; }
+  .ds-kitchen__item { cursor: pointer; outline: none; }
+  .ds-kitchen__hit { fill: transparent; }
+
+  /* Outline: faint on hover, solid when selected or focused. The cabinets' doors and handles share one style. */
+  .ds-kitchen__outline {
+    fill: none;
+    stroke: var(--ds-color-firouzeh-300);
+    stroke-linejoin: round;
+    stroke-width: 3;
+    opacity: 0;
+    transition: opacity var(--ds-dur-state) var(--ds-ease-out);
+  }
+
+  .ds-kitchen__item:hover .ds-kitchen__outline { opacity: 0.55; }
+
+  .ds-kitchen__item:focus-visible .ds-kitchen__outline,
+  .ds-kitchen[data-active="hoods"] [data-hit="hoods"] .ds-kitchen__outline,
+  .ds-kitchen[data-active="sinks"] [data-hit="sinks"] .ds-kitchen__outline,
+  .ds-kitchen[data-active="faucets"] [data-hit="faucets"] .ds-kitchen__outline,
+  .ds-kitchen[data-active="cooktops"] [data-hit="cooktops"] .ds-kitchen__outline,
+  .ds-kitchen[data-active="ovens"] [data-hit="ovens"] .ds-kitchen__outline,
+  .ds-kitchen[data-active="hardware"] [data-hit="hardware"] .ds-kitchen__outline,
+  .ds-kitchen[data-active="mdf"] [data-hit="mdf"] .ds-kitchen__outline { opacity: 1; }
 
   /* ----- On states, driven by data attributes on .ds-kitchen ----- */
   .ds-kitchen[data-hood="on"] :is(.ds-kitchen__cone, .ds-kitchen__pool) { opacity: 1; }

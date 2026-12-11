@@ -1,0 +1,82 @@
+@layer components {
+  .ds-kitchen { display: grid; gap: var(--ds-space-3); }
+
+  .ds-kitchen__stage {
+    aspect-ratio: 900 / 640;
+    overflow: hidden;
+    background: var(--ds-color-graphite-800);
+    border-radius: var(--ds-radius-dialog);
+    box-shadow: var(--ds-elevation-glow-on);
+  }
+
+  .ds-shop {
+    display: grid;
+    min-inline-size: 0;
+    gap: var(--ds-space-2);
+    padding: var(--ds-space-3) var(--ds-space-5) var(--ds-space-4);
+    background: var(--ds-color-graphite-800);
+    border: var(--ds-border-default) solid var(--ds-color-steel-700);
+    border-radius: var(--ds-radius-panel);
+  }
+
+  .ds-shop__head { display: flex; gap: var(--ds-space-3); align-items: center; justify-content: space-between; }
+
+  .ds-shop__name {
+    margin: 0;
+    color: var(--ds-text-on-inverse);
+    font-family: var(--ds-font-display);
+    font-size: var(--ds-text-title-l-size);
+    line-height: var(--ds-text-title-l-line);
+  }
+
+  .ds-shop__close {
+    display: grid;
+    flex: none;
+    place-items: center;
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    margin: calc(-1 * var(--ds-space-2));
+    color: var(--ds-text-secondary-on-inverse);
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+    background: none;
+    border: 0;
+    border-radius: 50%;
+  }
+
+  .ds-shop__close:hover { color: var(--ds-text-on-inverse); }
+  .ds-shop__close:focus-visible { outline: var(--ds-border-focus) solid var(--ds-focus-ring-dark); outline-offset: 2px; }
+
+  .ds-shop__facts { display: grid; gap: 0; margin: 0; }
+  .ds-shop__facts > div { display: flex; gap: var(--ds-space-3); justify-content: space-between; }
+  .ds-shop__facts dt { color: var(--ds-text-secondary-on-inverse); }
+  .ds-shop__facts dd { margin: 0; font-variant-numeric: tabular-nums; font-weight: 600; text-align: end; }
+
+  .ds-shop__products { display: grid; gap: var(--ds-space-1); padding: 0; margin: 0; list-style: none; }
+
+  .ds-shop__product {
+    display: flex;
+    gap: var(--ds-space-3);
+    align-items: center;
+    justify-content: space-between;
+    min-block-size: 2.5rem;
+    padding: var(--ds-space-1) var(--ds-space-3);
+    white-space: nowrap;
+    color: var(--ds-text-on-inverse);
+    text-decoration: none;
+    border: var(--ds-border-default) solid var(--ds-color-steel-700);
+    border-radius: var(--ds-radius-field);
+  }
+
+  .ds-shop__product:is(:hover, :focus-visible) { border-color: var(--ds-on-dark); }
+  .ds-shop__product > span:first-child { min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; }
+  .ds-shop__price { flex: none; color: var(--ds-text-secondary-on-inverse); font-variant-numeric: tabular-nums; }
+
+  .ds-shop__actions { display: flex; gap: var(--ds-space-2); }
+
+  /* Phones: facts and actions only, so the buttons are on screen without scrolling. */
+  @media (width < 48rem) {
+    .ds-shop__products { display: none; }
+  }
+}

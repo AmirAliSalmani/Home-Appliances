@@ -3,8 +3,8 @@ import "./LivingKitchen.css";
 /**
  * The hero illustration: a kitchen in elevation view with a hood, a sink and tap, a cooktop and an oven.
  * Pure markup with no state, so it is part of the server HTML and looks finished before any script runs.
- * The island in features/hero toggles `data-*` attributes on the wrapper; every moving part here is styled from those.
- * Decorative (aria-hidden): the same controls exist as real buttons next to it.
+ * The island in features/hero sets `data-*` attributes on the wrapper; every moving part here is styled from those.
+ * Each appliance is a button for one product category; the island in features/hero decides what a press shows.
  */
 
 const BURNER_X = [372, 427, 482, 537] as const;
@@ -15,6 +15,22 @@ const FLAMES = Array.from({ length: 8 }, (_, i) => {
   const a = (i / 8) * Math.PI * 2;
   return { x: +(BURNER_X[LIT_BURNER] + 17 * Math.cos(a)).toFixed(1), y: +(390 + 4.5 * Math.sin(a)).toFixed(1), i };
 }).sort((a, b) => a.y - b.y);
+
+const box = (x: number, y: number, w: number, h: number) => `M${x} ${y}h${w}v${h}h${-w}Z`;
+const handleBoxes = [142, 162, 732, 752].map((x) => box(x - 12, 190, 29, 46)).concat([150, 190, 710, 750].map((x) => box(x - 14, 446, 28, 52)));
+
+/** The seven categories as they appear in the drawing: outline paths in the 900x640 space. */
+const ITEMS = [
+  { slug: "mdf", shapes: [box(24, 56, 262, 196), box(614, 56, 262, 196), box(24, 430, 146, 172), box(170, 430, 162, 172), box(568, 430, 162, 172), box(730, 430, 146, 172)] },
+  { slug: "hoods", shapes: ["M412 40H488V190H562L598 256H302L338 190H412Z"] },
+  { slug: "sinks", shapes: [box(190, 376, 130, 34)] },
+  { slug: "faucets", shapes: [box(236, 314, 84, 64)] },
+  { slug: "cooktops", shapes: [box(336, 374, 228, 56)] },
+  { slug: "ovens", shapes: [box(332, 436, 236, 160)] },
+  { slug: "hardware", shapes: handleBoxes },
+] as const;
+
+const HINTS = [[450, 222], [254, 396], [276, 326], [450, 392], [450, 520], [152, 214], [90, 150]] as const;
 
 function Steel({ id, from, to }: { id: string; from: string; to: string }) {
   return (
@@ -28,9 +44,9 @@ function Steel({ id, from, to }: { id: string; from: string; to: string }) {
   );
 }
 
-export function LivingKitchenScene() {
+export function LivingKitchenScene({ labels }: { labels: Record<string, string> }) {
   return (
-    <svg className="ds-kitchen__svg" viewBox="0 0 900 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+    <svg className="ds-kitchen__svg" viewBox="0 0 900 640" preserveAspectRatio="xMidYMid slice" role="group" aria-label="آشپزخانه؛ روی هر وسیله بزنید تا مدل‌ها و قیمت‌ها را ببینید">
       <defs>
         <Steel id="k-steel" from="--ds-color-steel-500" to="--ds-color-steel-200" />
         <Steel id="k-steel-dark" from="--ds-color-graphite-700" to="--ds-color-graphite-600" />
@@ -242,19 +258,25 @@ export function LivingKitchenScene() {
 
       <rect className="ds-kitchen__vignette" width="900" height="640" fill="url(#k-vignette)" />
 
-      {/* Where to touch: dots that breathe until the first interaction */}
-      <g className="ds-kitchen__hints">
-        {([[427, 419], [450, 222], [252, 346], [450, 455]] as const).map(([x, y]) => (
-          <circle key={`${x}-${y}`} cx={x} cy={y} r="11" style={{ transformOrigin: `${x}px ${y}px` }} />
+      {/* One button per category. Each holds its outline (shown on hover, focus and selection) and its touch areas. */}
+      <g className="ds-kitchen__items">
+        {ITEMS.map((item) => (
+          <g key={item.slug} className="ds-kitchen__item" data-hit={item.slug} role="button" tabIndex={0} aria-label={labels[item.slug]}>
+            {item.shapes.map((d, i) => (
+              <path key={i} className="ds-kitchen__outline" d={d} />
+            ))}
+            {item.shapes.map((d, i) => (
+              <path key={`h${i}`} className="ds-kitchen__hit" d={d} />
+            ))}
+          </g>
         ))}
       </g>
 
-      {/* Touch areas (clicks are handled by one listener on the wrapper) */}
-      <g className="ds-kitchen__hits">
-        <rect data-hit="flame" x="340" y="352" width="220" height="82" />
-        <rect data-hit="hood" x="300" y="190" width="300" height="70" />
-        <rect data-hit="tap" x="190" y="312" width="130" height="92" />
-        <rect data-hit="oven" x="332" y="436" width="236" height="160" />
+      {/* Breathing dots show where to touch, until the first selection. */}
+      <g className="ds-kitchen__hints">
+        {HINTS.map(([x, y]) => (
+          <circle key={`${x}-${y}`} cx={x} cy={y} r="11" style={{ transformOrigin: `${x}px ${y}px` }} />
+        ))}
       </g>
     </svg>
   );

@@ -42,7 +42,7 @@
   .ds-hero__hint { display: none; }
 
   .ds-hero .ds-kitchen { gap: var(--ds-space-2); }
-  .ds-hero .ds-kitchen__stage { aspect-ratio: 16 / 10; }
+  .ds-hero .ds-kitchen__stage { aspect-ratio: 900 / 640; }
 
   @media (width >= 64rem) {
     .ds-hero__lead,
@@ -56,16 +56,31 @@
       padding-block: calc(4.5rem + var(--ds-space-5)) var(--ds-space-6);
       margin-block-start: -4.5rem;
     }
-    .ds-hero__grid { grid-template-columns: 5fr 6fr; gap: var(--ds-space-8); }
-    .ds-hero .ds-kitchen__stage { aspect-ratio: auto; block-size: clamp(16rem, calc(100svh - 28rem), 34rem); }
+    /* The kitchen is the centrepiece: shown whole at its own proportions, as large as the screen's height allows.
+       Its controls move beside the headline so the picker below still fits on the first screen. */
+    .ds-hero__grid {
+      grid-template-columns: 8fr 5fr;
+      grid-template-areas: "stage copy" "stage controls";
+      grid-template-rows: auto auto;
+      align-content: center;
+      gap: var(--ds-space-5) var(--ds-space-8);
+    }
+    .ds-hero__copy { grid-area: copy; align-self: end; }
+    .ds-hero__scene,
+    .ds-hero .ds-kitchen { display: contents; }
+    .ds-hero .ds-kitchen__stage {
+      grid-area: stage;
+      inline-size: min(100%, calc((100svh - 21rem) * 900 / 640));
+      justify-self: center;
+      align-self: center;
+    }
+    .ds-hero .ds-kitchen__controls { grid-area: controls; align-self: start; display: grid; justify-content: start; gap: var(--ds-space-4); }
   }
 
-  /* Short screens: give the picker priority over the hint line. */
+  /* Short screens: give the picker priority over the intro text. */
   @media (height < 50rem) {
-    .ds-hero__hint { display: none; }
+    .ds-hero__hint,
+    .ds-hero__lead { display: none; }
   }
 
-  @media (width < 64rem) and (height < 50rem) {
-    .ds-hero .ds-kitchen__stage { aspect-ratio: 16 / 9; }
-  }
 }

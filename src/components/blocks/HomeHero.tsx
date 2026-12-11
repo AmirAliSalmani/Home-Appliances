@@ -1,11 +1,13 @@
 import { preload } from "react-dom";
 import { LivingKitchen } from "@/components/features/hero/LivingKitchen";
 import { LivingKitchenScene } from "@/components/scenes/LivingKitchenScene";
+import { CategoryRail } from "@/components/blocks/home/CategoryRail";
 import { ButtonLink } from "@/components/ui/Button";
 import "./HomeHero.css";
 
 /**
- * The home page's opening: a headline and two actions beside a kitchen that comes alive when touched.
+ * The home page's first screen: a headline and two actions beside a kitchen that comes alive when touched,
+ * with the category picker underneath so choosing an appliance never needs a scroll.
  * Copy is placeholder (TODO(client): confirm wording and years of trade).
  */
 export function HomeHero() {
@@ -36,6 +38,9 @@ export function HomeHero() {
         <div className="ds-hero__scene">
           <LivingKitchen scene={<LivingKitchenScene />} />
         </div>
+      </div>
+      <div className="ds-wrap ds-hero__rail">
+        <CategoryRail />
       </div>
     </section>
   );

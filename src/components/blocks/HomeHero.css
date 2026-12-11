@@ -1,22 +1,24 @@
 @layer components {
   .ds-hero {
-    padding-block: var(--ds-space-8) var(--ds-space-9);
+    display: grid;
+    gap: var(--ds-space-5);
+    padding-block: var(--ds-space-4) var(--ds-space-5);
     color: var(--ds-text-on-inverse);
     background: var(--ds-surface-inverse);
   }
 
-  .ds-hero__grid { display: grid; gap: var(--ds-space-7); align-items: center; }
+  .ds-hero__grid { display: grid; gap: var(--ds-space-4); align-items: center; }
 
-  .ds-hero__copy { display: grid; gap: var(--ds-space-5); justify-items: start; }
+  .ds-hero__copy { display: grid; gap: var(--ds-space-4); justify-items: start; }
 
   .ds-hero__title {
     max-inline-size: var(--ds-measure-headline);
     margin: 0;
     color: var(--ds-text-on-inverse);
     font-family: var(--ds-font-display);
-    font-size: var(--ds-text-hero-size);
+    font-size: var(--ds-text-display-size);
     font-weight: var(--ds-text-hero-weight);
-    line-height: var(--ds-text-hero-line);
+    line-height: var(--ds-text-display-line);
   }
 
   .ds-hero__lead {
@@ -31,12 +33,39 @@
 
   .ds-hero__hint { margin: 0; color: var(--ds-text-secondary-on-inverse); font-size: var(--ds-text-caption-size); }
 
-  .ds-hero__scene { min-inline-size: 0; }
+  .ds-hero__scene,
+  .ds-hero__rail { min-inline-size: 0; }
+
+  /* Below desktop: headline, the kitchen and the picker, nothing else, so all three share the first screen. */
+  .ds-hero__lead,
+  .ds-hero__actions,
+  .ds-hero__hint { display: none; }
+
+  .ds-hero .ds-kitchen { gap: var(--ds-space-2); }
+  .ds-hero .ds-kitchen__stage { aspect-ratio: 16 / 10; }
 
   @media (width >= 64rem) {
-    /* The header is transparent over the hero on large screens, so the hero slides up behind it. */
-    .ds-hero { padding-block: calc(4.5rem + var(--ds-space-7)) var(--ds-space-9); margin-block-start: -4.5rem; }
+    .ds-hero__lead,
+    .ds-hero__hint { display: revert; }
+    .ds-hero__actions { display: flex; }
+
+    /* The header is transparent over the hero on large screens, so the hero slides up behind it and fills the screen. */
+    .ds-hero {
+      grid-template-rows: 1fr auto;
+      min-block-size: calc(100svh - 2.75rem);
+      padding-block: calc(4.5rem + var(--ds-space-5)) var(--ds-space-6);
+      margin-block-start: -4.5rem;
+    }
     .ds-hero__grid { grid-template-columns: 5fr 6fr; gap: var(--ds-space-8); }
-    .ds-hero .ds-kitchen__stage { aspect-ratio: 9 / 7; }
+    .ds-hero .ds-kitchen__stage { aspect-ratio: auto; block-size: clamp(16rem, calc(100svh - 28rem), 34rem); }
+  }
+
+  /* Short screens: give the picker priority over the hint line. */
+  @media (height < 50rem) {
+    .ds-hero__hint { display: none; }
+  }
+
+  @media (width < 64rem) and (height < 50rem) {
+    .ds-hero .ds-kitchen__stage { aspect-ratio: 16 / 9; }
   }
 }

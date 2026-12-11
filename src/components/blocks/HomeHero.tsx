@@ -7,9 +7,8 @@ import { ButtonLink } from "@/components/ui/Button";
 import "./HomeHero.css";
 
 /**
- * The home page's first screen: a drawn kitchen in which every appliance is a product category. Tapping one lights it
- * and shows what a buyer wants first (models, price range, sizes, two products). The category picker sits underneath,
- * so choosing never needs a scroll. Copy is placeholder (TODO(client): confirm wording and years of trade).
+ * The home page's first screen: a drawn kitchen in which everything is something the shop sells. Tapping an item lights it
+ * and opens that category. The category picker sits underneath, so choosing never needs a scroll. Copy is placeholder (TODO(client): confirm wording and years of trade).
  */
 export function HomeHero() {
   // The headline is the largest text on the page: load its font early so it does not swap and nudge the layout.
@@ -43,7 +42,7 @@ export function HomeHero() {
                   تماس با فروشگاه
                 </ButtonLink>
               </div>
-              <p className="ds-hero__hint">روی هر وسیله بزنید تا مدل‌ها، قیمت و اندازه‌ها را ببینید.</p>
+              <p className="ds-hero__hint">روی هر وسیله بزنید تا روشن شود و به محصولات همان وسیله بروید.</p>
             </div>
           }
         />

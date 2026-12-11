@@ -56,7 +56,7 @@ export function Oven() {
   );
 }
 
-/** Four-burner gas hob in black glass with brass burner caps and cast-iron grates; one flame ring, a pot on the left. */
+/** Four-burner gas hob in black glass with brass burner caps and cast-iron grates; one flame ring. */
 export function Cooktop() {
   return (
     <g>
@@ -73,18 +73,6 @@ export function Cooktop() {
       {BURNER_X.map((x) => (
         <path key={`g${x}`} className="ds-kitchen__grate" d={`M${x - 24} 388H${x + 24}M${x - 20} 383V392M${x + 20} 383V392M${x} 384V392`} />
       ))}
-
-      {/* A stockpot on the left burner, steel with a glass-free lid */}
-      <g>
-        <ellipse cx="372" cy="388" rx="27" ry="4" fill="url(#k-contact)" />
-        <rect x="350" y="352" width="44" height="34" rx="3" fill="url(#k-steel)" />
-        <rect x="350" y="352" width="44" height="34" rx="3" fill="url(#k-brush)" />
-        <rect x="347" y="349" width="50" height="6" rx="3" fill="url(#k-steel)" />
-        <rect x="364" y="341" width="16" height="9" rx="4" fill="#1a1f22" />
-        <rect x="341" y="360" width="9" height="4" rx="2" fill="#1a1f22" />
-        <rect x="394" y="360" width="9" height="4" rx="2" fill="#1a1f22" />
-        <rect x="350" y="352" width="10" height="34" rx="3" fill="#fff" opacity="0.18" />
-      </g>
 
       <ellipse className="ds-kitchen__flame-glow" cx="427" cy="384" rx="60" ry="46" fill="url(#k-glow)" />
       <g className="ds-kitchen__flames">

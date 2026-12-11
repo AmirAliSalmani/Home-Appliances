@@ -11,22 +11,9 @@ export function Room() {
       {/* Backsplash */}
       <rect x="0" y="252" width="900" height="124" fill="url(#k-tiles)" />
       <rect x="0" y="252" width="900" height="124" className="ds-kitchen__tile-gloss" fill="url(#k-reflect)" opacity="0.35" />
-      <rect x="0" y="262" width="900" height="24" fill="url(#k-khatam)" />
-      <rect x="0" y="262" width="900" height="2" fill="#000" opacity="0.4" />
-      <rect x="0" y="284" width="900" height="2" fill="url(#k-brass-h)" opacity="0.9" />
       <polygon points="110,252 250,252 170,376 30,376" fill="#fff" opacity="0.04" />
       <polygon points="610,252 700,252 620,376 530,376" fill="#fff" opacity="0.035" />
       <rect x="0" y="250" width="900" height="3" fill="url(#k-brass-h)" opacity="0.85" />
-      {/* Wall socket, low and to the side, the way real kitchens have them */}
-      <g>
-        <rect x="796" y="290" width="26" height="34" rx="3" fill={C.white} opacity="0.92" />
-        <rect x="796" y="290" width="26" height="34" rx="3" fill="url(#k-sheen)" />
-        <circle cx="805" cy="301" r="1.6" fill="#222" />
-        <circle cx="813" cy="301" r="1.6" fill="#222" />
-        <circle cx="805" cy="313" r="1.6" fill="#222" />
-        <circle cx="813" cy="313" r="1.6" fill="#222" />
-      </g>
-
       {/* Light under the upper cabinets */}
       {[24, 614].map((x) => (
         <g key={x}>

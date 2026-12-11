@@ -55,18 +55,6 @@ export function Defs() {
         ))}
       </pattern>
 
-      {/* A band of lapis tiles with a brass eight-pointed star, as on old Persian walls. */}
-      <pattern id="k-khatam" width="24" height="24" patternUnits="userSpaceOnUse">
-        <rect width="24" height="24" fill="#1c3566" />
-        <rect width="24" height="24" fill="url(#k-sheen)" />
-        <g fill="none" stroke={C.brass} strokeWidth="1">
-          <rect x="5" y="5" width="14" height="14" />
-          <rect x="5" y="5" width="14" height="14" transform="rotate(45 12 12)" />
-        </g>
-        <circle cx="12" cy="12" r="2" fill={C.brassLight} />
-        <path d="M0 0h24v24H0z" fill="none" stroke="#0e1d3d" strokeWidth="1.4" />
-      </pattern>
-
       {/* Wood grain: long wavering lines over a flat wood colour. */}
       <pattern id="k-grain" width="46" height="180" patternUnits="userSpaceOnUse">
         {[6, 15, 24, 33, 41].map((x, i) => (

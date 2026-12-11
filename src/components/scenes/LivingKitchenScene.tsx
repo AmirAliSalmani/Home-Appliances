@@ -19,7 +19,7 @@ const handleBoxes = [730, 758].map((x) => box(x - 12, 188, 29, 50)).concat([146,
 
 /** The seven categories as they appear in the drawing: outline paths in the 900x640 space. */
 const ITEMS = [
-  { slug: "mdf", shapes: [box(614, 56, 262, 196), box(24, 430, 146, 172), box(170, 430, 162, 172), box(568, 430, 162, 172), box(730, 430, 146, 172)] },
+  { slug: "mdf", shapes: [box(24, 56, 262, 196), box(614, 56, 262, 196), box(24, 430, 146, 172), box(170, 430, 162, 172), box(568, 430, 162, 172), box(730, 430, 146, 172)] },
   { slug: "hoods", shapes: ["M412 40H488V190H562L598 256H302L338 190H412Z"] },
   { slug: "sinks", shapes: [box(190, 376, 130, 34)] },
   { slug: "faucets", shapes: [box(236, 314, 84, 64)] },
@@ -28,7 +28,7 @@ const ITEMS = [
   { slug: "hardware", shapes: handleBoxes },
 ] as const;
 
-const HINTS = [[450, 222], [254, 396], [276, 326], [450, 392], [450, 520], [152, 470], [690, 140]] as const;
+const HINTS = [[450, 222], [254, 396], [276, 326], [450, 392], [450, 520], [152, 470], [120, 130]] as const;
 
 export function LivingKitchenScene({ labels }: { labels: Record<string, string> }) {
   return (

@@ -75,9 +75,8 @@
     }
   }
 
-  /* Short screens: give the picker priority over the intro text and the product links. */
+  /* Short screens: give the picker priority over the intro text. */
   @media (height < 50rem) {
-    .ds-hero__lead,
-    .ds-shop__products { display: none; }
+    .ds-hero__lead { display: none; }
   }
 }

@@ -5,63 +5,20 @@
     block-size: 100%;
   }
 
-  /* ----- Still scene ----- */
-  .ds-kitchen__tile-line { fill: none; stroke: var(--ds-color-graphite-700); stroke-width: 1; opacity: 0.55; }
-  .ds-kitchen__sheen { pointer-events: none; }
-  .ds-kitchen__crock { fill: var(--ds-color-steel-300); stroke: var(--ds-color-steel-600); stroke-width: 1.5; }
-  .ds-kitchen__props > path:not(.ds-kitchen__kettle, .ds-kitchen__kettle-handle) { fill: none; stroke: var(--ds-color-steel-200); stroke-linecap: round; stroke-width: 3; }
-  .ds-kitchen__board { fill: color-mix(in srgb, var(--ds-color-ember-300) 55%, var(--ds-color-steel-300)); }
-  .ds-kitchen__kettle { fill: var(--ds-color-steel-300); stroke: var(--ds-color-steel-600); stroke-linejoin: round; stroke-width: 2; }
-  .ds-kitchen__kettle-handle { fill: none; stroke: var(--ds-color-graphite-900); stroke-linecap: round; stroke-width: 4; }
-  .ds-kitchen__floor { fill: var(--ds-color-graphite-950); }
-  .ds-kitchen__plinth { fill: var(--ds-color-graphite-950); }
-
-  .ds-kitchen__cabinet rect:not(.ds-kitchen__handle, .ds-kitchen__sheen, .ds-kitchen__panel, .ds-kitchen__ao) {
-    fill: var(--kitchen-finish, var(--ds-color-steel-200));
-    transition: fill 300ms var(--ds-ease-out);
-  }
-
-  .ds-kitchen__cabinet path {
-    fill: none;
-    stroke: color-mix(in srgb, var(--ds-color-graphite-950) 35%, transparent);
-    stroke-width: 2;
-  }
-
-  .ds-kitchen__handle { stroke: color-mix(in srgb, var(--ds-color-graphite-950) 40%, transparent); stroke-width: 0.6; }
-
-  /* Door panels: a lit top-left edge and a shaded bottom-right edge make them read as raised. */
-  .ds-kitchen__panel { fill: none; stroke: color-mix(in srgb, var(--ds-color-graphite-950) 22%, transparent); stroke-width: 2; }
-
-  .ds-kitchen__ao,
-  .ds-kitchen__vignette,
-  .ds-kitchen__gloss,
-  .ds-kitchen__reflect { pointer-events: none; }
-  .ds-kitchen__gloss { fill: var(--ds-color-white); opacity: 0.05; }
-  .ds-kitchen__stone-edge { fill: var(--ds-color-steel-50); opacity: 0.7; }
-
+  /* ----- Still scene: only what takes interface colours. Materials and food are coloured in the markup (kitchen/palette.ts). ----- */
   .ds-kitchen__edge { fill: none; stroke: var(--ds-color-steel-50); stroke-opacity: 0.35; stroke-width: 1; }
   .ds-kitchen__slots { fill: none; stroke: var(--ds-color-graphite-800); stroke-opacity: 0.55; stroke-width: 1.5; stroke-dasharray: 5 3; }
   .ds-kitchen__hoodlight { fill: var(--ds-color-steel-300); }
+  .ds-kitchen__grille { fill: var(--ds-color-graphite-900); stroke: var(--ds-color-steel-500); stroke-width: 1.5; }
+  .ds-kitchen__fan ellipse { fill: var(--ds-color-steel-500); }
+  .ds-kitchen__fan { transform-origin: 450px 222px; transform-box: view-box; }
   .ds-kitchen[data-hood="on"] .ds-kitchen__hoodlight { fill: var(--ds-color-firouzeh-300); }
 
-  .ds-kitchen__rack { fill: none; stroke: var(--ds-color-steel-600); stroke-width: 2; opacity: 0.8; }
-  .ds-kitchen__display { fill: var(--ds-color-graphite-900); }
-  .ds-kitchen[data-oven="on"] .ds-kitchen__display { fill: var(--ds-color-firouzeh-300); }
-  
+  .ds-kitchen__basin { fill: var(--ds-color-steel-500); stroke: var(--ds-color-steel-600); stroke-width: 2; }
   .ds-kitchen__basin-in { stroke: var(--ds-color-graphite-900); stroke-opacity: 0.5; stroke-width: 1; }
   .ds-kitchen__drain { fill: var(--ds-color-graphite-900); }
   .ds-kitchen__aerator { fill: var(--ds-color-steel-500); }
   .ds-kitchen__lever { fill: none; stroke: var(--ds-color-steel-300); stroke-linecap: round; stroke-width: 4.5; }
-  .ds-kitchen__grate { fill: none; stroke: var(--ds-color-graphite-600); stroke-linecap: round; stroke-width: 2.4; }
-
-  .ds-kitchen__hoodbar { fill: var(--ds-color-graphite-600); }
-  .ds-kitchen__grille { fill: var(--ds-color-graphite-900); stroke: var(--ds-color-steel-500); stroke-width: 1.5; }
-  .ds-kitchen__fan ellipse { fill: var(--ds-color-steel-500); }
-  .ds-kitchen__fan { transform-origin: 450px 222px; transform-box: view-box; }
-
-  .ds-kitchen__counter-edge { fill: var(--ds-color-steel-600); }
-
-  .ds-kitchen__basin { fill: var(--ds-color-steel-500); stroke: var(--ds-color-steel-600); stroke-width: 2; }
 
   .ds-kitchen__tap,
   .ds-kitchen__tap-shine {
@@ -74,17 +31,22 @@
   .ds-kitchen__tap-shine { stroke: var(--ds-color-steel-50); stroke-width: 1.8; opacity: 0.8; }
   .ds-kitchen__tap-base { fill: var(--ds-color-steel-300); stroke: var(--ds-color-steel-600); stroke-width: 1.5; }
 
-  .ds-kitchen__cooktop { fill: var(--ds-color-graphite-950); stroke: var(--ds-color-graphite-600); stroke-width: 1.5; }
-  .ds-kitchen__burner ellipse { fill: var(--ds-color-graphite-800); stroke: var(--ds-color-steel-600); stroke-width: 1.5; }
-  .ds-kitchen__burner ellipse + ellipse { fill: var(--ds-color-graphite-950); }
+  .ds-kitchen__grate { fill: none; stroke: var(--ds-color-graphite-600); stroke-linecap: round; stroke-width: 2.4; }
 
-  .ds-kitchen__knob circle { fill: var(--ds-color-steel-200); stroke: var(--ds-color-steel-600); stroke-width: 1.5; }
+  .ds-kitchen__knob-cap { fill: var(--ds-color-steel-200); stroke: var(--ds-color-steel-600); stroke-width: 1.5; }
   .ds-kitchen__knob path { stroke: var(--ds-color-graphite-900); stroke-linecap: round; stroke-width: 2; }
 
-  .ds-kitchen__glass { fill: var(--ds-color-graphite-950); fill-opacity: 0.9; stroke: var(--ds-color-graphite-600); stroke-width: 2; }
+  .ds-kitchen__glass { fill-opacity: 0.8; stroke: var(--ds-color-graphite-600); stroke-width: 2; }
   .ds-kitchen__glint { fill: var(--ds-color-steel-50); opacity: 0.07; }
   .ds-kitchen__ovenhandle { stroke: var(--ds-color-steel-600); stroke-width: 1; }
   .ds-kitchen__lamp-room { fill: var(--ds-color-graphite-900); }
+  .ds-kitchen__rack { fill: none; stroke: var(--ds-color-steel-600); stroke-width: 2; opacity: 0.8; }
+  .ds-kitchen__display { fill: var(--ds-color-graphite-900); }
+  .ds-kitchen[data-oven="on"] .ds-kitchen__display { fill: var(--ds-color-firouzeh-300); }
+
+  .ds-kitchen__ao,
+  .ds-kitchen__reflect,
+  .ds-kitchen__tile-gloss { pointer-events: none; }
 
   /* ----- Off states (everything that lights is hidden until switched on) ----- */
   .ds-kitchen__cone,
@@ -158,7 +120,7 @@
 
   .ds-kitchen[data-flame="on"] .ds-kitchen__flame { opacity: 1; transform: scaleY(1); transition-delay: calc(var(--i) * 35ms); }
   .ds-kitchen[data-flame="on"] .ds-kitchen__knob[data-lit] { transform: rotate(90deg); }
-  .ds-kitchen[data-flame="on"] .ds-kitchen__knob[data-lit] circle { stroke: var(--ds-color-firouzeh-500); }
+  .ds-kitchen[data-flame="on"] .ds-kitchen__knob[data-lit] .ds-kitchen__knob-cap { stroke: var(--ds-color-firouzeh-500); }
 
   .ds-kitchen[data-tap="on"] .ds-kitchen__ripples { opacity: 1; transition: opacity 300ms var(--ds-ease-out) 380ms; }
 

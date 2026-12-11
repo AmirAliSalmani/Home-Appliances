@@ -31,6 +31,7 @@
 
   /* Door panels: a lit top-left edge and a shaded bottom-right edge make them read as raised. */
   .ds-kitchen__panel { fill: none; stroke: color-mix(in srgb, var(--ds-color-graphite-950) 22%, transparent); stroke-width: 2; }
+
   .ds-kitchen__ao,
   .ds-kitchen__vignette,
   .ds-kitchen__gloss,

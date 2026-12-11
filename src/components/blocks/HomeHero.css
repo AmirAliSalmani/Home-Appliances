@@ -56,23 +56,23 @@
       padding-block: calc(4.5rem + var(--ds-space-5)) var(--ds-space-6);
       margin-block-start: -4.5rem;
     }
+
     /* The kitchen is the centrepiece: shown whole at its own proportions, as large as the screen's height allows.
        Its controls move beside the headline so the picker below still fits on the first screen. */
     .ds-hero__grid {
-      grid-template-columns: 8fr 5fr;
-      grid-template-areas: "stage copy" "stage controls";
-      grid-template-rows: auto auto;
+      grid-template: "stage copy" auto "stage controls" auto / 8fr 5fr;
       align-content: center;
       gap: var(--ds-space-5) var(--ds-space-8);
     }
     .ds-hero__copy { grid-area: copy; align-self: end; }
+
     .ds-hero__scene,
     .ds-hero .ds-kitchen { display: contents; }
+
     .ds-hero .ds-kitchen__stage {
       grid-area: stage;
       inline-size: min(100%, calc((100svh - 21rem) * 900 / 640));
-      justify-self: center;
-      align-self: center;
+      place-self: center center;
     }
     .ds-hero .ds-kitchen__controls { grid-area: controls; align-self: start; display: grid; justify-content: start; gap: var(--ds-space-4); }
   }

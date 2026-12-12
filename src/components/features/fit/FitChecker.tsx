@@ -1,22 +1,28 @@
 "use client";
 
 import { useId, useState } from "react";
+import { TextInput } from "@/components/ui/TextInput";
 import { checkFit, FIT_CATEGORIES, parseCm, type Axis, type Verdict } from "@/lib/fit";
 import type { Dimensions } from "@/lib/catalog";
 import { formatNumber } from "@/lib/persian";
+import "./FitChecker.css";
 
-const VERDICT_TEXT: Record<Verdict, string> = {
+const HEADLINE: Record<Verdict, string> = {
   unknown: "ابعاد فضای خود را وارد کنید تا بررسی شود.",
   fits: "جا می‌شود",
-  tight: "جا می‌شود، اما فضای خالی کم است؛ پیش از خرید با فروشگاه هماهنگ کنید",
+  tight: "جا می‌شود، اما خیلی تنگ است",
   "too-big": "بزرگ‌تر از فضای شما است",
 };
 
 const AXIS_NAME: Record<Axis, string> = { width: "عرض", depth: "عمق", height: "ارتفاع" };
 
+/** Millimetres are what a carpenter measures with, so gaps are shown in them. */
+const mm = (cm: number) => formatNumber(Math.round(Math.abs(cm) * 10));
+
 /**
- * Lets the customer type the size of their cabinet or niche and see, drawn to scale, whether the product fits.
- * Front view only (width x height); depth is compared in text. The drawing animates between sizes.
+ * "Will it fit?" Type the size of the cabinet or niche and the product's outline, drawn to the same scale, settles into it.
+ * Turquoise means it fits; steel means it fits with almost no room (the gap is shown in millimetres); a plain grey outline
+ * and a clear sentence mean it is too big. The verdict is always written too, so colour is never the only signal.
  */
 export function FitChecker({ dimensions, categorySlug }: { dimensions: Dimensions; categorySlug: string }) {
   const cfg = FIT_CATEGORIES[categorySlug];
@@ -31,7 +37,7 @@ export function FitChecker({ dimensions, categorySlug }: { dimensions: Dimension
   };
   const result = checkFit(dimensions, opening);
 
-  // Drawing: product (solid) and opening (dashed), centred, to one shared scale.
+  // Product (solid) and opening (dashed), centred, to one shared scale.
   const pw = dimensions.widthCm;
   const ph = dimensions.heightCm;
   const ow = opening.width ?? pw;
@@ -44,54 +50,61 @@ export function FitChecker({ dimensions, categorySlug }: { dimensions: Dimension
   };
 
   return (
-    <section className="fit" aria-labelledby={`${id}-t`}>
-      <h2 id={`${id}-t`}>{cfg.title}</h2>
-      <p className="hint">ابعاد داخلی فضای نصب را به سانتی‌متر وارد کنید. فقط مواردی که پر کنید بررسی می‌شود.</p>
-      <div className="fit__grid">
-        <div className="fit__inputs">
+    <section className="ds-fit" aria-labelledby={`${id}-t`} data-verdict={result.verdict}>
+      <h2 id={`${id}-t`} className="ds-fit__title">
+        {cfg.title}
+      </h2>
+      <p className="ds-fit__hint">اندازه‌ی داخلی فضای نصب را به سانتی‌متر وارد کنید. فقط مواردی که پر کنید بررسی می‌شود.</p>
+      <div className="ds-fit__grid">
+        <div className="ds-fit__inputs">
           {(Object.entries(cfg.axes) as [Axis, string][]).map(([axis, label]) => (
-            <div className="field" key={axis}>
-              <label htmlFor={`${id}-${axis}`}>
-                {label} (سانتی‌متر)
-              </label>
-              <input
-                id={`${id}-${axis}`}
-                inputMode="decimal"
-                dir="ltr"
-                placeholder={formatNumber(Math.round({ width: dimensions.widthCm, depth: dimensions.depthCm, height: dimensions.heightCm }[axis] + 5))}
-                value={raw[axis] ?? ""}
-                onChange={(e) => setRaw((r) => ({ ...r, [axis]: e.target.value }))}
-                aria-invalid={Boolean(raw[axis]) && opening[axis] === undefined}
-              />
-            </div>
+            <TextInput
+              key={axis}
+              label={label}
+              unit="سانتی‌متر"
+              ltr
+              inputMode="decimal"
+              placeholder={formatNumber(Math.round({ width: dimensions.widthCm, depth: dimensions.depthCm, height: dimensions.heightCm }[axis] + 5))}
+              value={raw[axis] ?? ""}
+              onChange={(e) => setRaw((r) => ({ ...r, [axis]: e.target.value }))}
+              error={raw[axis] && opening[axis] === undefined ? "عدد را به سانتی‌متر بنویسید، مثلاً ۶۵ یا ۶۵٫۵" : undefined}
+            />
           ))}
         </div>
 
-        <figure className="fit__figure">
-          <svg viewBox="0 0 340 190" role="img" aria-label="مقایسه‌ی اندازه‌ی محصول با فضای شما، به مقیاس">
-            <rect className={`fit__open fit__open--${result.verdict}`} x="0" y="0" width="1" height="1" style={box(ow, oh)} vectorEffect="non-scaling-stroke" />
-            <rect className="fit__product" x="0" y="0" width="1" height="1" style={box(pw, ph)} vectorEffect="non-scaling-stroke" />
+        <figure className="ds-fit__figure">
+          <svg viewBox="0 0 340 190" role="img" aria-label="مقایسه‌ی اندازه‌ی محصول با فضای شما، به یک مقیاس">
+            <rect className="ds-fit__open" x="0" y="0" width="1" height="1" style={box(ow, oh)} vectorEffect="non-scaling-stroke" />
+            <rect className="ds-fit__product" x="0" y="0" width="1" height="1" style={box(pw, ph)} vectorEffect="non-scaling-stroke" />
           </svg>
           <figcaption>
-            <span className="fit__key fit__key--product" /> محصول
-            <span className="fit__key fit__key--open" /> فضای شما
+            <span className="ds-fit__key ds-fit__key--product" /> محصول
+            <span className="ds-fit__key ds-fit__key--open" /> فضای شما
           </figcaption>
         </figure>
       </div>
 
-      <div className={`fit__verdict fit__verdict--${result.verdict}`} role="status" aria-live="polite">
-        <strong>{VERDICT_TEXT[result.verdict]}</strong>
-        {result.axes.length > 0 && (
-          <ul>
-            {result.axes.map((a) => (
-              <li key={a.axis}>
-                {AXIS_NAME[a.axis]}: {a.clearance >= 0 ? `${formatNumber(a.clearance)} سانتی‌متر فضای خالی` : `${formatNumber(Math.abs(a.clearance))} سانتی‌متر بزرگ‌تر از فضای شما`}
-              </li>
-            ))}
-          </ul>
-        )}
+      <div className="ds-fit__verdict" role="status" aria-live="polite">
+        <svg viewBox="0 0 20 20" width="22" height="22" aria-hidden="true" focusable="false" className="ds-fit__mark">
+          {result.verdict === "fits" && <path d="m4 10.5 4 4 8-9" />}
+          {result.verdict === "tight" && <path d="M4 10h12M4 6v8M16 6v8" />}
+          {result.verdict === "too-big" && <path d="M5 5l10 10M15 5 5 15" />}
+          {result.verdict === "unknown" && <path d="M10 6v5M10 14v.2" />}
+        </svg>
+        <div>
+          <strong>{HEADLINE[result.verdict]}</strong>
+          {result.axes.length > 0 && (
+            <ul>
+              {result.axes.map((a) => (
+                <li key={a.axis}>
+                  {AXIS_NAME[a.axis]}: {a.clearance >= 0 ? `${mm(a.clearance)} میلی‌متر فضای خالی` : `${mm(a.clearance)} میلی‌متر بزرگ‌تر از فضای شما`}
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
       </div>
-      <p className="hint">این بررسی فقط یک راهنمای اولیه است. فاصله‌ی لازم برای نصب، لوله‌کشی و برش را با فروشگاه هماهنگ کنید.</p>
+      <p className="ds-fit__hint">این بررسی فقط یک راهنمای اولیه است. فاصله‌ی لازم برای نصب، لوله‌کشی و برش را با فروشگاه هماهنگ کنید.</p>
     </section>
   );
 }

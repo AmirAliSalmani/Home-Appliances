@@ -76,6 +76,19 @@ export function queryProducts(query: ProductQuery = {}): Product[] {
   return result;
 }
 
+/** Products set by hand as usual companions of this one, in the order given, skipping any that no longer exist. */
+export function pairedProducts(product: Product): Product[] {
+  return (product.pairsWith ?? []).map(getProduct).filter((p): p is Product => Boolean(p));
+}
+
+/** In-stock products of the same category, for when this one cannot be bought now. */
+export function alternativesTo(product: Product, limit = 3): Product[] {
+  return source
+    .products()
+    .filter((p) => p.categorySlug === product.categorySlug && p.slug !== product.slug && p.availability === "in-stock")
+    .slice(0, limit);
+}
+
 export function relatedProducts(product: Product, limit = 4): Product[] {
   return source
     .products()

@@ -14,13 +14,13 @@ const KB = 1024;
  * pass until each is rebuilt. Add a route to `rebuiltRoutes` when it moves; delete the allowance when none are left.
  */
 const legacyFontAllowance = 165 * KB;
-const rebuiltRoutes = new Set(["home", "category"]);
+const rebuiltRoutes = new Set(["home", "category", "product"]);
 /**
  * The catalogue pages carry more of our own code than the home page: the image runtime (about 8 KB, needed as soon as
  * real photographs arrive), the filter and compare controls, and the saved-list state. Their gate is 190 KB, still
  * below the 200 KB this kind of page usually ships. Everything else keeps the 170 KB gate.
  */
-const jsGateByRoute: Record<string, number> = { category: 190 * KB };
+const jsGateByRoute: Record<string, number> = { category: 190 * KB, product: 190 * KB };
 export const budgets = { js: 170 * KB, css: 35 * KB, fonts: 140 * KB, thirdParty: 0 };
 const budgetRoutes = routes.filter((r) => ["home", "category", "product", "contact"].includes(r.name));
 

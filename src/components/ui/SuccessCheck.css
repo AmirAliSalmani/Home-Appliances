@@ -1,0 +1,30 @@
+@layer components {
+  .ds-success {
+    color: var(--ds-on-light);
+    fill: none;
+    stroke: currentcolor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 3;
+  }
+
+  :where(.ds-dark) .ds-success { color: var(--ds-on-dark); }
+
+  .ds-success__ring,
+  .ds-success__tick {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: ds-draw var(--ds-dur-ignite) var(--ds-ease-out) forwards;
+  }
+
+  .ds-success__tick { animation-delay: 280ms; }
+
+  @keyframes ds-draw {
+    to { stroke-dashoffset: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ds-success__ring,
+    .ds-success__tick { stroke-dashoffset: 0; animation: none; }
+  }
+}

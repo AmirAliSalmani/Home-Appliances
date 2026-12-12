@@ -1,0 +1,70 @@
+/* Layer: reset. The browser defaults we never want, nothing more. Everything here is overridden by the layers above it. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  text-rendering: optimizelegibility;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0 0 0.6em;
+  font-weight: 800;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+
+h1,
+h2 {
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+h1 { font-size: clamp(1.9rem, 4.4vw, 3rem); }
+h2 { font-size: clamp(1.55rem, 2.8vw, 2.1rem); }
+h3 { font-size: 1.1rem; }
+
+p { margin: 0 0 1em; }
+
+a {
+  color: inherit;
+  text-decoration-color: color-mix(in srgb, currentcolor 35%, transparent);
+  text-underline-offset: 0.25em;
+}
+
+a:hover { text-decoration-color: currentcolor; }
+
+img,
+svg { max-inline-size: 100%; }
+
+ul,
+ol {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+button,
+input,
+textarea,
+select {
+  color: inherit;
+  font: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}

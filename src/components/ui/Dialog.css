@@ -1,0 +1,151 @@
+@layer components {
+  .ds-dialog {
+    max-inline-size: none;
+    max-block-size: none;
+    padding: 0;
+    color: var(--ds-text-primary);
+    background: transparent;
+    border: 0;
+    overscroll-behavior: contain;
+  }
+
+  .ds-dialog::backdrop {
+    background: color-mix(in srgb, var(--ds-color-graphite-950) 62%, transparent);
+    opacity: 0;
+    transition: opacity var(--ds-dur-state) var(--ds-ease-out);
+  }
+
+  .ds-dialog[open]::backdrop { opacity: 1; }
+
+  @starting-style {
+    .ds-dialog[open]::backdrop { opacity: 0; }
+  }
+
+  /* Stop the page behind from scrolling while a dialog is open. */
+  html:has(.ds-dialog[open]) { overflow: hidden; }
+
+  .ds-dialog__panel {
+    display: flex;
+    flex-direction: column;
+    background: var(--ds-surface-raised);
+    box-shadow: var(--ds-elevation-overlay);
+  }
+
+  .ds-dialog--dialog {
+    inline-size: min(34rem, calc(100% - var(--ds-space-6)));
+    margin: auto;
+  }
+
+  .ds-dialog--dialog .ds-dialog__panel {
+    max-block-size: calc(100dvh - var(--ds-space-6));
+    border-radius: var(--ds-radius-dialog);
+  }
+
+  .ds-dialog--drawer {
+    inline-size: min(26rem, 92%);
+    block-size: 100dvh;
+    margin-block: 0;
+    margin-inline: auto 0;
+  }
+
+  .ds-dialog--drawer .ds-dialog__panel {
+    block-size: 100%;
+    border-radius: var(--ds-radius-dialog) 0 0 var(--ds-radius-dialog);
+  }
+
+  :dir(rtl) .ds-dialog--drawer .ds-dialog__panel {
+    border-radius: 0 var(--ds-radius-dialog) var(--ds-radius-dialog) 0;
+  }
+
+  .ds-dialog--sheet {
+    inline-size: 100%;
+    max-inline-size: none;
+    block-size: fit-content;
+    margin-block: auto 0;
+    margin-inline: 0;
+  }
+
+  .ds-dialog--sheet .ds-dialog__panel {
+    max-block-size: 85dvh;
+    border-radius: var(--ds-radius-dialog) var(--ds-radius-dialog) 0 0;
+  }
+
+  /* Enter: a short rise (dialog) or slide (drawer). Transform and opacity only. */
+  .ds-dialog[open] .ds-dialog__panel {
+    transition:
+      transform var(--ds-dur-reveal) var(--ds-ease-out),
+      opacity var(--ds-dur-reveal) var(--ds-ease-out);
+  }
+
+  @starting-style {
+    .ds-dialog--dialog[open] .ds-dialog__panel {
+      opacity: 0;
+      transform: translateY(var(--ds-distance-reveal));
+    }
+
+    .ds-dialog--sheet[open] .ds-dialog__panel {
+      transform: translateY(100%);
+    }
+
+    .ds-dialog--drawer[open] .ds-dialog__panel {
+      transform: translateX(-100%);
+    }
+
+    :dir(rtl) .ds-dialog--drawer[open] .ds-dialog__panel {
+      transform: translateX(100%);
+    }
+  }
+
+  .ds-dialog__head {
+    display: flex;
+    gap: var(--ds-space-3);
+    align-items: center;
+    justify-content: space-between;
+    padding-block: var(--ds-space-4);
+    padding-inline: var(--ds-space-5);
+    border-block-end: var(--ds-border-hairline) solid var(--ds-color-steel-300);
+  }
+
+  .ds-dialog__title {
+    margin: 0;
+    font-size: var(--ds-text-title-m-size);
+    font-weight: var(--ds-text-title-m-weight);
+    line-height: var(--ds-text-title-m-line);
+  }
+
+  .ds-dialog__close {
+    display: grid;
+    flex: none;
+    place-items: center;
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    margin-inline-end: calc(var(--ds-space-2) * -1);
+    color: inherit;
+    background: transparent;
+    border: 0;
+    border-radius: var(--ds-radius-knob);
+    cursor: pointer;
+  }
+
+  .ds-dialog__close:is(:hover, [data-ds-state="hover"]) { background: var(--ds-color-steel-100); }
+
+  .ds-dialog__body {
+    flex: 1;
+    padding: var(--ds-space-5);
+    overflow-y: auto;
+  }
+
+  .ds-dialog__foot {
+    display: flex;
+    gap: var(--ds-space-3);
+    justify-content: flex-end;
+    padding-block: var(--ds-space-4);
+    padding-inline: var(--ds-space-5);
+    border-block-start: var(--ds-border-hairline) solid var(--ds-color-steel-300);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ds-dialog[open] .ds-dialog__panel,
+    .ds-dialog::backdrop { transition: none; }
+  }
+}

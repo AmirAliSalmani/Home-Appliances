@@ -1,0 +1,94 @@
+@layer components {
+  .ds-chip {
+    --ds-chip-accent: var(--ds-on-light);
+
+    display: inline-flex;
+    gap: var(--ds-space-2);
+    align-items: center;
+    min-block-size: 2.75rem;
+    padding-inline: var(--ds-space-4);
+    color: var(--ds-text-primary);
+    font: inherit;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    text-decoration: none;
+    background: transparent;
+    border: var(--ds-border-strong) solid var(--ds-color-steel-500);
+    border-radius: var(--ds-radius-knob);
+    cursor: pointer;
+    transition:
+      border-color var(--ds-dur-state) var(--ds-ease-out),
+      box-shadow var(--ds-dur-state) var(--ds-ease-out),
+      background-color var(--ds-dur-state) var(--ds-ease-out);
+  }
+
+  :where(.ds-dark) .ds-chip {
+    --ds-chip-accent: var(--ds-on-dark);
+
+    color: var(--ds-text-on-inverse);
+    border-color: var(--ds-color-steel-500);
+  }
+
+  .ds-chip:is(:hover, [data-ds-state="hover"]) {
+    background: var(--ds-color-steel-100);
+  }
+
+  :where(.ds-dark) .ds-chip:is(:hover, [data-ds-state="hover"]) {
+    background: var(--ds-color-graphite-700);
+  }
+
+  /* Selected: the "on" state. A check shape and a heavier weight as well as colour, so it never relies on colour alone. */
+  .ds-chip[data-selected="true"] {
+    color: var(--ds-chip-accent);
+    font-weight: 700;
+    border-color: var(--ds-chip-accent);
+    box-shadow: inset 0 0 0 1px var(--ds-chip-accent);
+  }
+
+  .ds-chip__mark {
+    inline-size: 0.625rem;
+    block-size: 0.3125rem;
+    margin-block-start: -0.1875rem;
+    border-block-end: 2px solid currentcolor;
+    border-inline-end: 2px solid currentcolor;
+    transform: rotate(45deg);
+  }
+
+  /* A check mark reads the same in both directions: the corner it is drawn from flips with the text, so the turn flips too. */
+  :dir(rtl) .ds-chip__mark { transform: rotate(-45deg); }
+
+  .ds-chip__count {
+    color: var(--ds-text-secondary);
+    font-size: 0.8125rem;
+    font-weight: 400;
+  }
+
+  :where(.ds-dark) .ds-chip__count {
+    color: var(--ds-color-steel-300);
+  }
+
+  .ds-chip--removable {
+    padding-inline-end: var(--ds-space-1);
+    cursor: default;
+  }
+
+  .ds-chip__remove {
+    display: grid;
+    place-items: center;
+    inline-size: 2.25rem;
+    block-size: 2.25rem;
+    color: inherit;
+    background: transparent;
+    border: 0;
+    border-radius: var(--ds-radius-knob);
+    cursor: pointer;
+  }
+
+  .ds-chip__remove:hover {
+    background: var(--ds-color-steel-100);
+  }
+
+  .ds-chip--link { padding-inline-end: var(--ds-space-3); cursor: pointer; }
+
+  .ds-chip__x { display: grid; place-items: center; }
+}

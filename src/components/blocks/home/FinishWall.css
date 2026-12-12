@@ -1,0 +1,75 @@
+@layer components {
+  .ds-finishwall { padding-block: var(--ds-space-9); color: var(--ds-text-on-inverse); background: var(--ds-color-graphite-950); }
+
+  .ds-finishwall .ds-section__title { color: var(--ds-text-on-inverse); }
+
+  .ds-finishwall__head { display: grid; gap: var(--ds-space-4); justify-items: start; margin-block-end: var(--ds-space-7); }
+  .ds-finishwall__head .ds-section__title { margin: 0; }
+  .ds-finishwall__head p { max-inline-size: var(--ds-measure-narrow); margin: 0; color: var(--ds-text-secondary-on-inverse); font-size: var(--ds-text-lead-size); line-height: var(--ds-text-lead-line); }
+
+  .ds-sheets { --mx: 50%; --my: 30%; }
+
+  .ds-sheets__row {
+    display: grid;
+    grid-auto-columns: 7.5rem;
+    grid-auto-flow: column;
+    gap: var(--ds-space-3);
+    padding: 0;
+    margin: 0;
+    overflow-x: auto;
+    list-style: none;
+    scroll-snap-type: x proximity;
+  }
+
+  .ds-sheets__row li { scroll-snap-align: start; }
+
+  .ds-sheet {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    aspect-ratio: 1 / 3;
+    padding: var(--ds-space-3);
+    overflow: hidden;
+    color: var(--ds-color-graphite-950);
+    text-decoration: none;
+    background: var(--sheet);
+    border-radius: var(--ds-radius-field);
+    transition: transform var(--ds-dur-state) var(--ds-ease-out);
+  }
+
+  /* The sheen: one gradient whose centre follows the pointer. Only the variables change, so it costs one repaint per frame. */
+  .ds-sheet::after {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at var(--mx) var(--my), color-mix(in srgb, var(--ds-color-white) 38%, transparent), transparent 55%);
+    opacity: 0;
+    transition: opacity var(--ds-dur-state) var(--ds-ease-out);
+    content: "";
+    pointer-events: none;
+  }
+
+  .ds-sheets[data-live="true"] .ds-sheet::after { opacity: 1; }
+
+  .ds-sheet:is(:hover, :focus-visible) { transform: translateY(-0.5rem); }
+
+  .ds-sheet__name {
+    position: relative;
+    padding-block: var(--ds-space-1);
+    padding-inline: var(--ds-space-2);
+    color: var(--ds-text-on-inverse);
+    font-size: var(--ds-text-caption-size);
+    font-weight: 500;
+    background: color-mix(in srgb, var(--ds-color-graphite-950) 78%, transparent);
+    border-radius: var(--ds-radius-field);
+  }
+
+  @media (width >= 64rem) {
+    .ds-sheets__row { grid-auto-flow: row; grid-template-columns: repeat(6, 1fr); overflow: visible; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ds-sheet,
+    .ds-sheet::after { transition: none; }
+    .ds-sheet:is(:hover, :focus-visible) { transform: none; }
+  }
+}

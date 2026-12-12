@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { getProduct, listCategories, listAllProducts, queryProducts } from "./index";
+import { alternativesTo, getProduct, listCategories, listAllProducts, pairedProducts, queryProducts } from "./index";
 
 describe("catalog data integrity", () => {
   it("has unique product slugs and SKUs", () => {
@@ -26,6 +26,11 @@ describe("queryProducts", () => {
     expect(queryProducts({ text: "سينک" }).length).toBeGreaterThan(0);
     expect(queryProducts({ text: "تک لگن" }).length).toBe(queryProducts({ text: "تک‌لگن" }).length);
   });
+  it("finds products despite a typo", () => {
+    expect(queryProducts({ text: "سینگ" }).length).toBeGreaterThan(0);
+    expect(queryProducts({ text: "شومینای" }).length).toBeGreaterThan(0);
+    expect(queryProducts({ text: "کفشدوزک" })).toHaveLength(0);
+  });
   it("sorts unpriced products last in both directions", () => {
     const asc = queryProducts({ categorySlug: "hoods", sort: "price-asc" });
     const desc = queryProducts({ categorySlug: "hoods", sort: "price-desc" });
@@ -35,5 +40,21 @@ describe("queryProducts", () => {
   it("looks up a product by slug", () => {
     expect(getProduct("sample-sink-double-bowl-120")?.sku).toBe("SNK-1201");
     expect(getProduct("nope")).toBeUndefined();
+  });
+});
+
+describe("companions and alternatives", () => {
+  it("only points to products that exist", () => {
+    for (const p of listAllProducts()) for (const slug of p.pairsWith ?? []) expect(getProduct(slug), `${p.slug} -> ${slug}`).toBeDefined();
+  });
+  it("lists the paired products in order", () => {
+    const sink = getProduct("sample-sink-double-bowl-120")!;
+    expect(pairedProducts(sink).map((p) => p.categorySlug)).toEqual(["faucets", "faucets"]);
+  });
+  it("offers only in-stock products of the same category as alternatives", () => {
+    const oven = getProduct("sample-oven-built-in-gas-65")!;
+    const alt = alternativesTo(oven);
+    expect(alt.length).toBeGreaterThan(0);
+    expect(alt.every((p) => p.categorySlug === "ovens" && p.availability === "in-stock" && p.slug !== oven.slug)).toBe(true);
   });
 });

@@ -1,0 +1,17 @@
+@layer components {
+  .ds-price {
+    color: var(--ds-text-primary);
+    font-family: var(--ds-font-text);
+    font-size: var(--ds-text-title-s-size);
+    font-variant-numeric: tabular-nums;
+    font-weight: var(--ds-text-price-weight);
+    line-height: var(--ds-text-title-s-line);
+  }
+
+  .ds-price--l {
+    font-size: var(--ds-text-price-size);
+    line-height: var(--ds-text-price-line);
+  }
+
+  .ds-price--ask { color: var(--ds-text-secondary); font-weight: 500; }
+}

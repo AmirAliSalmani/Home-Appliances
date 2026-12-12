@@ -10,3 +10,8 @@ next-env.d.ts
 # Runtime data (inquiries are stored here in phase 1)
 /var/
 .DS_Store
+.lighthouseci/
+.next-lh/
+test-results/
+playwright-report/
+e2e/__screenshots-local__/

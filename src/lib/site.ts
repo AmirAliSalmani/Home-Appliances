@@ -26,5 +26,9 @@ export const site = {
     address: "نشانی فروشگاه (به‌زودی)",
     city: "",
     hours: "همه روزه به‌جز جمعه، ۹ تا ۱۹",
+    /** TODO(client): map links once the exact location is confirmed. A link is shown only when it is filled in. */
+    maps: { neshan: "", balad: "", google: "" },
+    /** TODO(client): the same hours as data (drives the "open now" indicator). Friday = 5. */
+    openingRule: { closedDays: [5], opensAt: 9, closesAt: 19, timeZone: "Asia/Tehran" },
   },
 } as const;

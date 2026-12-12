@@ -1,0 +1,58 @@
+{
+  "extends": [
+    "stylelint-config-standard"
+  ],
+  "ignoreFiles": [
+    "src/styles/tokens.css"
+  ],
+  "rules": {
+    "selector-class-pattern": [
+      "^ds(?:-[a-z0-9]+)*(?:__[a-z0-9]+(?:-[a-z0-9]+)*)?(?:--[a-z0-9]+(?:-[a-z0-9]+)*)?$",
+      {
+        "message": "New classes use the ds- prefix with BEM elements and modifiers, for example .ds-card__title or .ds-button--primary"
+      }
+    ],
+    "property-disallowed-list": [
+      [
+        "/^(margin|padding)-(left|right)$/",
+        "/^border-(left|right)(-.+)?$/",
+        "/^border-(top|bottom)-(left|right)-radius$/",
+        "left",
+        "right",
+        "float",
+        "clear"
+      ],
+      {
+        "message": "Use logical properties (margin-inline-start, inset-inline-end, border-start-end-radius ...) so the layout is RTL-correct by construction."
+      }
+    ],
+    "declaration-property-value-disallowed-list": [
+      {
+        "/^(color|background|background-color|border|border-color|border-inline.*|border-block.*|outline|outline-color|fill|stroke|box-shadow|text-shadow)$/": [
+          "/#[0-9a-f]{3,8}\\b/i",
+          "/\\brgba?\\(/i",
+          "/\\bhsla?\\(/i"
+        ]
+      },
+      {
+        "message": "Use a design token (var(--ds-...)) instead of a colour literal. Colours live in docs/design-system/tokens.json."
+      }
+    ],
+    "declaration-no-important": true,
+    "unit-disallowed-list": [
+      [
+        "vw"
+      ],
+      {
+        "ignoreProperties": {
+          "vw": [
+            "font-size"
+          ]
+        },
+        "message": "Avoid vw outside fluid type; use clamp() with tokens."
+      }
+    ],
+    "import-notation": "string",
+    "no-descending-specificity": null
+  }
+}

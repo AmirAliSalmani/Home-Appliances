@@ -1,0 +1,46 @@
+@layer components {
+  .ds-dims { display: grid; gap: var(--ds-space-3); justify-items: center; inline-size: 100%; padding: var(--ds-space-4); margin: 0; }
+
+  .ds-dims svg { inline-size: min(100%, 26rem); block-size: auto; }
+
+  .ds-dims__views { display: flex; gap: var(--ds-space-1); padding: var(--ds-space-1); background: var(--ds-surface-raised); border: var(--ds-border-default) solid var(--ds-color-steel-300); border-radius: var(--ds-radius-knob); }
+
+  .ds-dims__view {
+    min-block-size: 2.5rem;
+    padding-inline: var(--ds-space-4);
+    color: var(--ds-text-secondary);
+    font: inherit;
+    font-size: 0.9375rem;
+    background: transparent;
+    border: 0;
+    border-radius: var(--ds-radius-knob);
+    cursor: pointer;
+  }
+
+  .ds-dims__view[aria-pressed="true"] { color: var(--ds-action-primary-text); font-weight: 700; background: var(--ds-action-primary-bg); }
+
+  .ds-dims__body { fill: var(--ds-surface-raised); stroke: var(--ds-color-graphite-800); stroke-width: 2; }
+
+  .ds-dims__line { color: var(--ds-text-secondary); cursor: default; }
+  .ds-dims__line line { stroke: currentcolor; stroke-width: 1.5; transition: stroke var(--ds-dur-state) var(--ds-ease-out), stroke-width var(--ds-dur-state) var(--ds-ease-out); }
+  .ds-dims__line text { fill: currentcolor; font-family: var(--ds-font-text); font-size: 13px; }
+  .ds-dims__line[data-lit] { color: var(--ds-on-light); }
+  .ds-dims__line[data-lit] line { stroke-width: 3; }
+  .ds-dims__line[data-lit] text { font-weight: 700; }
+
+  .ds-dims__list { display: flex; flex-wrap: wrap; gap: var(--ds-space-2) var(--ds-space-5); justify-content: center; margin: 0; }
+  .ds-dims__item { display: flex; gap: var(--ds-space-2); align-items: baseline; }
+  .ds-dims__item dd { margin: 0; font-weight: 700; }
+  .ds-dims__item[data-lit] dd { color: var(--ds-on-light); }
+
+  .ds-dims__measure {
+    min-block-size: 2.75rem;
+    padding-inline: var(--ds-space-2);
+    color: var(--ds-text-secondary);
+    font: inherit;
+    background: transparent;
+    border: 0;
+    border-radius: var(--ds-radius-field);
+    cursor: pointer;
+  }
+}

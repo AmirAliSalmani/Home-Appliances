@@ -1,0 +1,17 @@
+@layer components {
+  .ds-actionbar {
+    position: sticky;
+    inset-block-end: 0;
+    z-index: 30;
+    padding-block: var(--ds-space-3) max(var(--ds-space-3), env(safe-area-inset-bottom));
+    background: var(--ds-surface-raised);
+    border-block-start: var(--ds-border-hairline) solid var(--ds-color-steel-300);
+    box-shadow: 0 -0.5rem 1.5rem color-mix(in srgb, var(--ds-color-graphite-950) 8%, transparent);
+  }
+
+  .ds-actionbar__row { display: flex; gap: var(--ds-space-3); align-items: center; }
+
+  @media (width >= 48rem) {
+    .ds-actionbar { display: none; }
+  }
+}

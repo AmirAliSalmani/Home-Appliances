@@ -1,0 +1,3 @@
+@layer components {
+  .ds-brand { display: block; color: inherit; }
+}

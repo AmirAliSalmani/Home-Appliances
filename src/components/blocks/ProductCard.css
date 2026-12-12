@@ -1,0 +1,68 @@
+@layer components {
+  .ds-product {
+    position: relative;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    overflow: hidden;
+    background: var(--ds-surface-raised);
+    border: var(--ds-border-default) solid var(--ds-color-steel-300);
+    border-radius: var(--ds-radius-panel);
+    transition:
+      transform var(--ds-dur-state) var(--ds-ease-out),
+      box-shadow var(--ds-dur-state) var(--ds-ease-out);
+  }
+
+  .ds-product:is(:hover, [data-ds-state="hover"]) {
+    box-shadow: var(--ds-elevation-lift);
+    transform: translateY(var(--ds-distance-press));
+  }
+
+  .ds-product:has(.ds-product__link:focus-visible) {
+    outline: var(--ds-border-focus) solid var(--ds-color-graphite-900);
+    outline-offset: 2px;
+  }
+
+  .ds-product__visual {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 4 / 3;
+    background: var(--ds-surface-sunken);
+  }
+
+  .ds-product__body { display: grid; gap: var(--ds-space-1); align-content: start; padding: var(--ds-space-4); }
+
+  .ds-product__brand { margin: 0; color: var(--ds-text-secondary); font-size: var(--ds-text-caption-size); }
+
+  .ds-product__name { margin: 0; font-size: var(--ds-text-title-s-size); font-weight: var(--ds-text-title-s-weight); line-height: var(--ds-text-title-s-line); }
+
+  .ds-product__link { color: inherit; text-decoration: none; }
+
+  /* The link covers the whole card. */
+  .ds-product__link::after { position: absolute; inset: 0; content: ""; }
+
+  .ds-product__link:focus-visible { outline: none; }
+
+  .ds-product__facts { margin: 0; color: var(--ds-text-secondary); font-size: var(--ds-text-caption-size); }
+
+  .ds-product__foot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ds-space-2) var(--ds-space-3);
+    align-items: center;
+    justify-content: space-between;
+    margin-block-start: var(--ds-space-3);
+  }
+
+  .ds-product__actions {
+    position: relative; /* above the stretched link */
+    display: flex;
+    gap: var(--ds-space-2);
+    padding: var(--ds-space-3) var(--ds-space-4);
+    border-block-start: var(--ds-border-hairline) solid var(--ds-color-steel-300);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ds-product { transition: none; }
+    .ds-product:is(:hover, [data-ds-state="hover"]) { transform: none; }
+  }
+}

@@ -1,0 +1,19 @@
+@layer components {
+  .ds-kitchen { display: grid; gap: var(--ds-space-3); }
+
+  .ds-kitchen__stage {
+    aspect-ratio: 900 / 640;
+    overflow: hidden;
+    background: var(--ds-color-graphite-800);
+    border-radius: var(--ds-radius-dialog);
+    box-shadow: var(--ds-elevation-glow-on);
+  }
+
+  /* Shown for the moment between the tap and the page opening; it takes the intro's place so nothing around it moves. */
+  .ds-kitchen__going {
+    margin: 0;
+    color: var(--ds-on-dark);
+    font-size: var(--ds-text-lead-size);
+    font-weight: 600;
+  }
+}

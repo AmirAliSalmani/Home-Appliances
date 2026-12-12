@@ -1,0 +1,39 @@
+@layer components {
+  .ds-knob__disc {
+    fill: var(--ds-color-graphite-900);
+    stroke: var(--ds-color-graphite-600);
+    stroke-width: 1.5;
+  }
+
+  .ds-knob__tick {
+    fill: var(--ds-color-steel-500);
+  }
+
+  .ds-knob__arc {
+    stroke: var(--ds-color-firouzeh-500);
+    stroke-width: 3;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset var(--ds-dur-ignite) var(--ds-ease-ignite);
+  }
+
+  .ds-knob__notch {
+    stroke: var(--ds-color-steel-50);
+    stroke-width: 3.2;
+    transform-origin: 24px 24px;
+    transform: rotate(45deg);
+    transition: transform var(--ds-dur-ignite) var(--ds-ease-ignite);
+  }
+
+  .ds-knob[data-on="false"] .ds-knob__arc {
+    stroke-dashoffset: 1;
+  }
+
+  .ds-knob[data-on="false"] .ds-knob__notch {
+    transform: rotate(-135deg);
+  }
+
+  .ds-knob[data-on="true"] .ds-knob__arc {
+    filter: drop-shadow(0 0 2px rgb(25 179 166 / 70%));
+  }
+}

@@ -1,0 +1,58 @@
+@layer components {
+  .ds-stock {
+    --ds-stock-on: var(--ds-on-light);
+
+    display: inline-flex;
+    gap: var(--ds-space-2);
+    align-items: center;
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+
+  :where(.ds-dark) .ds-stock {
+    --ds-stock-on: var(--ds-on-dark);
+  }
+
+  .ds-stock__dot {
+    flex: none;
+    inline-size: 0.625rem;
+    block-size: 0.625rem;
+    border-radius: 50%;
+  }
+
+  .ds-stock[data-state="in-stock"] {
+    color: var(--ds-stock-on);
+  }
+
+  .ds-stock[data-state="in-stock"] .ds-stock__dot {
+    background: currentcolor;
+    box-shadow: 0 0 0 3px color-mix(in srgb, currentcolor 22%, transparent);
+  }
+
+  .ds-stock[data-state="on-order"] {
+    color: var(--ds-color-signal-warn);
+  }
+
+  .ds-stock[data-state="on-order"] .ds-stock__dot {
+    background: linear-gradient(90deg, currentcolor 50%, transparent 50%);
+    border: 2px solid currentcolor;
+  }
+
+  .ds-stock[data-state="out-of-stock"] {
+    color: var(--ds-text-secondary);
+  }
+
+  .ds-stock[data-state="out-of-stock"] .ds-stock__dot {
+    background: linear-gradient(currentcolor, currentcolor) center / 100% 2px no-repeat;
+    border: 2px solid currentcolor;
+  }
+
+  .ds-stock__detail {
+    color: var(--ds-text-secondary);
+    font-weight: 400;
+  }
+
+  :where(.ds-dark) .ds-stock__detail {
+    color: var(--ds-color-steel-300);
+  }
+}

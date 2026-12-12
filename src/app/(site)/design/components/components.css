@@ -1,0 +1,36 @@
+@layer components {
+  .ds-showcase section { padding-block-end: var(--ds-space-5); }
+
+  .ds-demo-row { display: flex; flex-wrap: wrap; gap: var(--ds-space-3); align-items: center; margin-block-end: var(--ds-space-4); }
+
+  .ds-demo-grid { display: grid; align-items: start; gap: var(--ds-space-4); margin-block-end: var(--ds-space-5); }
+
+  .ds-demo-center { display: grid; place-items: center; }
+
+  .ds-demo-stack { display: grid; gap: var(--ds-space-3); align-content: center; }
+
+  .ds-demo-price { display: grid; gap: var(--ds-space-2); align-content: center; }
+
+  .ds-demo-dark {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ds-space-3);
+    padding: var(--ds-space-5);
+    background: var(--ds-surface-inverse);
+    border-radius: var(--ds-radius-panel);
+  }
+
+  .ds-demo-frame { margin-block: var(--ds-space-5); overflow: clip; border: var(--ds-border-default) dashed var(--ds-color-steel-500); border-radius: var(--ds-radius-panel); }
+
+  /* The bar is sticky and phone-only in real use; here it is shown static so it can be reviewed on any screen. */
+  .ds-demo-frame--bar .ds-actionbar { position: static; display: block; box-shadow: none; }
+
+  .ds-demo-frame .ds-header { position: static; }
+
+  .ds-tooltip-open { display: inline-block; padding-block-start: var(--ds-space-8); }
+
+  @media (width >= 48rem) {
+    .ds-demo-grid { grid-template-columns: repeat(2, 1fr); }
+    .ds-demo-grid--cards { grid-template-columns: repeat(3, 1fr); }
+  }
+}

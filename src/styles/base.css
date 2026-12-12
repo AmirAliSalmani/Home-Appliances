@@ -1,0 +1,56 @@
+/*
+ * Layer: base. Element defaults for the new design system.
+ * Scoped to `.ds` until the old styles are retired, so nothing on the live pages changes.
+ * Phase R3 removes the scope, one page at a time.
+ */
+.ds {
+  background: var(--ds-surface-page);
+  color: var(--ds-text-primary);
+  font-family: var(--ds-font-text);
+  font-size: var(--ds-text-body-size);
+  line-height: var(--ds-text-body-line);
+  font-weight: var(--ds-text-body-weight);
+  text-wrap: pretty;
+}
+
+.ds :where(h1, h2, h3, h4) {
+  color: var(--ds-text-primary);
+  font-family: var(--ds-font-display);
+  text-wrap: balance;
+  margin: 0;
+}
+
+.ds :where(a) {
+  color: var(--ds-on-light);
+  text-underline-offset: 0.2em;
+}
+
+.ds :where(:focus-visible, [data-ds-state="focus"]) {
+  outline: var(--ds-border-focus) solid var(--ds-focus-ring-light);
+  outline-offset: 3px;
+}
+
+.ds :where(.ds-dark) :where(:focus-visible, [data-ds-state="focus"]) {
+  outline-color: var(--ds-focus-ring-dark);
+}
+
+/* Numbers and dimensions inside Persian text keep their own direction. */
+.ds :where(bdi, .ds-ltr) {
+  unicode-bidi: isolate;
+}
+
+.ds :where(.ds-ltr) {
+  direction: ltr;
+}
+
+.ds :where(.ds-num) {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds *,
+  .ds *::before,
+  .ds *::after {
+    scroll-behavior: auto !important; /* stylelint-disable-line declaration-no-important */
+  }
+}

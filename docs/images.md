@@ -11,4 +11,4 @@ Decided in phase R2, configured in `next.config.ts`. Applies to product photos, 
 - **Placeholders:** a small blurred placeholder per image (generated at import time) so the layout is calm while loading.
 - **Source files:** master images are 2400 px, 1:1 plus a 4:5 crop, as in `imagery.md`. Masters are kept out of `public/` (they are large) and the importer produces the web variants.
 - **Alt text:** every product image has Persian alt text describing what it shows; decorative images use `alt=""`.
-- **Open point (phase R10):** a build-time step to pre-generate AVIF and WebP variants, so the production server does not do image work on first request. `sharp` is the tool; it is added when real photos arrive.
+- **Done (R10):** `npm run catalog:images` converts masters to WebP at up to 2000 px and refuses photos under 1200 px. `next/image` still makes the smaller AVIF and WebP sizes on the first request and caches them for a year. Blur placeholders and a pre-generated size ladder are left until the real photos show whether they are needed.

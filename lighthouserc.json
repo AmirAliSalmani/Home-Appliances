@@ -9,7 +9,9 @@
         "http://127.0.0.1:3000/",
         "http://127.0.0.1:3000/category/sinks",
         "http://127.0.0.1:3000/product/sample-sink-double-bowl-120",
-        "http://127.0.0.1:3000/contact"
+        "http://127.0.0.1:3000/contact",
+        "http://127.0.0.1:3000/guides/choosing-a-sink",
+        "http://127.0.0.1:3000/tools/mdf"
       ],
       "settings": {
         "chromeFlags": "--no-sandbox --headless=new",

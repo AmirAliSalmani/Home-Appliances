@@ -15,6 +15,7 @@ import { JsonLd } from "@/components/ui/JsonLd";
 import { Pagination } from "@/components/ui/Pagination";
 import { listCategories, listAllProducts, type Category } from "@/lib/catalog";
 import { preloadSiteFonts } from "@/lib/fonts";
+import { guideForCategory } from "@/lib/guides";
 import { listingHref, SORT_LABELS, toggleOption } from "@/lib/listing";
 import { resolveListing } from "@/lib/listing-view";
 import type { RawParams } from "@/lib/listing";
@@ -52,6 +53,7 @@ export function ProductListingView({ category, basePath, title, intro, crumbs, p
   const href = (next = state) => listingHref(basePath, next);
   const clearHref = href({ ...state, selection: {}, page: 1 });
 
+  const guide = category ? guideForCategory(category.slug) : undefined;
   const panel = <FilterPanel groups={groups} state={state} basePath={basePath} />;
 
   return (
@@ -159,7 +161,13 @@ export function ProductListingView({ category, basePath, title, intro, crumbs, p
             <Pagination page={page} pageCount={pages} href={(n) => href({ ...state, page: n })} />
 
             <p className="ds-listing__help">
-              مدل مورد نظرتان را نمی‌بینید؟ <a href={site.contact.phoneHref}>با فروشگاه تماس بگیرید</a>؛ بسیاری از مدل‌ها به‌صورت سفارشی تأمین می‌شود.
+              مدل مورد نظرتان را نمی‌بینید؟ <a href={`tel:${site.contact.phoneHref}`}>با فروشگاه تماس بگیرید</a>؛ بسیاری از مدل‌ها به‌صورت سفارشی تأمین می‌شود.
+              {guide && (
+                <>
+                  {" "}
+                  برای انتخاب بهتر، <Link href={`/guides/${guide.slug}`}>راهنمای انتخاب را بخوانید</Link>.
+                </>
+              )}
             </p>
           </section>
         </div>

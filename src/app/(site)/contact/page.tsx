@@ -3,7 +3,6 @@ import { PageBand } from "@/components/blocks/PageBand";
 import { OpenNow } from "@/components/features/home/OpenNow";
 import { ContactForm } from "@/components/features/contact/ContactForm";
 import { ButtonLink } from "@/components/ui/Button";
-import { JsonLd } from "@/components/ui/JsonLd";
 import type { RawParams } from "@/lib/listing";
 import { site } from "@/lib/site";
 import "@/components/blocks/content/content.css";
@@ -83,15 +82,6 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
           <ContactForm sku={sku} defaultMessage={defaultMessage} />
         </section>
       </div>
-      <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@type": "HomeGoodsStore",
-          name: site.name,
-          telephone: site.contact.phoneHref,
-          url: site.url,
-        }}
-      />
     </>
   );
 }

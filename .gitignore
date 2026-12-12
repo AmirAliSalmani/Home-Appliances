@@ -15,3 +15,5 @@ next-env.d.ts
 test-results/
 playwright-report/
 e2e/__screenshots-local__/
+catalog/images/*
+!catalog/images/.gitkeep

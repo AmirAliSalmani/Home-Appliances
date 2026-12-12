@@ -171,3 +171,8 @@ export const guides: Guide[] = [
 export function getGuide(slug: string): Guide | undefined {
   return guides.find((g) => g.slug === slug);
 }
+
+/** The guide that helps choose a product of this category, if there is one. */
+export function guideForCategory(categorySlug: string): Guide | undefined {
+  return guides.find((g) => g.categorySlug === categorySlug);
+}

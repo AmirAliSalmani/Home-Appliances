@@ -20,10 +20,11 @@ import { JsonLd } from "@/components/ui/JsonLd";
 import { Notice } from "@/components/ui/Notice";
 import { PriceTag } from "@/components/ui/PriceTag";
 import { StockStatus } from "@/components/ui/StockStatus";
+import { guideForCategory } from "@/lib/guides";
 import { alternativesTo, getCategory, getProduct, listAllProducts, pairedProducts, relatedProducts } from "@/lib/catalog";
 import { preloadSiteFonts } from "@/lib/fonts";
 import { formatNumber } from "@/lib/persian";
-import { breadcrumbJsonLd, productJsonLd } from "@/lib/seo";
+import { breadcrumbJsonLd, defaultOgImages, productJsonLd } from "@/lib/seo";
 import { site } from "@/lib/site";
 import "@/components/blocks/product/ProductPage.css";
 
@@ -40,7 +41,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: product.name,
     description: product.summary,
     alternates: { canonical: `/product/${product.slug}` },
-    openGraph: { title: product.name, description: product.summary, type: "website" },
+    openGraph: { title: product.name, description: product.summary, type: "website", images: product.images[0] ? [{ url: product.images[0], alt: product.name }] : defaultOgImages },
   };
 }
 
@@ -52,6 +53,7 @@ export default async function ProductPage({ params }: Props) {
   const category = getCategory(product.categorySlug);
   const d = product.dimensions;
   const together = pairedProducts(product);
+  const guide = guideForCategory(product.categorySlug);
   const gone = product.availability === "out-of-stock";
   const alternatives = gone ? alternativesTo(product) : [];
   const related = relatedProducts(product).filter((r) => !together.some((t) => t.slug === r.slug) && !alternatives.some((a) => a.slug === r.slug));
@@ -174,6 +176,12 @@ export default async function ProductPage({ params }: Props) {
               <p key={i}>{p}</p>
             ))}
           </section>
+        )}
+
+        {guide && (
+          <p className="ds-pdp__guide">
+            برای انتخاب مطمئن‌تر: <Link href={`/guides/${guide.slug}`}>{guide.title}</Link>
+          </p>
         )}
 
         {related.length > 0 && (

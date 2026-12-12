@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { WebVitals } from "@/components/features/vitals/WebVitals";
 import { ShopProvider } from "@/components/features/shop/ShopProvider";
-import { storeJsonLd } from "@/lib/seo";
+import { defaultOgImages, storeJsonLd } from "@/lib/seo";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -13,13 +13,14 @@ export const metadata: Metadata = {
   applicationName: site.name,
   // A demo catalog must never be indexed.
   robots: site.demoMode ? { index: false, follow: false } : { index: true, follow: true },
-  openGraph: { type: "website", locale: "fa_IR", siteName: site.name },
+  openGraph: { type: "website", locale: "fa_IR", siteName: site.name, images: defaultOgImages },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#fcfaf6",
+  themeColor: "#f1f3f2",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

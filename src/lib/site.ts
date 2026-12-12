@@ -17,6 +17,8 @@ export const site = {
   url: (process.env.SITE_URL ?? "http://localhost:3000").replace(/\/$/, ""),
   demoMode: process.env.DEMO_MODE !== "false",
   contact: {
+    /** TODO(client): set to true once the phone number, address and hours below are the real ones. Until then they stay out of structured data, so search engines never see a made-up address. */
+    confirmed: false,
     /** TODO(client): real phone numbers, in international format for tel: links */
     phoneDisplay: "۰۲۱-۱۲۳۴۵۶۷۸",
     phoneHref: "+982112345678",

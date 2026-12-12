@@ -5,7 +5,8 @@
  * only this file changes: swap `source` for a database or spreadsheet-backed implementation
  * that satisfies `CatalogSource`. Pages and components do not change.
  */
-import { categories, products } from "@/data/sample-catalog";
+import generated from "@/data/catalog.generated.json";
+import { categories, products as sampleProducts } from "@/data/sample-catalog";
 import { fuzzyMatches } from "@/lib/fuzzy";
 import { searchKey } from "@/lib/persian";
 import type { Category, Product, ProductQuery } from "./types";
@@ -14,6 +15,9 @@ export interface CatalogSource {
   categories(): Category[];
   products(): Product[];
 }
+
+/** The imported catalogue replaces the sample one as soon as it has any products. */
+const products: Product[] = (generated.products as Product[]).length > 0 ? (generated.products as Product[]) : sampleProducts;
 
 const source: CatalogSource = {
   categories: () => categories,

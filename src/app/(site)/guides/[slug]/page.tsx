@@ -6,7 +6,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { getCategory, queryProducts } from "@/lib/catalog";
 import { getGuide, guides } from "@/lib/guides";
-import { absoluteUrl, breadcrumbJsonLd } from "@/lib/seo";
+import { absoluteUrl, breadcrumbJsonLd, defaultOgImages } from "@/lib/seo";
 import { site } from "@/lib/site";
 import "@/components/blocks/content/content.css";
 
@@ -19,7 +19,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const g = getGuide((await params).slug);
   if (!g) return {};
-  return { title: g.title, description: g.summary, alternates: { canonical: `/guides/${g.slug}` }, openGraph: { title: g.title, description: g.summary, type: "article" } };
+  return { title: g.title, description: g.summary, alternates: { canonical: `/guides/${g.slug}` }, openGraph: { title: g.title, description: g.summary, type: "article", images: defaultOgImages } };
 }
 
 export default async function GuidePage({ params }: Props) {

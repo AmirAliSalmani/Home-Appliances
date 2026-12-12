@@ -1,7 +1,7 @@
 import { SiteFooter } from "@/components/blocks/SiteFooter";
 import { SiteHeaderConnected } from "@/components/blocks/SiteChrome";
 
-/** Pages built on the new design system. Pages move here from `(legacy)` as they are rebuilt. */
+/** Pages built on the new design system. */
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className="ds">

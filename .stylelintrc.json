@@ -3,7 +3,6 @@
     "stylelint-config-standard"
   ],
   "ignoreFiles": [
-    "src/styles/legacy.css",
     "src/styles/tokens.css"
   ],
   "rules": {

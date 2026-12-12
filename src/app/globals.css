@@ -1,14 +1,13 @@
 /*
  * Entry stylesheet. Cascade order, lowest to highest:
- *   reset, tokens, legacy (the old site, being retired phase by phase), base, components, utilities.
+ *   reset, tokens, base, components, utilities.
  * New code goes in `components` (co-located files wrap their rules in `@layer components`) and always uses
- * `--ds-*` tokens and logical properties. The `legacy` layer only ever shrinks. See docs/architecture.md.
+ * `--ds-*` tokens and logical properties. See docs/architecture.md.
  */
-@layer reset, tokens, legacy, base, components, utilities;
+@layer reset, tokens, base, components, utilities;
 
 @import "../styles/fonts.css";
 @import "../styles/reset.css" layer(reset);
 @import "../styles/tokens.css" layer(tokens);
-@import "../styles/legacy.css" layer(legacy);
 @import "../styles/base.css" layer(base);
 @import "../styles/utilities.css" layer(utilities);

@@ -45,6 +45,12 @@ export function SiteFooter() {
               </li>
             ))}
             <li>
+              <Link href="/guides">راهنمای انتخاب کالا</Link>
+            </li>
+            <li>
+              <Link href="/about">درباره‌ی ما</Link>
+            </li>
+            <li>
               <Link href="/tools">ابزارهای خرید</Link>
             </li>
             <li>

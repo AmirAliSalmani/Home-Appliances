@@ -1,6 +1,6 @@
 # Component library
 
-Everything lives in `src/components` and is shown, with every state, on the internal page `/design/components` (not indexed). Pages still use the legacy components until phase R5, so nothing visitors see has changed.
+Everything lives in `src/components` and is shown, with every state, on the internal page `/design/components` (not indexed). Every page uses these components.
 
 | Folder | What goes there |
 | --- | --- |
@@ -8,7 +8,6 @@ Everything lives in `src/components` and is shown, with every state, on the inte
 | `blocks/` | Parts assembled from `ui/` that know the shop: site header with menus, product card, category tile, carousel, sticky action bar |
 | `features/` | Parts with behaviour and data (search, saved list, compare, vitals) |
 | `scenes/` | Illustrated and animated scenes (the Living Kitchen hero, from R4) |
-| `legacy/` | The old components, kept until each page moves over. Delete a file when nothing imports it |
 
 ## Rules every component follows
 

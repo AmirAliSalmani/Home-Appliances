@@ -45,11 +45,4 @@ test.describe("home", () => {
     await page.keyboard.press("Escape");
     await expect(trigger).toHaveAttribute("aria-expanded", "false");
   });
-
-  test("legacy pages keep the old header and the new pages keep the new one", async ({ page }) => {
-    await expect(page.locator(".ds-header")).toBeVisible();
-    await page.goto("/contact");
-    await expect(page.locator("header.header")).toBeVisible();
-    await expect(page.locator(".ds-header")).toHaveCount(0);
-  });
 });

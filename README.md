@@ -40,7 +40,7 @@ The gates and their thresholds are described in `docs/quality-gates.md`.
 src/
   app/          routes: home, products, category/[slug], product/[slug], search, contact, policies/[slug], api/inquiry
   components/   ui (small blocks), blocks (sections), scenes (drawn art), features (stateful), see docs/architecture.md
-  styles/       cascade layers, generated design tokens, legacy styles (shrinking)
+  styles/       cascade layers and generated design tokens
   lib/
     catalog/    the only place the UI reads products from (swap the source later, see docs/architecture.md)
     persian.ts  normalisation, Persian-aware search key, Toman formatting

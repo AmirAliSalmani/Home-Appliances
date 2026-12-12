@@ -23,11 +23,10 @@
     display: grid;
     place-items: center;
     min-inline-size: 0;
-    aspect-ratio: 4 / 3;
     scroll-snap-align: start;
   }
 
-  .ds-gallery__slide > * { inline-size: 100%; block-size: 100%; }
+  .ds-gallery__slide > * { place-self: stretch stretch; }
 
   .ds-gallery__thumbs { display: flex; flex-wrap: wrap; gap: var(--ds-space-2); padding: 0; margin: 0; list-style: none; }
 

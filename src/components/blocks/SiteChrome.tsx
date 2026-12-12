@@ -15,6 +15,7 @@ export function SiteHeaderConnected() {
       href: "/products",
       children: listCategories().map((c) => ({ label: c.name, href: `/category/${c.slug}`, description: c.summary })),
     },
+    { label: "ابزارها", href: "/tools" },
     { label: "ارسال و تحویل", href: "/policies/shipping" },
     { label: "تماس و نشانی", href: "/contact" },
   ];

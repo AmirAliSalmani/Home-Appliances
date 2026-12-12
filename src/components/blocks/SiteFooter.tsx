@@ -45,6 +45,9 @@ export function SiteFooter() {
               </li>
             ))}
             <li>
+              <Link href="/tools">ابزارهای خرید</Link>
+            </li>
+            <li>
               <Link href="/compare">مقایسه</Link>
             </li>
             <li>

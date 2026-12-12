@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { TextInput } from "@/components/ui/TextInput";
 import { checkFit, FIT_CATEGORIES, parseCm, type Axis, type Verdict } from "@/lib/fit";
 import type { Dimensions } from "@/lib/catalog";
@@ -24,10 +24,11 @@ const mm = (cm: number) => formatNumber(Math.round(Math.abs(cm) * 10));
  * Turquoise means it fits; steel means it fits with almost no room (the gap is shown in millimetres); a plain grey outline
  * and a clear sentence mean it is too big. The verdict is always written too, so colour is never the only signal.
  */
-export function FitChecker({ dimensions, categorySlug }: { dimensions: Dimensions; categorySlug: string }) {
+export function FitChecker({ dimensions, categorySlug, initial, onValues }: { dimensions: Dimensions; categorySlug: string; initial?: Partial<Record<Axis, string>>; onValues?: (raw: Partial<Record<Axis, string>>) => void }) {
   const cfg = FIT_CATEGORIES[categorySlug];
   const id = useId();
-  const [raw, setRaw] = useState<Partial<Record<Axis, string>>>({});
+  const [raw, setRaw] = useState<Partial<Record<Axis, string>>>(initial ?? {});
+  useEffect(() => onValues?.(raw), [raw, onValues]);
   if (!cfg) return null;
 
   const opening: Partial<Record<Axis, number | undefined>> = {

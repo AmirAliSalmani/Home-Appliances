@@ -4,7 +4,7 @@ import { policies } from "@/lib/policies";
 import { absoluteUrl } from "@/lib/seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const staticPaths = ["/", "/products", "/contact", ...policies.map((p) => `/policies/${p.slug}`)];
+  const staticPaths = ["/", "/products", "/tools", "/tools/fit", "/tools/mdf", "/tools/hood", "/contact", ...policies.map((p) => `/policies/${p.slug}`)];
   return [
     ...staticPaths.map((path) => ({ url: absoluteUrl(path) })),
     ...listCategories().map((c) => ({ url: absoluteUrl(`/category/${c.slug}`) })),

@@ -14,7 +14,7 @@ const KB = 1024;
  * pass until each is rebuilt. Add a route to `rebuiltRoutes` when it moves; delete the allowance when none are left.
  */
 const legacyFontAllowance = 165 * KB;
-const rebuiltRoutes = new Set(["home", "category", "product"]);
+const rebuiltRoutes = new Set(["home", "category", "product", "tools", "tools-fit", "tools-mdf", "tools-hood"]);
 /**
  * The catalogue pages carry more of our own code than the home page: the image runtime (about 8 KB, needed as soon as
  * real photographs arrive), the filter and compare controls, and the saved-list state. Their gate is 190 KB, still

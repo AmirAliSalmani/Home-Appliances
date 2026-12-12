@@ -50,9 +50,12 @@
     block-size: 0.3125rem;
     margin-block-start: -0.1875rem;
     border-block-end: 2px solid currentcolor;
-    border-inline-start: 2px solid currentcolor;
-    transform: rotate(-45deg);
+    border-inline-end: 2px solid currentcolor;
+    transform: rotate(45deg);
   }
+
+  /* A check mark reads the same in both directions: the corner it is drawn from flips with the text, so the turn flips too. */
+  :dir(rtl) .ds-chip__mark { transform: rotate(-45deg); }
 
   .ds-chip__count {
     color: var(--ds-text-secondary);
@@ -84,4 +87,8 @@
   .ds-chip__remove:hover {
     background: var(--ds-color-steel-100);
   }
+
+  .ds-chip--link { padding-inline-end: var(--ds-space-3); cursor: pointer; }
+
+  .ds-chip__x { display: grid; place-items: center; }
 }

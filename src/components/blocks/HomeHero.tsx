@@ -1,9 +1,9 @@
-import { preload } from "react-dom";
 import { kitchenItems } from "@/components/features/hero/kitchen-items";
 import { ShopKitchen } from "@/components/features/hero/ShopKitchen";
 import { LivingKitchenScene } from "@/components/scenes/LivingKitchenScene";
 import { CategoryRail } from "@/components/blocks/home/CategoryRail";
 import { ButtonLink } from "@/components/ui/Button";
+import { preloadSiteFonts } from "@/lib/fonts";
 import "./HomeHero.css";
 
 /**
@@ -12,8 +12,7 @@ import "./HomeHero.css";
  */
 export function HomeHero() {
   // The headline is the largest text on the page: load its font early so it does not swap and nudge the layout.
-  preload("/fonts/Estedad-subset.woff2", { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
-  preload("/fonts/Vazirmatn-subset.woff2", { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
+  preloadSiteFonts();
 
   const items = kitchenItems();
   const labels = Object.fromEntries(items.map((i) => [i.slug, `${i.name}: نمایش مدل‌ها و قیمت`]));

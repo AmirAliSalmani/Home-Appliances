@@ -36,3 +36,39 @@ export function buildHref(base: string, params: Record<string, string | number |
 }
 
 export const PAGE_SIZE = 12;
+
+/** Every value of every key, so `?type=a&type=b` keeps both. Callers then check them against the catalogue. */
+export function multiParams(params: RawParams): Record<string, string[]> {
+  const out: Record<string, string[]> = {};
+  for (const [k, v] of Object.entries(params)) {
+    const list = (Array.isArray(v) ? v : [v]).filter((x): x is string => typeof x === "string" && x !== "");
+    if (list.length) out[k] = list;
+  }
+  return out;
+}
+
+export interface ListingState {
+  selection: Record<string, string[]>;
+  sort?: SortKey;
+  page?: number;
+}
+
+/** The URL of a listing state. Filters are plain query parameters so every state is a link that can be shared. */
+export function listingHref(base: string, state: ListingState): string {
+  const usp = new URLSearchParams();
+  for (const [k, values] of Object.entries(state.selection)) for (const v of values) usp.append(k, v);
+  if (state.sort && state.sort !== "newest") usp.set("sort", state.sort);
+  if (state.page && state.page > 1) usp.set("page", String(state.page));
+  const qs = usp.toString();
+  return qs ? `${base}?${qs}` : base;
+}
+
+/** The state after switching one option on or off. Any change returns to page 1. */
+export function toggleOption(state: ListingState, key: string, value: string): ListingState {
+  const current = state.selection[key] ?? [];
+  const next = current.includes(value) ? current.filter((v) => v !== value) : [...current, value];
+  const selection = { ...state.selection };
+  if (next.length) selection[key] = next;
+  else delete selection[key];
+  return { ...state, selection, page: 1 };
+}

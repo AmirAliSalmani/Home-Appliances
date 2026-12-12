@@ -1,11 +1,7 @@
 import Link from "next/link";
-import { AddToListButton } from "@/components/features/shop/AddToListButton";
-import { CompareToggle } from "@/components/features/shop/CompareToggle";
-import { ProductCard } from "@/components/blocks/ProductCard";
+import { ShopProductCard } from "@/components/features/shop/ShopProductCard";
 import { Carousel } from "@/components/blocks/Carousel";
-import { ProductVisual } from "@/components/scenes/ProductVisual";
 import { queryProducts } from "@/lib/catalog";
-import { formatNumber } from "@/lib/persian";
 import "./InStockRow.css";
 
 /** Products that can be bought today, in a row that scrolls sideways. */
@@ -23,29 +19,9 @@ export function InStockRow() {
           </Link>
         </div>
         <Carousel label="محصولات موجود">
-          {products.map((p) => {
-            const d = p.dimensions;
-            return (
-              <ProductCard
-                key={p.slug}
-                product={{
-                  href: `/product/${p.slug}`,
-                  name: p.name,
-                  brand: p.brand,
-                  facts: d ? `${formatNumber(d.widthCm)} × ${formatNumber(d.depthCm)} × ${formatNumber(d.heightCm)} سانتی‌متر` : undefined,
-                  price: p.priceToman,
-                  stock: p.availability,
-                }}
-                visual={<ProductVisual product={p} />}
-                actions={
-                  <>
-                    <AddToListButton sku={p.sku} slug={p.slug} name={p.name} variant="ghost" compact showLink={false} />
-                    <CompareToggle sku={p.sku} name={p.name} />
-                  </>
-                }
-              />
-            );
-          })}
+          {products.map((p) => (
+            <ShopProductCard key={p.slug} product={p} />
+          ))}
         </Carousel>
       </div>
     </section>

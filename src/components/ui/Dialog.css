@@ -57,6 +57,19 @@
     border-radius: 0 var(--ds-radius-dialog) var(--ds-radius-dialog) 0;
   }
 
+  .ds-dialog--sheet {
+    inline-size: 100%;
+    max-inline-size: none;
+    block-size: fit-content;
+    margin-block: auto 0;
+    margin-inline: 0;
+  }
+
+  .ds-dialog--sheet .ds-dialog__panel {
+    max-block-size: 85dvh;
+    border-radius: var(--ds-radius-dialog) var(--ds-radius-dialog) 0 0;
+  }
+
   /* Enter: a short rise (dialog) or slide (drawer). Transform and opacity only. */
   .ds-dialog[open] .ds-dialog__panel {
     transition:
@@ -68,6 +81,10 @@
     .ds-dialog--dialog[open] .ds-dialog__panel {
       opacity: 0;
       transform: translateY(var(--ds-distance-reveal));
+    }
+
+    .ds-dialog--sheet[open] .ds-dialog__panel {
+      transform: translateY(100%);
     }
 
     .ds-dialog--drawer[open] .ds-dialog__panel {

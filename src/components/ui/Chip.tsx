@@ -53,3 +53,18 @@ export function RemovableChip({ children, onRemove }: { children: ReactNode; onR
     </span>
   );
 }
+
+/** An applied filter that is a link: following it removes the filter. Works without JavaScript. */
+export function RemovableChipLink({ children, className = "", ...rest }: Omit<ComponentPropsWithoutRef<typeof Link>, "children"> & { children: ReactNode }) {
+  return (
+    <Link {...rest} className={`ds-chip ds-chip--removable ds-chip--link ${className}`.trim()} data-selected="true">
+      <span>{children}</span>
+      <span className="ds-chip__x" aria-hidden="true">
+        <svg viewBox="0 0 12 12" width="12" height="12" focusable="false">
+          <path d="M2 2l8 8M10 2l-8 8" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+        </svg>
+      </span>
+      <span className="ds-visually-hidden">، حذف فیلتر</span>
+    </Link>
+  );
+}

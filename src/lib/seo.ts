@@ -70,3 +70,18 @@ export function storeJsonLd() {
     address: { "@type": "PostalAddress", streetAddress: site.contact.address, addressCountry: "IR" },
   };
 }
+
+/** The products on a listing page, so search engines see the list as a list. */
+export function itemListJsonLd(name: string, products: Pick<Product, "slug" | "name">[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name,
+    itemListElement: products.map((p, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: p.name,
+      url: absoluteUrl(`/product/${p.slug}`),
+    })),
+  };
+}

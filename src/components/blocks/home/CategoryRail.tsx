@@ -1,19 +1,9 @@
 import { CategoryTile } from "@/components/blocks/CategoryTile";
 import { LightOnView } from "@/components/features/home/LightOnView";
-import type { IconName } from "@/components/ui/icon-paths.generated";
+import { categoryIconName } from "@/components/ui/category-icon-name";
 import { listCategories, queryProducts } from "@/lib/catalog";
 import { formatNumber } from "@/lib/persian";
 import "./CategoryRail.css";
-
-const ICON: Record<string, IconName> = {
-  sinks: "sink",
-  hoods: "hood",
-  ovens: "oven",
-  cooktops: "cooktop",
-  faucets: "faucet",
-  hardware: "hardware",
-  mdf: "mdf",
-};
 
 /**
  * The appliance picker, part of the first screen: every category in one row, reachable without scrolling.
@@ -34,7 +24,7 @@ export function CategoryRail() {
             href={`/category/${c.slug}`}
             name={c.name}
             summary={c.summary}
-            icon={ICON[c.slug] ?? "sink"}
+            icon={categoryIconName(c.slug)}
             count={`${formatNumber(queryProducts({ categorySlug: c.slug }).length)} محصول`}
             compact
           />

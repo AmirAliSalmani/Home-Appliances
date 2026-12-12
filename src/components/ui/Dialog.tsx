@@ -9,8 +9,8 @@ type Props = {
   /** Shown as the heading and used as the accessible name. */
   title: string;
   children: ReactNode;
-  /** `dialog` is centred; `drawer` slides in from the inline-end edge (the left in RTL). */
-  variant?: "dialog" | "drawer";
+  /** `dialog` is centred; `drawer` slides in from the inline-end edge (the left in RTL). `sheet` rises from the bottom edge, for phones. */
+  variant?: "dialog" | "drawer" | "sheet";
   /** Action row, usually a primary and a secondary Button. */
   footer?: ReactNode;
 };

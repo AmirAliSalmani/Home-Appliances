@@ -40,4 +40,7 @@ describe("listing URLs", () => {
     expect(on).toEqual({ selection: { type: ["a"] }, page: 1 });
     expect(toggleOption(on, "type", "a").selection).toEqual({});
   });
+  it("keeps the search text first in the link", () => {
+    expect(listingHref("/search", { q: "سینک", selection: { cat: ["sinks"] } })).toBe("/search?q=%D8%B3%DB%8C%D9%86%DA%A9&cat=sinks");
+  });
 });

@@ -8,6 +8,7 @@ export const routes = [
   { name: "product", path: "/product/sample-sink-double-bowl-120" },
   { name: "search", path: "/search?q=%D8%B3%DB%8C%D9%86%DA%A9" },
   { name: "compare", path: "/compare" },
+  { name: "compare-filled", path: "/compare?items=HOD-9001,HOD-6002,HOD-9003" },
   { name: "list", path: "/list" },
   { name: "contact", path: "/contact" },
   { name: "policy", path: "/policies/shipping" },

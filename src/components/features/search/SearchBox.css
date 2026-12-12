@@ -67,8 +67,32 @@
     border-radius: var(--ds-radius-field);
   }
 
-  .ds-search__list li[aria-selected="true"] a,
   .ds-search__list a:hover { background: var(--ds-color-steel-100); }
 
-  .ds-search__list small { color: var(--ds-text-secondary); }
+  .ds-search__list small { flex: none; color: var(--ds-text-secondary); white-space: nowrap; }
+
+  .ds-search__group {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--ds-space-3) var(--ds-space-3) var(--ds-space-1);
+    color: var(--ds-text-secondary);
+    font-size: var(--ds-text-caption-size);
+    font-weight: 500;
+  }
+
+  .ds-search__list .ds-search__clear {
+    min-block-size: 2rem;
+    padding-inline: var(--ds-space-2);
+    color: var(--ds-on-light);
+    font: inherit;
+    font-size: var(--ds-text-caption-size);
+    background: transparent;
+    border-radius: var(--ds-radius-field);
+  }
+
+  .ds-search__all { margin-block-start: var(--ds-space-1); border-block-start: var(--ds-border-hairline) solid var(--ds-color-steel-300); }
+  .ds-search__all a { color: var(--ds-on-light); font-weight: 500; }
+
+  .ds-search__list div[aria-selected="true"] a { background: var(--ds-color-steel-100); }
 }

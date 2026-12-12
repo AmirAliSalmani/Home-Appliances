@@ -725,7 +725,9 @@ button, input, textarea, select { font: inherit; color: inherit; }
 .suggest[hidden] { display: none; }
 .suggest a { display: flex; justify-content: space-between; gap: 1rem; padding: 0.6rem 0.9rem; text-decoration: none; }
 .suggest small { color: var(--ink-soft); white-space: nowrap; }
-.suggest li[aria-selected="true"] a, .suggest a:hover { background: var(--paper-2); }
+.suggest [aria-selected="true"] a, .suggest a:hover { background: var(--paper-2); }
+.suggest .ds-search__group { display: flex; justify-content: space-between; padding: 0.5rem 0.9rem 0.1rem; color: var(--ink-soft); font-size: 0.8rem; }
+.suggest .ds-search__clear { background: none; border: 0; color: inherit; font: inherit; cursor: pointer; }
 
 /* Buttons: small variant, added state */
 .btn--sm { padding: 0.35rem 0.8rem; font-size: 0.88rem; }

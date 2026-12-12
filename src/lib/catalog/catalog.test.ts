@@ -26,6 +26,11 @@ describe("queryProducts", () => {
     expect(queryProducts({ text: "سينک" }).length).toBeGreaterThan(0);
     expect(queryProducts({ text: "تک لگن" }).length).toBe(queryProducts({ text: "تک‌لگن" }).length);
   });
+  it("finds products despite a typo", () => {
+    expect(queryProducts({ text: "سینگ" }).length).toBeGreaterThan(0);
+    expect(queryProducts({ text: "شومینای" }).length).toBeGreaterThan(0);
+    expect(queryProducts({ text: "کفشدوزک" })).toHaveLength(0);
+  });
   it("sorts unpriced products last in both directions", () => {
     const asc = queryProducts({ categorySlug: "hoods", sort: "price-asc" });
     const desc = queryProducts({ categorySlug: "hoods", sort: "price-desc" });

@@ -48,6 +48,8 @@ export function multiParams(params: RawParams): Record<string, string[]> {
 }
 
 export interface ListingState {
+  /** Search text, on the search page. */
+  q?: string;
   selection: Record<string, string[]>;
   sort?: SortKey;
   page?: number;
@@ -56,6 +58,7 @@ export interface ListingState {
 /** The URL of a listing state. Filters are plain query parameters so every state is a link that can be shared. */
 export function listingHref(base: string, state: ListingState): string {
   const usp = new URLSearchParams();
+  if (state.q) usp.set("q", state.q);
   for (const [k, values] of Object.entries(state.selection)) for (const v of values) usp.append(k, v);
   if (state.sort && state.sort !== "newest") usp.set("sort", state.sort);
   if (state.page && state.page > 1) usp.set("page", String(state.page));

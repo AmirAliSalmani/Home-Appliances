@@ -38,4 +38,11 @@ describe("resolveListing", () => {
     const prices = v.items.map((p) => p.priceToman).filter((x): x is number => x !== null);
     expect(prices).toEqual([...prices].sort((a, b) => a - b));
   });
+
+  it("searches the whole catalogue by text, with a typo, and keeps the text in the state", () => {
+    const v = resolveListing(undefined, {}, "سینگ");
+    expect(v.total).toBeGreaterThan(0);
+    expect(v.state.q).toBe("سینگ");
+    expect(v.items.every((p) => p.categorySlug === "sinks" || p.name.includes("سینک") || p.summary.includes("سینک"))).toBe(true);
+  });
 });

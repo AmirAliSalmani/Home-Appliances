@@ -24,7 +24,7 @@ export function Footer() {
           <ul>
             {listCategories().map((c) => (
               <li key={c.slug}>
-                <Link href={`/category/${c.slug}`}>{c.name}</Link>
+                <Link prefetch={false} href={`/category/${c.slug}`}>{c.name}</Link>
               </li>
             ))}
           </ul>
@@ -32,10 +32,10 @@ export function Footer() {
         <nav aria-label="اطلاعات فروشگاه">
           <h2 className="footer__title">راهنما</h2>
           <ul>
-            <li><Link href="/policies/shipping">ارسال و تحویل</Link></li>
-            <li><Link href="/policies/returns">انصراف و بازگشت کالا</Link></li>
-            <li><Link href="/policies/warranty">گارانتی</Link></li>
-            <li><Link href="/contact">تماس با ما</Link></li>
+            <li><Link prefetch={false} href="/policies/shipping">ارسال و تحویل</Link></li>
+            <li><Link prefetch={false} href="/policies/returns">انصراف و بازگشت کالا</Link></li>
+            <li><Link prefetch={false} href="/policies/warranty">گارانتی</Link></li>
+            <li><Link prefetch={false} href="/contact">تماس با ما</Link></li>
           </ul>
         </nav>
       </div>

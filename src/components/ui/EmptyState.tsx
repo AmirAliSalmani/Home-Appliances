@@ -11,14 +11,17 @@ type Props = {
   icon?: IconName;
   /** The next step: usually a Button or ButtonLink. */
   action?: ReactNode;
+  /** Heading level, so the page's outline stays in order: h2 when it follows the page title directly. */
+  level?: 2 | 3;
 };
 
 /** An empty screen is an invitation to act, so it always names the next step. */
-export function EmptyState({ title, children, icon = "search", action }: Props) {
+export function EmptyState({ title, children, icon = "search", action, level = 3 }: Props) {
+  const Heading = level === 2 ? "h2" : "h3";
   return (
     <div className="ds-empty">
       <Icon name={icon} size={48} className="ds-empty__icon" />
-      <h3 className="ds-empty__title">{title}</h3>
+      <Heading className="ds-empty__title">{title}</Heading>
       {children && <p className="ds-empty__text">{children}</p>}
       {action && <div className="ds-empty__action">{action}</div>}
     </div>

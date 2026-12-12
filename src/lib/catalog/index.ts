@@ -6,6 +6,7 @@
  * that satisfies `CatalogSource`. Pages and components do not change.
  */
 import { categories, products } from "@/data/sample-catalog";
+import { fuzzyMatches } from "@/lib/fuzzy";
 import { searchKey } from "@/lib/persian";
 import type { Category, Product, ProductQuery } from "./types";
 
@@ -55,10 +56,9 @@ export function queryProducts(query: ProductQuery = {}): Product[] {
     if (brand && p.brand !== brand) return false;
     if (availability && p.availability !== availability) return false;
     if (needle) {
-      const haystack = searchKey(
-        [p.name, p.brand, p.sku, p.summary, ...p.features, ...p.specs.map((s) => s.value)].join(" "),
-      );
-      if (!haystack.includes(needle)) return false;
+      const text = [p.name, p.brand, p.sku, p.summary, ...p.features, ...p.specs.map((s) => s.value)].join(" ");
+      // Exact first (cheap and precise), then tolerant of a typo or a missing half-space.
+      if (!searchKey(text).includes(needle) && !fuzzyMatches(query.text ?? "", text)) return false;
     }
     return true;
   });

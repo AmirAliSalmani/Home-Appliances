@@ -16,11 +16,11 @@ export interface ListingView {
 }
 
 /** Everything a listing page needs, worked out from the URL. Pure, so it is easy to test. */
-export function resolveListing(categorySlug: string | undefined, params: RawParams): ListingView {
+export function resolveListing(categorySlug: string | undefined, params: RawParams, text?: string): ListingView {
   const categories = listCategories();
   const defs = facetDefs(categorySlug, categories);
   const { sort, page: wantedPage } = parseListingParams(params);
-  const scope = queryProducts({ categorySlug, sort });
+  const scope = queryProducts({ categorySlug, sort, text });
   const selection: Selection = sanitizeSelection(multiParams(params), scope, defs);
 
   const filtered = filterByFacets(scope, defs, selection);
@@ -41,7 +41,7 @@ export function resolveListing(categorySlug: string | undefined, params: RawPara
       : [];
 
   return {
-    state: { selection, sort, page },
+    state: { q: text, selection, sort, page },
     groups,
     total: filtered.length,
     pages,

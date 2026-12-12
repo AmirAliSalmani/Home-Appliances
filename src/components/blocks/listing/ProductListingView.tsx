@@ -5,12 +5,12 @@ import { FlipGrid } from "./FlipGrid";
 import { ListingFrame } from "./ListingFrame";
 import { ShopProductCard } from "@/components/features/shop/ShopProductCard";
 import { CompareBar } from "@/components/features/shop/CompareBar";
-import { BreadcrumbNav, type CrumbItem } from "@/components/ui/BreadcrumbNav";
+import { PageBand } from "@/components/blocks/PageBand";
+import type { CrumbItem } from "@/components/ui/BreadcrumbNav";
 import { ButtonLink } from "@/components/ui/Button";
 import { RemovableChipLink } from "@/components/ui/Chip";
 import { categoryIconName } from "@/components/ui/category-icon-name";
 import { EmptyState } from "@/components/ui/EmptyState";
-import { Icon } from "@/components/ui/Icon";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { Pagination } from "@/components/ui/Pagination";
 import { listCategories, listAllProducts, type Category } from "@/lib/catalog";
@@ -22,6 +22,7 @@ import { formatNumber } from "@/lib/persian";
 import { breadcrumbJsonLd, itemListJsonLd } from "@/lib/seo";
 import { site } from "@/lib/site";
 import type { SortKey } from "@/lib/catalog";
+import "@/components/ui/Chip.css";
 import "./ProductListingView.css";
 
 type Props = {
@@ -32,6 +33,8 @@ type Props = {
   intro: string[];
   crumbs: CrumbItem[];
   params: RawParams;
+  /** What the shopper searched for, on the search page. */
+  query?: string;
 };
 
 /**
@@ -39,35 +42,23 @@ type Props = {
  * plain link, so the page works without JavaScript and any state can be shared. `ListingFrame` and `FlipGrid` only add the
  * in-place update and the glide on top.
  */
-export function ProductListingView({ category, basePath, title, intro, crumbs, params }: Props) {
+export function ProductListingView({ category, basePath, title, intro, crumbs, params, query }: Props) {
   preloadSiteFonts();
-  const view = resolveListing(category?.slug, params);
+  const view = resolveListing(category?.slug, params, query);
   const { state, groups, active, total, items, pages } = view;
   const page = state.page ?? 1;
   const sortKeys = Object.keys(SORT_LABELS) as SortKey[];
   const inScope = listAllProducts().filter((p) => !category || p.categorySlug === category.slug).length;
   const href = (next = state) => listingHref(basePath, next);
-  const clearHref = href({ selection: {}, sort: state.sort });
+  const clearHref = href({ ...state, selection: {}, page: 1 });
 
   const panel = <FilterPanel groups={groups} state={state} basePath={basePath} />;
 
   return (
     <>
-      <header className="ds ds-dark ds-listhead">
-        <div className="ds-wrap ds-listhead__inner">
-          <BreadcrumbNav items={crumbs} />
-          <div className="ds-listhead__title">
-            {category && <Icon name={categoryIconName(category.slug)} on size={64} className="ds-listhead__icon" />}
-            <h1>{title}</h1>
-          </div>
-          <div className="ds-listhead__intro">
-            {intro.map((p, i) => (
-              <p key={i}>{p}</p>
-            ))}
-          </div>
-          <CategorySwitch current={category?.slug} />
-        </div>
-      </header>
+      <PageBand crumbs={crumbs} title={title} intro={intro} icon={category ? categoryIconName(category.slug) : undefined}>
+        <CategorySwitch current={category?.slug} />
+      </PageBand>
 
       <ListingFrame>
         <div className="ds-wrap ds-listing__layout">
@@ -129,14 +120,16 @@ export function ProductListingView({ category, basePath, title, intro, crumbs, p
 
             {items.length === 0 ? (
               <EmptyState
-                title="محصولی با این فیلترها پیدا نشد"
+                title={query && active.length === 0 ? `برای «${query}» چیزی پیدا نشد` : "محصولی با این فیلترها پیدا نشد"}
                 action={
-                  <ButtonLink href={clearHref} variant="secondary" prefetch={false}>
-                    پاک کردن فیلترها
+                  <ButtonLink href={active.length > 0 ? clearHref : "/products"} variant="secondary" prefetch={false}>
+                    {active.length > 0 ? "پاک کردن فیلترها" : "دیدن همه‌ی محصولات"}
                   </ButtonLink>
                 }
               >
-                یکی از فیلترها را بردارید، یا اندازه و مدل مورد نظرتان را به ما بگویید تا برایتان پیدا کنیم.
+                {query && active.length === 0
+                  ? "املای کلمه را بررسی کنید، یا فقط نوع کالا را بنویسید (مثلاً «سینک» یا «لولا»). اگر مدل مشخصی مدنظر دارید، با ما تماس بگیرید تا برایتان پیدا کنیم."
+                  : "یکی از فیلترها را بردارید، یا اندازه و مدل مورد نظرتان را به ما بگویید تا برایتان پیدا کنیم."}
               </EmptyState>
             ) : (
               <FlipGrid className="ds-listing__grid">

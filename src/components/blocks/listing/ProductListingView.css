@@ -1,50 +1,4 @@
 @layer components {
-  /* The band at the top: dark, like the home hero, with the category's icon switched on. */
-  .ds-listhead {
-    color: var(--ds-text-on-inverse);
-    background: var(--ds-surface-inverse);
-  }
-
-  .ds-listhead__inner {
-    display: grid;
-    gap: var(--ds-space-3);
-    padding-block: var(--ds-space-1) var(--ds-space-5);
-  }
-
-  .ds-listhead .ds-crumbs__list { color: var(--ds-text-secondary-on-inverse); }
-
-  .ds-listhead .ds-crumbs [aria-current="page"],
-  .ds-listhead .ds-crumbs__link:is(:hover, [data-ds-state="hover"]) { color: var(--ds-text-on-inverse); }
-
-  .ds-listhead__title {
-    display: flex;
-    gap: var(--ds-space-4);
-    align-items: center;
-  }
-
-  .ds-listhead__title h1 {
-    color: var(--ds-text-on-inverse);
-    font-size: var(--ds-text-display-size);
-    font-weight: var(--ds-text-display-weight);
-    line-height: var(--ds-text-display-line);
-  }
-
-  .ds-listhead__icon { inline-size: 2.5rem; block-size: 2.5rem; }
-
-  .ds-listhead__intro {
-    display: grid;
-    gap: var(--ds-space-2);
-    max-inline-size: var(--ds-measure-body);
-    color: var(--ds-text-secondary-on-inverse);
-  }
-
-  .ds-listhead__intro p { margin: 0; }
-
-  /* On phones only the first paragraph: the products matter more than the introduction. */
-  @media (width < 48rem) {
-    .ds-listhead__intro p:not(:first-child) { display: none; }
-  }
-
   .ds-listhead__switch { min-inline-size: 0; margin-block-start: var(--ds-space-3); }
 
   .ds-listhead__switch ul {
@@ -61,8 +15,6 @@
   .ds-listhead__switch li { flex: none; }
 
   @media (width >= 64rem) {
-    .ds-listhead__inner { padding-block-end: var(--ds-space-7); }
-    .ds-listhead__icon { inline-size: 3.25rem; block-size: 3.25rem; }
     .ds-listhead__switch ul { flex-wrap: wrap; overflow: visible; }
   }
 

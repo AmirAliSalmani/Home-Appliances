@@ -9,7 +9,7 @@ export function Breadcrumbs({ items }: { items: Crumb[] }) {
           const last = i === items.length - 1;
           return (
             <li key={c.path}>
-              {last ? <span aria-current="page">{c.name}</span> : <Link href={c.path} prefetch={c.path === "/" ? false : undefined}>{c.name}</Link>}
+              {last ? <span aria-current="page">{c.name}</span> : <Link href={c.path} prefetch={false}>{c.name}</Link>}
             </li>
           );
         })}

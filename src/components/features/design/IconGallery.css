@@ -1,0 +1,40 @@
+@layer components {
+  .ds-icon-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+    gap: var(--ds-space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .ds-icon-gallery button {
+    display: grid;
+    justify-items: center;
+    gap: var(--ds-space-2);
+    inline-size: 100%;
+    padding: var(--ds-space-4) var(--ds-space-3);
+    color: inherit;
+    font: inherit;
+    background: transparent;
+    border: var(--ds-border-strong) solid var(--ds-color-steel-300);
+    border-radius: var(--ds-radius-panel);
+    cursor: pointer;
+    transition:
+      border-color var(--ds-dur-state) var(--ds-ease-out),
+      box-shadow var(--ds-dur-state) var(--ds-ease-out);
+  }
+
+  .ds-icon-gallery button[aria-pressed="true"] {
+    border-color: var(--ds-on-light);
+  }
+
+  .ds-dark.ds-icon-gallery button {
+    border-color: var(--ds-color-graphite-600);
+  }
+
+  .ds-dark.ds-icon-gallery button[aria-pressed="true"] {
+    border-color: var(--ds-on-dark);
+    box-shadow: var(--ds-elevation-glow-on);
+  }
+}

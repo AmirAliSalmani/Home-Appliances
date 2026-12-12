@@ -1,0 +1,56 @@
+@layer components {
+  .ds-popover { display: inline-block; }
+
+  .ds-popover__trigger {
+    display: inline-flex;
+    gap: var(--ds-space-2);
+    align-items: center;
+    min-block-size: 2.75rem;
+    padding-inline: var(--ds-space-3);
+    color: var(--ds-text-primary);
+    font: inherit;
+    font-weight: 500;
+    background: transparent;
+    border: var(--ds-border-strong) solid var(--ds-color-steel-500);
+    border-radius: var(--ds-radius-knob);
+    cursor: pointer;
+  }
+
+  .ds-popover__trigger:is(:hover, [data-ds-state="hover"]) { background: var(--ds-color-steel-100); }
+
+  .ds-popover__panel {
+    position: fixed;
+    inset: auto;
+    inline-size: min(20rem, calc(100% - var(--ds-space-6)));
+    margin: 0;
+    padding: var(--ds-space-4);
+    color: var(--ds-text-primary);
+    background: var(--ds-surface-raised);
+    border: var(--ds-border-default) solid var(--ds-color-steel-300);
+    border-radius: var(--ds-radius-panel);
+    box-shadow: var(--ds-elevation-overlay);
+  }
+
+  .ds-popover__panel:popover-open {
+    animation: ds-pop var(--ds-dur-state) var(--ds-ease-out) both;
+  }
+
+  @supports (position-area: bottom) {
+    .ds-popover__trigger { anchor-name: --ds-pop; }
+
+    .ds-popover__panel {
+      position-anchor: --ds-pop;
+      position-area: block-end span-inline-end;
+      margin-block-start: var(--ds-space-2);
+      position-try-fallbacks: flip-block, flip-inline;
+    }
+  }
+
+  @keyframes ds-pop {
+    from { opacity: 0; transform: translateY(calc(var(--ds-distance-reveal) / 2)); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ds-popover__panel:popover-open { animation: none; }
+  }
+}

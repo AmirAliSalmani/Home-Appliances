@@ -1,0 +1,22 @@
+@layer components {
+  .ds-icon {
+    flex: none;
+
+    --ds-icon-live: var(--ds-on-light);
+  }
+
+  /* On graphite surfaces the bright turquoise is used instead (it fails on light surfaces). */
+  :where(.ds-dark) .ds-icon {
+    --ds-icon-live: var(--ds-on-dark);
+  }
+
+  .ds-icon__live {
+    stroke: var(--ds-icon-live);
+    opacity: 0;
+    transition: opacity var(--ds-dur-state) var(--ds-ease-out);
+  }
+
+  .ds-icon[data-on="true"] .ds-icon__live {
+    opacity: 1;
+  }
+}

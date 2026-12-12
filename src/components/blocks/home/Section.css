@@ -1,0 +1,13 @@
+@layer components {
+  /* Shared by every home section below the first screen. */
+  .ds-section { padding-block: var(--ds-space-8); }
+
+  .ds-section__title {
+    max-inline-size: var(--ds-measure-headline);
+    margin: 0 0 var(--ds-space-6);
+    font-family: var(--ds-font-display);
+    font-size: var(--ds-text-display-size);
+    font-weight: var(--ds-text-display-weight);
+    line-height: var(--ds-text-display-line);
+  }
+}

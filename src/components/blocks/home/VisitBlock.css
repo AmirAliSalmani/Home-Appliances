@@ -1,0 +1,12 @@
+@layer components {
+  .ds-visit { background: var(--ds-surface-sunken); }
+  .ds-visit__grid { display: grid; gap: var(--ds-space-6); align-items: center; }
+  .ds-visit__text { display: grid; gap: var(--ds-space-2); }
+  .ds-visit__text .ds-section__title { margin-block-end: var(--ds-space-2); }
+  .ds-visit__text p { margin: 0; color: var(--ds-text-secondary); font-size: var(--ds-text-lead-size); }
+  .ds-visit__actions { display: flex; flex-wrap: wrap; gap: var(--ds-space-3); }
+
+  @media (width >= 64rem) {
+    .ds-visit__grid { grid-template-columns: 1fr auto; }
+  }
+}

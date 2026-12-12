@@ -1,0 +1,21 @@
+/*
+ * Fonts for the new design system. @font-face cannot live inside a cascade layer.
+ * Family names carry a suffix while the old site still uses its own "Vazirmatn" file;
+ * phase R3 removes the old faces and drops the suffix.
+ * Both files are subset to Persian, Latin, digits and punctuation (SIL OFL, see public/fonts).
+ */
+@font-face {
+  font-family: Estedad;
+  src: url("/fonts/Estedad-subset.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Vazirmatn DS";
+  src: url("/fonts/Vazirmatn-subset.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}

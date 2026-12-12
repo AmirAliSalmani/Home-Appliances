@@ -1,0 +1,32 @@
+@layer components {
+  .ds-rail { min-inline-size: 0; }
+
+  .ds-rail__list {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 7.25rem;
+    gap: var(--ds-space-2);
+    padding-block: var(--ds-space-1);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+
+  .ds-rail__list::-webkit-scrollbar { display: none; }
+  .ds-rail__list > * { scroll-snap-align: start; }
+
+  @media (width >= 48rem) {
+    .ds-rail__list { grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--ds-space-3); overflow: visible; }
+  }
+
+  /* On the dark hero the tiles are dark glass; the live part still lights on touch. */
+  .ds-hero .ds-tile--compact {
+    color: var(--ds-text-on-inverse);
+    background: var(--ds-color-graphite-800);
+    border-color: var(--ds-color-steel-700);
+  }
+
+  .ds-hero .ds-tile--compact .ds-tile__count { color: var(--ds-text-secondary-on-inverse); }
+  .ds-hero .ds-tile--compact:is(:hover, :focus-visible, [data-ds-state="hover"]) { border-color: var(--ds-on-dark); box-shadow: var(--ds-elevation-glow-on); }
+}

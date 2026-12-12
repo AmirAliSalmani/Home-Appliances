@@ -1,0 +1,46 @@
+@layer components {
+  .ds-tabs__list {
+    display: flex;
+    gap: var(--ds-space-1);
+    overflow-x: auto;
+    border-block-end: var(--ds-border-default) solid var(--ds-color-steel-300);
+  }
+
+  .ds-tabs__tab {
+    position: relative;
+    min-block-size: 2.75rem;
+    padding-inline: var(--ds-space-4);
+    color: var(--ds-text-secondary);
+    font: inherit;
+    font-weight: 500;
+    white-space: nowrap;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+  }
+
+  .ds-tabs__tab:is(:hover, [data-ds-state="hover"]) { color: var(--ds-text-primary); }
+
+  .ds-tabs__tab[aria-selected="true"] { color: var(--ds-text-primary); font-weight: 700; }
+
+  /* The lit underline is the "on" mark; it slides in with transform only. */
+  .ds-tabs__tab::after {
+    position: absolute;
+    inset-block-end: calc(var(--ds-border-default) * -1);
+    inset-inline: var(--ds-space-3);
+    block-size: 0.1875rem;
+    background: var(--ds-on-light);
+    border-radius: 0.1875rem;
+    transform: scaleX(0);
+    transition: transform var(--ds-dur-state) var(--ds-ease-out);
+    content: "";
+  }
+
+  .ds-tabs__tab[aria-selected="true"]::after { transform: scaleX(1); }
+
+  .ds-tabs__panel { padding-block: var(--ds-space-5); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ds-tabs__tab::after { transition: none; }
+  }
+}

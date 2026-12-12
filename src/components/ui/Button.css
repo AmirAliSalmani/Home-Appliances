@@ -1,0 +1,190 @@
+@layer components {
+  .ds-button {
+    --ds-button-bg: var(--ds-action-primary-bg);
+    --ds-button-fg: var(--ds-action-primary-text);
+    --ds-button-border: transparent;
+
+    position: relative;
+    display: inline-flex;
+    gap: var(--ds-space-2);
+    align-items: center;
+    justify-content: center;
+    min-inline-size: 2.75rem;
+    min-block-size: 3rem;
+    padding-inline: var(--ds-space-5);
+    color: var(--ds-button-fg);
+    font: inherit;
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+    background: var(--ds-button-bg);
+    border: var(--ds-border-strong) solid var(--ds-button-border);
+    border-radius: var(--ds-radius-panel);
+    cursor: pointer;
+    transition:
+      transform var(--ds-dur-press) var(--ds-ease-out),
+      background-color var(--ds-dur-state) var(--ds-ease-out),
+      border-color var(--ds-dur-state) var(--ds-ease-out),
+      color var(--ds-dur-state) var(--ds-ease-out);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .ds-button--s {
+    min-block-size: 2.75rem;
+    padding-inline: var(--ds-space-4);
+    font-size: 0.9375rem;
+  }
+
+  .ds-button--l {
+    min-block-size: 3.5rem;
+    padding-inline: var(--ds-space-6);
+    font-size: 1.0625rem;
+  }
+
+  .ds-button--full {
+    display: flex;
+    inline-size: 100%;
+  }
+
+  .ds-button--icon {
+    padding-inline: 0;
+    inline-size: 3rem;
+  }
+
+  .ds-button--icon.ds-button--s {
+    inline-size: 2.75rem;
+  }
+
+  .ds-button--icon.ds-button--l {
+    inline-size: 3.5rem;
+  }
+
+  /* Primary: graphite on light surfaces, enamel on graphite surfaces. The accent colour never fills a button. */
+  .ds-button--primary:is(:hover, [data-ds-state="hover"]) {
+    --ds-button-bg: var(--ds-action-primary-bg-hover);
+  }
+
+  .ds-button--primary:is(:active, [data-ds-state="active"]) {
+    --ds-button-bg: var(--ds-action-primary-bg-pressed);
+  }
+
+  :where(.ds-dark) .ds-button--primary {
+    --ds-button-bg: var(--ds-action-primary-on-dark-bg);
+    --ds-button-fg: var(--ds-action-primary-on-dark-text);
+  }
+
+  :where(.ds-dark) .ds-button--primary:is(:hover, [data-ds-state="hover"]) {
+    --ds-button-bg: var(--ds-action-primary-on-dark-bg-hover);
+  }
+
+  :where(.ds-dark) .ds-button--primary:is(:active, [data-ds-state="active"]) {
+    --ds-button-bg: var(--ds-action-primary-on-dark-bg-pressed);
+  }
+
+  /* Secondary: outline. */
+  .ds-button--secondary {
+    --ds-button-bg: transparent;
+    --ds-button-fg: var(--ds-text-primary);
+    --ds-button-border: var(--ds-color-graphite-900);
+  }
+
+  .ds-button--secondary:is(:hover, [data-ds-state="hover"]) {
+    --ds-button-bg: var(--ds-color-steel-100);
+  }
+
+  .ds-button--secondary:is(:active, [data-ds-state="active"]) {
+    --ds-button-bg: var(--ds-color-steel-200);
+  }
+
+  :where(.ds-dark) .ds-button--secondary {
+    --ds-button-fg: var(--ds-text-on-inverse);
+    --ds-button-border: var(--ds-color-steel-300);
+  }
+
+  :where(.ds-dark) .ds-button--secondary:is(:hover, [data-ds-state="hover"]) {
+    --ds-button-bg: var(--ds-color-graphite-700);
+  }
+
+  :where(.ds-dark) .ds-button--secondary:is(:active, [data-ds-state="active"]) {
+    --ds-button-bg: var(--ds-color-graphite-800);
+  }
+
+  /* Text: for tertiary actions. */
+  .ds-button--text {
+    --ds-button-bg: transparent;
+    --ds-button-fg: var(--ds-text-primary);
+
+    min-block-size: 2.75rem;
+    padding-inline: var(--ds-space-3);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+  }
+
+  .ds-button--text:is(:hover, [data-ds-state="hover"]) {
+    --ds-button-bg: var(--ds-color-steel-100);
+  }
+
+  :where(.ds-dark) .ds-button--text {
+    --ds-button-fg: var(--ds-text-on-inverse);
+  }
+
+  :where(.ds-dark) .ds-button--text:is(:hover, [data-ds-state="hover"]) {
+    --ds-button-bg: var(--ds-color-graphite-700);
+  }
+
+  .ds-button:is(:active, [data-ds-state="active"]):not(:disabled) {
+    transform: translateY(var(--ds-distance-press));
+  }
+
+  .ds-button:disabled {
+    --ds-button-bg: var(--ds-color-steel-200);
+    --ds-button-fg: var(--ds-color-steel-600);
+    --ds-button-border: transparent;
+
+    cursor: not-allowed;
+    text-decoration: none;
+  }
+
+  :where(.ds-dark) .ds-button:disabled {
+    --ds-button-bg: var(--ds-color-graphite-700);
+    --ds-button-fg: var(--ds-color-steel-300);
+  }
+
+  /* Loading keeps the width: the label stays in layout but is hidden, the spinner sits on top. */
+  .ds-button[data-loading] {
+    cursor: progress;
+  }
+
+  .ds-button[data-loading] > :not(.ds-button__spinner, .ds-visually-hidden) {
+    visibility: hidden;
+  }
+
+  .ds-button__spinner {
+    position: absolute;
+    inset: 0;
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+    margin: auto;
+    border: 2px solid currentcolor;
+    border-block-end-color: transparent;
+    border-radius: 50%;
+    animation: ds-button-spin 800ms linear infinite;
+  }
+
+  @keyframes ds-button-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  /* Reduced motion: a static ring still says "working". */
+  @media (prefers-reduced-motion: reduce) {
+    .ds-button__spinner {
+      animation: none;
+      border-block-end-color: currentcolor;
+      border-style: dotted;
+    }
+  }
+}

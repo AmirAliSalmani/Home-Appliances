@@ -1,0 +1,46 @@
+@layer components {
+  .ds-compare-page { padding-block: var(--ds-space-6) var(--ds-space-8); }
+
+  .ds-compare { display: grid; gap: var(--ds-space-4); }
+
+  .ds-compare__bar { display: flex; flex-wrap: wrap; gap: var(--ds-space-3); align-items: center; justify-content: space-between; }
+  .ds-compare__summary { margin: 0; color: var(--ds-text-secondary); }
+
+  /* The table scrolls sideways on phones; the row labels stay in view. */
+  .ds-compare__scroll { overflow-x: auto; background: var(--ds-surface-raised); border: var(--ds-border-default) solid var(--ds-color-steel-300); border-radius: var(--ds-radius-panel); }
+
+  .ds-compare__table { inline-size: 100%; min-inline-size: calc(8rem + var(--ds-compare-cols) * 11rem); border-collapse: separate; border-spacing: 0; }
+
+  .ds-compare__table :where(th, td) { padding: var(--ds-space-3) var(--ds-space-4); text-align: start; vertical-align: top; border-block-end: var(--ds-border-hairline) solid var(--ds-color-steel-300); }
+
+  .ds-compare__table tbody th {
+    position: sticky;
+    inset-inline-start: 0;
+    z-index: 1;
+    inline-size: 8rem;
+    font-weight: 500;
+    background: var(--ds-surface-raised);
+  }
+
+  .ds-compare__corner { inline-size: 8rem; }
+
+  .ds-compare__product { inline-size: calc((100% - 8rem) / var(--ds-compare-cols)); font-weight: 400; vertical-align: top; }
+
+  .ds-compare__visual { aspect-ratio: 4 / 3; margin-block-end: var(--ds-space-3); overflow: hidden; background: var(--ds-surface-sunken); border-radius: var(--ds-radius-field); }
+  .ds-compare__visual > * { inline-size: 100%; block-size: 100%; }
+
+  .ds-compare__brand { margin: 0; color: var(--ds-text-secondary); font-size: var(--ds-text-caption-size); }
+  .ds-compare__name { display: block; margin-block: var(--ds-space-1) var(--ds-space-3); color: var(--ds-text-primary); font-weight: 700; text-decoration: none; }
+  .ds-compare__name:hover { text-decoration: underline; }
+  .ds-compare__facts { display: flex; flex-wrap: wrap; gap: var(--ds-space-2) var(--ds-space-3); align-items: center; justify-content: space-between; }
+  .ds-compare__actions { display: flex; gap: var(--ds-space-3); align-items: center; margin-block-start: var(--ds-space-3); }
+  .ds-compare__remove { padding-block: var(--ds-space-2); color: var(--ds-text-secondary); font-size: var(--ds-text-caption-size); }
+
+  /* Rows that differ are the point of the page: a bar on the label, a heavier value. Equal rows recede. */
+  .ds-compare__table tbody tr:not([data-differs]) td,
+  .ds-compare__table tbody tr:not([data-differs]) th { color: var(--ds-text-secondary); }
+
+  .ds-compare__table tbody tr[data-differs] td { font-weight: 700; background: color-mix(in srgb, var(--ds-on-light) 7%, transparent); }
+
+  .ds-compare__flag { display: inline-block; inline-size: 0.5rem; block-size: 0.5rem; margin-inline-end: var(--ds-space-2); background: var(--ds-on-light); border-radius: 50%; }
+}

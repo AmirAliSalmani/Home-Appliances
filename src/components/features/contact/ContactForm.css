@@ -1,0 +1,11 @@
+@layer components {
+  .ds-contactform { display: grid; gap: var(--ds-space-4); }
+
+  .ds-contactform > .ds-button { justify-self: start; }
+
+  .ds-contactform__trap { position: absolute; inset-inline-start: -10000px; block-size: 1px; overflow: hidden; }
+
+  .ds-contactform__done { display: grid; gap: var(--ds-space-3); justify-items: start; padding: var(--ds-space-5); color: var(--ds-on-light); background: var(--ds-surface-sunken); border-radius: var(--ds-radius-panel); }
+  .ds-contactform__done p { margin: 0; color: var(--ds-text-primary); }
+  .ds-contactform__done-title { font-size: var(--ds-text-title-m-size); font-weight: 700; }
+}

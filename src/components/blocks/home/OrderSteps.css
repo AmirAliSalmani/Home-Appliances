@@ -1,0 +1,62 @@
+@layer components {
+  .ds-steps__list { position: relative; display: grid; gap: var(--ds-space-6); padding: 0; margin: 0; list-style: none; counter-reset: none; }
+
+  /* The line that joins the steps fills as the list scrolls into view where the browser supports it, and is simply full elsewhere. */
+  .ds-steps__list::before {
+    position: absolute;
+    inset-block: 1.25rem;
+    inset-inline-start: 1.25rem;
+    inline-size: 0.1875rem;
+    background: var(--ds-on-light);
+    border-radius: 0.1875rem;
+    content: "";
+    opacity: 0.35;
+  }
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .ds-steps__list::before {
+        opacity: 1;
+        transform-origin: top;
+        animation: ds-steps-fill linear both;
+        animation-timeline: view();
+        animation-range: entry 20% cover 60%;
+      }
+    }
+  }
+
+  @keyframes ds-steps-fill { from { transform: scaleY(0); } }
+
+  @keyframes ds-steps-fill-x { from { transform: scaleX(0); } }
+
+  .ds-steps__item { position: relative; display: grid; gap: var(--ds-space-2); padding-inline-start: 4rem; }
+
+  .ds-steps__no {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    display: grid;
+    place-items: center;
+    inline-size: 2.5rem;
+    block-size: 2.5rem;
+    color: var(--ds-action-primary-text);
+    font-weight: 700;
+    background: var(--ds-action-primary-bg);
+    border-radius: 50%;
+  }
+
+  .ds-steps__item h3 { margin: 0; font-size: var(--ds-text-title-m-size); line-height: var(--ds-text-title-m-line); }
+  .ds-steps__item p { max-inline-size: var(--ds-measure-body); margin: 0; color: var(--ds-text-secondary); }
+
+  @media (width >= 64rem) {
+    .ds-steps__list { grid-template-columns: repeat(3, 1fr); gap: var(--ds-space-7); }
+    .ds-steps__list::before { inset-block: 1.25rem auto; inset-inline: 1.25rem; inline-size: auto; block-size: 0.1875rem; transform-origin: right; }
+    .ds-steps__item { padding-inline-start: 0; padding-block-start: 4rem; }
+
+    @supports (animation-timeline: view()) {
+      @media (prefers-reduced-motion: no-preference) {
+        .ds-steps__list::before { animation-name: ds-steps-fill-x; }
+      }
+    }
+  }
+}

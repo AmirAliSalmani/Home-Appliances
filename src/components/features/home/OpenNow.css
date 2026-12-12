@@ -1,0 +1,7 @@
+@layer components {
+  .ds-opennow { display: inline-flex; gap: var(--ds-space-2); align-items: center; min-block-size: 1.5rem; font-weight: 500; }
+
+  .ds-opennow__dot { inline-size: 0.625rem; block-size: 0.625rem; border: 2px solid var(--ds-color-steel-500); border-radius: 50%; }
+
+  .ds-opennow[data-open="true"] .ds-opennow__dot { background: var(--ds-on-light); border-color: var(--ds-on-light); }
+}

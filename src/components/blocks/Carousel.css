@@ -1,0 +1,53 @@
+@layer components {
+  .ds-carousel { position: relative; display: grid; gap: var(--ds-space-3); }
+
+  .ds-carousel__controls { display: none; gap: var(--ds-space-2); justify-self: end; }
+
+  .ds-carousel__btn {
+    display: grid;
+    place-items: center;
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    color: var(--ds-text-primary);
+    background: transparent;
+    border: var(--ds-border-strong) solid var(--ds-color-steel-500);
+    border-radius: var(--ds-radius-knob);
+    cursor: pointer;
+  }
+
+  .ds-carousel__btn:is(:hover, [data-ds-state="hover"]):not(:disabled) { background: var(--ds-color-steel-100); }
+
+  .ds-carousel__btn:disabled { opacity: 0.4; cursor: default; }
+
+  /* The arrow glyph points right. "Next" follows reading order, so it points left in RTL; "previous" is the reverse. */
+  :dir(rtl) .ds-carousel__arrow { transform: scaleX(-1); }
+
+  .ds-carousel__arrow--prev { transform: scaleX(-1); }
+
+  :dir(rtl) .ds-carousel__arrow--prev { transform: none; }
+
+  .ds-carousel__track {
+    display: grid;
+    grid-auto-columns: min(80%, 18rem);
+    grid-auto-flow: column;
+    gap: var(--ds-space-4);
+    padding: 0;
+    margin: 0;
+    overflow-x: auto;
+    list-style: none;
+    scroll-padding-inline: var(--ds-space-1);
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+  }
+
+  .ds-carousel__slide { scroll-snap-align: start; }
+
+  @media (width >= 48rem) {
+    .ds-carousel__controls { display: flex; }
+    .ds-carousel__track { grid-auto-columns: calc((100% - 2 * var(--ds-space-4)) / 3); }
+  }
+
+  @media (width >= 64rem) {
+    .ds-carousel__track { grid-auto-columns: calc((100% - 3 * var(--ds-space-4)) / 4); }
+  }
+}

@@ -1,45 +1,66 @@
-# Brand identity: "Steel and Copper"
+# Brand: "Switched on"
 
-Status: working identity. The store name "اندازه" is a placeholder (`site.name` in `src/lib/site.ts`). Everything below follows the name automatically, so when the client's real name and any existing logo arrive, change it in one place and review the logo (`src/components/Logo.tsx`).
+Status: **approved direction, replaces "Steel and Copper"**. The running app still uses the old identity until phase R2 and R3 replace it. The shop name "اندازه" is a placeholder (`site.name` in `src/lib/site.ts`).
 
 ## Idea
-The store sells things people measure before they buy (sinks, hoods, ovens, MDF). The brand is **a kitchen drawn to scale**: deep petrol like enamel and steel, copper like taps and handles, warm cream like drawing paper, and a thin copper **dimension line** as the signature device.
+The shop sells things that people switch on every day: burners, hoods, ovens, taps. The brand is the moment of "on". One colour, Persian turquoise (*firouzeh*, also the colour of a gas flame), is used only where something is on or live. Everything else is quiet: graphite, cool enamel white and brushed steel.
 
-## Logo
-- Mark: front view of a two-door cabinet (petrol body, cream door outlines, copper handles) with a copper dimension line under it.
-- Wordmark: Lalezar, one weight. Optional subline in Vazirmatn.
-- Light and dark tones (`<Logo tone="light" />` on dark backgrounds).
-- Favicon: `src/app/icon.svg` (mark without the dimension line, which is too fine at 16px).
-- Motion: the dimension line draws once and the handles drop in on load; the doors open slightly on hover. Disabled under reduced motion.
-- Clear space: at least the height of one door around the mark. Minimum mark size 24px.
+## The "on" rule (the most important rule in this document)
+Firouzeh appears only for: a lit flame or lamp, a live status (in stock), an active or selected filter or finish, a focused field, a success check. Never as a button fill, never as decoration, never on large areas.
+- On light surfaces use **firouzeh.700** `#0B6E69` (5.46:1 on enamel).
+- Bright **firouzeh.500** `#19B3A6` only on graphite or as a glow. It fails on enamel (2.34:1).
+- **Ember** `#FF7A3D` is only the hot tip of a flame, never text or UI.
+- Buttons are graphite (or enamel on dark). The accent never has to carry text.
+- Secondary text (`steel.600`) sits on enamel, white or sunken surfaces, never on brushed steel (3.56:1).
 
 ## Colour
-Tokens live in `src/app/globals.css` (`:root`) and are mirrored as data in `src/lib/brand.ts`. `src/lib/brand.test.ts` checks every text/background pairing used on the site against WCAG AA, so a colour change that hurts readability fails the build.
+All values and ramps: `design-system/tokens.json`. Every pair we use is measured in `design-system/contrast.md` (26 required pairs pass, 3 forbidden pairs listed).
 
 | Role | Token | Hex |
 | --- | --- | --- |
-| Brand, headings, dark bands | petrol-900 | #0b2a33 |
-| Hero | petrol-800 | #0f3a46 |
-| Primary action | copper-600 | #b9552a |
-| Accent on dark | copper-300 | #f2b790 |
-| Page | cream-50 | #fcfaf6 |
-| Alternate section | cream-100 | #f6f1e8 |
-| Product image backdrop | steel-100/200 | #eef1f2 / #dde3e6 |
-| Text | ink / ink-soft | #11181c / #4a595f |
+| Text, buttons, showroom sections | graphite.900 | #14181B |
+| Page | steel.50 (enamel) | #F1F3F2 |
+| Raised card | white | #FFFFFF |
+| Sunken surface | steel.100 | #E6EAEA |
+| Lines | steel.300 (brushed steel) | #C9D0D4 |
+| Form borders, strong lines | steel.500 | #78858D |
+| Secondary text | steel.600 (steel shade) | #5E6A72 |
+| On, light surfaces | firouzeh.700 | #0B6E69 |
+| On, dark surfaces and glow | firouzeh.500 | #19B3A6 |
+| Flame tip | ember.500 | #FF7A3D |
+| Warning, error text | signal.warn, signal.bad | #8A5A10, #A32B2B |
 
-Use copper for one primary action per view. Never use copper-600 as small text on cream (use copper-700).
+Finish swatches (matte graphite, gloss white, ivory, sage, sand, navy) are product data, not brand colour. They only appear on the hero cabinets, the finish picker and product filters.
+
+Proportion: about 90 percent neutral surfaces, 8 percent graphite, under 2 percent firouzeh at any moment.
 
 ## Type
-- Display: Lalezar (SIL OFL, `public/fonts/Lalezar-Arabic.woff2`), only for h1, h2, the wordmark and big numerals.
-- Text: Vazirmatn variable (SIL OFL), 800 for h3 and labels, 400 to 700 elsewhere.
-- Both self-hosted, preloaded, `font-display: swap`. No third-party requests.
+- **Estedad** (SIL OFL, variable 100 to 900): headings only (title-s to hero), weights 700 to 900. Subset to Persian, Latin, digits, punctuation: 25 KB.
+- **Vazirmatn** (SIL OFL, variable): body, UI, prices, tables, all numbers. Subset: 58 KB. Latin text and digits come from Vazirmatn.
+- Total fonts about 83 KB (gate 140 KB). Self-hosted, preloaded, `font-display: swap`, with a fallback adjusted to Vazirmatn metrics so swapping does not shift layout (done in R12).
+- Persian body is 16 to 18 px, line-height 1.9, line length at most 62 characters. Never justify. Headlines use `text-wrap: balance` and never colour one word.
+- Prices and dimensions use **Vazirmatn** with tabular figures, not the display face (the Persian zero is a dot and reads as "ooo" at display sizes).
+- Numbers and dimensions inside Persian text are isolated (`<bdi>`) so "۶۰ × ۵۰ × ۲۰" never reorders.
+- Scale: caption, body, body-strong, lead, title-s, title-m, title-l, display, hero, price (see tokens).
 
-## Motion language
-Draw (lines are drawn like a plan), rise (sections ease up on scroll), respond (hover and press). Transform and opacity only, runs once, never loops, and all of it is off under `prefers-reduced-motion`.
+## Logo
+- Mark: a cooker knob. Graphite disc, a row of tick dots, a turquoise arc and a pale indicator. Off position at the lower left, on position at the upper right.
+- Wordmark: outlined from Estedad Black (900), generated by `design-system/make-wordmark.py`. Regenerate when the real name arrives.
+- Files: `logo-on-light.svg`, `logo-on-dark.svg`, `logo-mark.svg`, `favicon.svg` (ticks dropped, thicker strokes).
+- Clear space: at least the knob's radius on every side. Minimum mark 16 px, minimum lockup height 32 px.
+- Motion: once per visit the indicator turns from off to on in 600 ms and the arc draws. Never loops. Static under reduced motion.
+- Misuse: turquoise wordmark, a drop shadow on the lockup, stretching, recolouring the knob.
 
-## Where to see it
-`/brand` (noindex, not in the sitemap) shows the logo, palette with measured contrast, type and motion notes.
+## Shape, space, depth
+- Four-pixel base spacing scale (4 to 128).
+- Radius with meaning: knob (fully round), panel and field (6 px, a cabinet door), dialog (16 px).
+- Depth is rare: `lift`, `overlay`, and `glow-on` (reserved for on states).
+- 12-column grid, 1280 px content width, 16 px gutters on mobile and 24 px on desktop. Right-aligned (RTL) throughout, logical CSS properties only.
+
+## Icons
+Fifteen appliance icons on a 24 px grid with a 2 px stroke and round caps: sink, hood, oven, cooktop, faucet, cabinet hardware, MDF sheets, delivery, warranty, installation, weight, phone, search, request list, compare. Each has an off state and a live state drawn in firouzeh (water runs, light cone, lamp, flame ring, door swing, and so on). The sprite is `design-system/icons.svg`; the board shows them all.
 
 ## Open items
-- Real store name and, if one exists, the existing logo or signage colours (the brand should follow it where sensible).
-- Real photography replaces the drawn product illustrations (they are labelled "تصویر نمونه").
+- Real shop name and logo (placeholder is in use).
+- Real finish list (sample finishes in use).
+- Real photography (see `imagery.md`).

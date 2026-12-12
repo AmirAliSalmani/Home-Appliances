@@ -43,6 +43,8 @@ export interface Product {
   specs: SpecRow[];
   /** Image paths under /public, first one is the main image. Empty -> neutral placeholder. */
   images: string[];
+  /** Slugs of products usually bought with this one (a sink with its faucet, a hood with its cooktop). Set by hand. */
+  pairsWith?: string[];
   /** Marks demo data. Real data must set this to false. */
   isSample: boolean;
 }

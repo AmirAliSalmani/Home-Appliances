@@ -1,0 +1,47 @@
+@layer components {
+  .ds-tooltip {
+    position: relative;
+    display: inline-flex;
+  }
+
+  .ds-tooltip__bubble {
+    position: absolute;
+    inset-block-end: calc(100% + var(--ds-space-2));
+    inset-inline-start: 50%;
+    z-index: 50;
+    inline-size: max-content;
+    max-inline-size: 16rem;
+    padding-block: var(--ds-space-2);
+    padding-inline: var(--ds-space-3);
+    color: var(--ds-text-on-inverse);
+    font-size: var(--ds-text-caption-size);
+    line-height: var(--ds-text-caption-line);
+    background: var(--ds-surface-inverse);
+    border-radius: var(--ds-radius-field);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(-50%) translateY(0.25rem);
+    transition:
+      opacity var(--ds-dur-state) var(--ds-ease-out),
+      transform var(--ds-dur-state) var(--ds-ease-out),
+      visibility 0s linear var(--ds-dur-state);
+    pointer-events: none;
+  }
+
+  :dir(rtl) .ds-tooltip__bubble { transform: translateX(50%) translateY(0.25rem); }
+
+  .ds-tooltip:is(:hover, :focus-within) .ds-tooltip__bubble,
+  .ds-tooltip[data-ds-state="open"] .ds-tooltip__bubble {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%);
+    transition-delay: 0s;
+  }
+
+  :dir(rtl) .ds-tooltip:is(:hover, :focus-within) .ds-tooltip__bubble,
+  :dir(rtl) .ds-tooltip[data-ds-state="open"] .ds-tooltip__bubble { transform: translateX(50%); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ds-tooltip__bubble { transition: none; }
+  }
+}

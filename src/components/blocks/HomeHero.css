@@ -1,0 +1,82 @@
+@layer components {
+  .ds-hero {
+    display: grid;
+    gap: var(--ds-space-5);
+    padding-block: var(--ds-space-4) var(--ds-space-5);
+    color: var(--ds-text-on-inverse);
+    background: var(--ds-surface-inverse);
+  }
+
+  .ds-hero__title {
+    max-inline-size: var(--ds-measure-headline);
+    margin: 0;
+    color: var(--ds-text-on-inverse);
+    font-family: var(--ds-font-display);
+    font-size: var(--ds-text-display-size);
+    font-weight: var(--ds-text-hero-weight);
+    line-height: var(--ds-text-display-line);
+  }
+
+  .ds-hero__intro { display: grid; gap: var(--ds-space-4); justify-items: start; }
+
+  .ds-hero__lead {
+    max-inline-size: var(--ds-measure-narrow);
+    margin: 0;
+    color: var(--ds-text-secondary-on-inverse);
+    font-size: var(--ds-text-lead-size);
+    line-height: var(--ds-text-lead-line);
+  }
+
+  .ds-hero__actions { display: flex; flex-wrap: wrap; gap: var(--ds-space-3); }
+
+  .ds-hero__hint { margin: 0; color: var(--ds-text-secondary-on-inverse); font-size: var(--ds-text-caption-size); }
+
+  .ds-hero__rail,
+  .ds-hero__region { min-inline-size: 0; }
+
+  .ds-hero .ds-kitchen {
+    grid-template-areas: "heading" "stage" "region";
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--ds-space-3);
+  }
+
+  .ds-hero__heading { grid-area: heading; }
+  .ds-hero .ds-kitchen__stage { grid-area: stage; }
+  .ds-hero__region { grid-area: region; }
+
+  /* Below desktop the intro shrinks to its one-line hint, so headline, kitchen and picker share the first screen. */
+  .ds-hero__lead,
+  .ds-hero__actions { display: none; }
+
+  @media (width >= 64rem) {
+    .ds-hero__lead { display: revert; }
+    .ds-hero__actions { display: flex; }
+
+    /* The header is transparent over the hero on large screens, so the hero slides up behind it and fills the screen. */
+    .ds-hero {
+      grid-template-rows: 1fr auto;
+      min-block-size: calc(100svh - 2.75rem);
+      padding-block: calc(4.5rem + var(--ds-space-5)) var(--ds-space-6);
+      margin-block-start: -4.5rem;
+    }
+
+    /* The kitchen is the centrepiece: shown whole at its own proportions, as large as the screen's height allows. */
+    .ds-hero .ds-kitchen {
+      grid-template: "stage heading" auto "stage region" auto / 8fr 5fr;
+      gap: var(--ds-space-3) var(--ds-space-8);
+      align-content: center;
+    }
+    .ds-hero__heading { align-self: end; }
+    .ds-hero__region { align-self: start; }
+
+    .ds-hero .ds-kitchen__stage {
+      inline-size: min(100%, calc((100svh - 21rem) * 900 / 640));
+      place-self: center;
+    }
+  }
+
+  /* Short screens: give the picker priority over the intro text. */
+  @media (height < 50rem) {
+    .ds-hero__lead { display: none; }
+  }
+}

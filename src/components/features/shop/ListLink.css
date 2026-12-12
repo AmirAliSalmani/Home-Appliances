@@ -1,0 +1,36 @@
+@layer components {
+  .ds-listlink {
+    position: relative;
+    display: inline-flex;
+    gap: var(--ds-space-2);
+    align-items: center;
+    min-block-size: 2.75rem;
+    padding-inline: var(--ds-space-3);
+    color: inherit;
+    font-weight: 500;
+    text-decoration: none;
+    border-radius: var(--ds-radius-knob);
+  }
+
+  .ds-listlink:is(:hover, [data-ds-state="hover"]) { background: color-mix(in srgb, currentcolor 10%, transparent); }
+
+  .ds-listlink__badge {
+    display: grid;
+    place-items: center;
+    min-inline-size: 1.25rem;
+    block-size: 1.25rem;
+    padding-inline: var(--ds-space-1);
+    color: var(--ds-action-primary-text);
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+    background: var(--ds-action-primary-bg);
+    border-radius: 0.625rem;
+    animation: ds-badge-pop var(--ds-dur-state) var(--ds-ease-out);
+  }
+
+  @keyframes ds-badge-pop { from { transform: scale(0.6); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ds-listlink__badge { animation: none; }
+  }
+}

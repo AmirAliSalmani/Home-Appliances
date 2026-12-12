@@ -1,0 +1,28 @@
+@layer components {
+  .ds-visual {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: radial-gradient(110% 90% at 50% 15%, var(--ds-surface-raised) 0%, var(--ds-color-steel-100) 62%, var(--ds-color-steel-200) 100%);
+  }
+
+  .ds-visual__img { object-fit: contain; }
+  .ds-visual--placeholder { display: grid; place-items: center; color: var(--ds-text-secondary); }
+
+  .ds-visual__illustration {
+    inline-size: 84%;
+    block-size: auto;
+    filter: drop-shadow(0 0.9rem 0.9rem color-mix(in srgb, var(--ds-color-graphite-950) 12%, transparent));
+  }
+
+  .ds-visual__tag {
+    position: absolute;
+    inset-block-end: 0.6rem;
+    inset-inline-start: 0.7rem;
+    padding-inline: 0.5rem;
+    color: var(--ds-text-secondary);
+    font-size: 0.75rem;
+    background: color-mix(in srgb, var(--ds-surface-raised) 85%, transparent);
+    border-radius: 99px;
+  }
+}

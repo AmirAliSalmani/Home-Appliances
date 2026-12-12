@@ -1,0 +1,174 @@
+@layer components {
+  .ds-kitchen__svg {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  /* ----- Still scene: only what takes interface colours. Materials and food are coloured in the markup (kitchen/palette.ts). ----- */
+  .ds-kitchen__edge { fill: none; stroke: var(--ds-color-steel-50); stroke-opacity: 0.35; stroke-width: 1; }
+  .ds-kitchen__slots { fill: none; stroke: var(--ds-color-graphite-800); stroke-opacity: 0.55; stroke-width: 1.5; stroke-dasharray: 5 3; }
+  .ds-kitchen__hoodlight { fill: var(--ds-color-steel-300); }
+  .ds-kitchen__grille { fill: var(--ds-color-graphite-900); stroke: var(--ds-color-steel-500); stroke-width: 1.5; }
+  .ds-kitchen__fan ellipse { fill: var(--ds-color-steel-500); }
+  .ds-kitchen__fan { transform-origin: 450px 222px; transform-box: view-box; }
+  .ds-kitchen[data-hood="on"] .ds-kitchen__hoodlight { fill: var(--ds-color-firouzeh-300); }
+
+  .ds-kitchen__basin { fill: var(--ds-color-steel-500); stroke: var(--ds-color-steel-600); stroke-width: 2; }
+  .ds-kitchen__basin-in { stroke: var(--ds-color-graphite-900); stroke-opacity: 0.5; stroke-width: 1; }
+  .ds-kitchen__drain { fill: var(--ds-color-graphite-900); }
+  .ds-kitchen__aerator { fill: var(--ds-color-steel-500); }
+  .ds-kitchen__lever { fill: none; stroke: var(--ds-color-steel-300); stroke-linecap: round; stroke-width: 4.5; }
+
+  .ds-kitchen__tap,
+  .ds-kitchen__tap-shine {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .ds-kitchen__tap { stroke: var(--ds-color-steel-200); stroke-width: 7; }
+  .ds-kitchen__tap-shine { stroke: var(--ds-color-steel-50); stroke-width: 1.8; opacity: 0.8; }
+  .ds-kitchen__tap-base { fill: var(--ds-color-steel-300); stroke: var(--ds-color-steel-600); stroke-width: 1.5; }
+
+  .ds-kitchen__grate { fill: none; stroke: var(--ds-color-graphite-600); stroke-linecap: round; stroke-width: 2.4; }
+
+  .ds-kitchen__knob-cap { fill: var(--ds-color-steel-200); stroke: var(--ds-color-steel-600); stroke-width: 1.5; }
+  .ds-kitchen__knob path { stroke: var(--ds-color-graphite-900); stroke-linecap: round; stroke-width: 2; }
+
+  .ds-kitchen__glass { fill-opacity: 0.8; stroke: var(--ds-color-graphite-600); stroke-width: 2; }
+  .ds-kitchen__glint { fill: var(--ds-color-steel-50); opacity: 0.07; }
+  .ds-kitchen__ovenhandle { stroke: var(--ds-color-steel-600); stroke-width: 1; }
+  .ds-kitchen__lamp-room { fill: var(--ds-color-graphite-900); }
+  .ds-kitchen__rack { fill: none; stroke: var(--ds-color-steel-600); stroke-width: 2; opacity: 0.8; }
+  .ds-kitchen__display { fill: var(--ds-color-graphite-900); }
+  .ds-kitchen[data-oven="on"] .ds-kitchen__display { fill: var(--ds-color-firouzeh-300); }
+
+  .ds-kitchen__ao,
+  .ds-kitchen__reflect,
+  .ds-kitchen__tile-gloss { pointer-events: none; }
+
+  /* ----- Off states (everything that lights is hidden until switched on) ----- */
+  .ds-kitchen__cone,
+  .ds-kitchen__lamp,
+  .ds-kitchen__lamp-glow,
+  .ds-kitchen__flame-glow,
+  .ds-kitchen__pool,
+  .ds-kitchen__water,
+  .ds-kitchen__ripples { opacity: 0; }
+
+  .ds-kitchen__cone,
+  .ds-kitchen__lamp,
+  .ds-kitchen__lamp-glow,
+  .ds-kitchen__flame-glow,
+  .ds-kitchen__pool { transition: opacity 420ms var(--ds-ease-out); }
+
+  .ds-kitchen__flame {
+    opacity: 0;
+    transform: scaleY(0);
+    transition: transform var(--ds-dur-ignite) var(--ds-ease-ignite), opacity var(--ds-dur-state) var(--ds-ease-out);
+  }
+
+  .ds-kitchen__flame-core { fill: var(--ds-color-firouzeh-300); }
+  .ds-kitchen__flame-tip { fill: var(--ds-color-ember-500); }
+
+  .ds-kitchen__water {
+    fill: none;
+    stroke: var(--ds-color-steel-50);
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    stroke-linecap: round;
+    stroke-width: 2.6;
+  }
+
+  .ds-kitchen__ripples ellipse { fill: none; stroke: var(--ds-color-steel-50); stroke-width: 1.2; transform-box: fill-box; transform-origin: center; }
+
+  .ds-kitchen__door { transform-origin: 450px 596px; transition: transform 500ms var(--ds-ease-out); }
+
+  .ds-kitchen__knob { transition: transform var(--ds-dur-ignite) var(--ds-ease-ignite); }
+
+  .ds-kitchen__hints circle { fill: none; stroke: var(--ds-color-firouzeh-300); stroke-width: 2; opacity: 0; }
+
+  .ds-kitchen__item { cursor: pointer; outline: none; }
+  .ds-kitchen__hit { fill: transparent; }
+
+  /* Outline: faint on hover, solid when selected or focused. The cabinets' doors and handles share one style. */
+  .ds-kitchen__outline {
+    fill: none;
+    stroke: var(--ds-color-firouzeh-300);
+    stroke-linejoin: round;
+    stroke-width: 3;
+    opacity: 0;
+    transition: opacity var(--ds-dur-state) var(--ds-ease-out);
+  }
+
+  .ds-kitchen__item:hover .ds-kitchen__outline { opacity: 0.55; }
+
+  .ds-kitchen__item:focus-visible .ds-kitchen__outline,
+  .ds-kitchen[data-active="hoods"] [data-hit="hoods"] .ds-kitchen__outline,
+  .ds-kitchen[data-active="sinks"] [data-hit="sinks"] .ds-kitchen__outline,
+  .ds-kitchen[data-active="faucets"] [data-hit="faucets"] .ds-kitchen__outline,
+  .ds-kitchen[data-active="cooktops"] [data-hit="cooktops"] .ds-kitchen__outline,
+  .ds-kitchen[data-active="ovens"] [data-hit="ovens"] .ds-kitchen__outline,
+  .ds-kitchen[data-active="hardware"] [data-hit="hardware"] .ds-kitchen__outline,
+  .ds-kitchen[data-active="mdf"] [data-hit="mdf"] .ds-kitchen__outline { opacity: 1; }
+
+  /* ----- On states, driven by data attributes on .ds-kitchen ----- */
+  .ds-kitchen[data-hood="on"] :is(.ds-kitchen__cone, .ds-kitchen__pool) { opacity: 1; }
+  .ds-kitchen[data-flame="on"] .ds-kitchen__flame-glow { opacity: 1; }
+  .ds-kitchen[data-hood="on"] .ds-kitchen__grille { stroke: var(--ds-color-firouzeh-300); }
+
+  .ds-kitchen[data-flame="on"] .ds-kitchen__flame { opacity: 1; transform: scaleY(1); transition-delay: calc(var(--i) * 35ms); }
+  .ds-kitchen[data-flame="on"] .ds-kitchen__knob[data-lit] { transform: rotate(90deg); }
+  .ds-kitchen[data-flame="on"] .ds-kitchen__knob[data-lit] .ds-kitchen__knob-cap { stroke: var(--ds-color-firouzeh-500); }
+
+  .ds-kitchen[data-tap="on"] .ds-kitchen__ripples { opacity: 1; transition: opacity 300ms var(--ds-ease-out) 380ms; }
+
+  .ds-kitchen[data-oven="on"] .ds-kitchen__lamp,
+  .ds-kitchen[data-oven="on"] .ds-kitchen__lamp-glow { opacity: 1; }
+  .ds-kitchen[data-oven="on"] .ds-kitchen__door { transform: scaleY(0.9); }
+
+
+  @keyframes ds-kitchen-spin { to { transform: rotate(360deg); } }
+
+  @keyframes ds-kitchen-flicker {
+    0%, 100% { transform: scale(1, 1); }
+    50% { transform: scale(1.08, 0.88); }
+  }
+
+  @keyframes ds-kitchen-draw {
+    from { opacity: 1; stroke-dashoffset: 1; }
+    to { opacity: 1; stroke-dashoffset: 0; }
+  }
+
+  @keyframes ds-kitchen-ripple {
+    from { opacity: 0.9; transform: scale(0.3); }
+    to { opacity: 0; transform: scale(2.2); }
+  }
+
+  @keyframes ds-kitchen-hint {
+    0% { opacity: 0.9; transform: scale(0.5); }
+    70%, 100% { opacity: 0; transform: scale(1.6); }
+  }
+
+  /* Loops and travelling motion run only when motion is allowed. With reduced motion the scene still shows
+     what each switch does (flames appear, the light comes on, water is drawn) but nothing moves. */
+  @media (prefers-reduced-motion: no-preference) {
+    .ds-kitchen[data-hood="on"] .ds-kitchen__fan { animation: ds-kitchen-spin 1.6s linear infinite; }
+    .ds-kitchen[data-flame="on"] .ds-kitchen__flicker { animation: ds-kitchen-flicker 900ms ease-in-out infinite; animation-delay: calc(var(--i) * -170ms); }
+    .ds-kitchen[data-tap="on"] .ds-kitchen__water { animation: ds-kitchen-draw 420ms var(--ds-ease-out) forwards; }
+    .ds-kitchen[data-tap="on"] .ds-kitchen__ripples ellipse { animation: ds-kitchen-ripple 1.1s var(--ds-ease-out) 400ms infinite; }
+    .ds-kitchen[data-tap="on"] .ds-kitchen__ripples ellipse + ellipse { animation-delay: 950ms; }
+
+    /* Breathing dots show where to touch, until the first interaction. */
+    .ds-kitchen:not([data-touched]) .ds-kitchen__hints circle { animation: ds-kitchen-hint 2.6s var(--ds-ease-out) infinite; }
+  }
+
+  .ds-kitchen[data-tap="on"] .ds-kitchen__water { opacity: 1; stroke-dashoffset: 0; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ds-kitchen__flame,
+    .ds-kitchen__door,
+    .ds-kitchen__knob { transition: none; }
+  }
+}

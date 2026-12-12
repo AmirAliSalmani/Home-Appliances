@@ -5,7 +5,9 @@
  * only this file changes: swap `source` for a database or spreadsheet-backed implementation
  * that satisfies `CatalogSource`. Pages and components do not change.
  */
-import { categories, products } from "@/data/sample-catalog";
+import generated from "@/data/catalog.generated.json";
+import { categories, products as sampleProducts } from "@/data/sample-catalog";
+import { fuzzyMatches } from "@/lib/fuzzy";
 import { searchKey } from "@/lib/persian";
 import type { Category, Product, ProductQuery } from "./types";
 
@@ -13,6 +15,9 @@ export interface CatalogSource {
   categories(): Category[];
   products(): Product[];
 }
+
+/** The imported catalogue replaces the sample one as soon as it has any products. */
+const products: Product[] = (generated.products as Product[]).length > 0 ? (generated.products as Product[]) : sampleProducts;
 
 const source: CatalogSource = {
   categories: () => categories,
@@ -55,10 +60,9 @@ export function queryProducts(query: ProductQuery = {}): Product[] {
     if (brand && p.brand !== brand) return false;
     if (availability && p.availability !== availability) return false;
     if (needle) {
-      const haystack = searchKey(
-        [p.name, p.brand, p.sku, p.summary, ...p.features, ...p.specs.map((s) => s.value)].join(" "),
-      );
-      if (!haystack.includes(needle)) return false;
+      const text = [p.name, p.brand, p.sku, p.summary, ...p.features, ...p.specs.map((s) => s.value)].join(" ");
+      // Exact first (cheap and precise), then tolerant of a typo or a missing half-space.
+      if (!searchKey(text).includes(needle) && !fuzzyMatches(query.text ?? "", text)) return false;
     }
     return true;
   });
@@ -74,6 +78,19 @@ export function queryProducts(query: ProductQuery = {}): Product[] {
     });
   }
   return result;
+}
+
+/** Products set by hand as usual companions of this one, in the order given, skipping any that no longer exist. */
+export function pairedProducts(product: Product): Product[] {
+  return (product.pairsWith ?? []).map(getProduct).filter((p): p is Product => Boolean(p));
+}
+
+/** In-stock products of the same category, for when this one cannot be bought now. */
+export function alternativesTo(product: Product, limit = 3): Product[] {
+  return source
+    .products()
+    .filter((p) => p.categorySlug === product.categorySlug && p.slug !== product.slug && p.availability === "in-stock")
+    .slice(0, limit);
 }
 
 export function relatedProducts(product: Product, limit = 4): Product[] {

@@ -5,6 +5,9 @@ export function absoluteUrl(path: string): string {
   return `${site.url}${path.startsWith("/") ? path : `/${path}`}`;
 }
 
+/** The social card used when a page has no picture of its own. Pages that set their own `openGraph` must repeat it, because Next replaces the parent's value whole. */
+export const defaultOgImages = [{ url: "/og-default.png", width: 1200, height: 630, alt: site.name }];
+
 export interface Crumb {
   name: string;
   path: string;
@@ -60,13 +63,50 @@ export function productJsonLd(product: Product, categoryName: string) {
   return data;
 }
 
+/** schema.org day names for the shop's open days, from the opening rule (JavaScript numbering, 0 = Sunday). */
+const DAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"] as const;
+
+const hh = (h: number) => `${String(Math.floor(h)).padStart(2, "0")}:${String(Math.round((h % 1) * 60)).padStart(2, "0")}`;
+
+/**
+ * The shop as a local business. Phone, address and hours are included only once the owner has confirmed them
+ * (`site.contact.confirmed`), because wrong contact details in search results are worse than none.
+ */
 export function storeJsonLd() {
-  return {
+  const base: Record<string, unknown> = {
     "@context": "https://schema.org",
-    "@type": "HomeAndConstructionBusiness",
+    "@type": "HomeGoodsStore",
     name: site.name,
     url: site.url,
+    description: site.tagline,
+    areaServed: { "@type": "Country", name: "ایران" },
+  };
+  if (!site.contact.confirmed) return base;
+  const rule = site.contact.openingRule;
+  return {
+    ...base,
     telephone: site.contact.phoneHref,
     address: { "@type": "PostalAddress", streetAddress: site.contact.address, addressCountry: "IR" },
+    openingHoursSpecification: {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: DAY_NAMES.filter((_, i) => !(rule.closedDays as readonly number[]).includes(i)),
+      opens: hh(rule.opensAt),
+      closes: hh(rule.closesAt),
+    },
+  };
+}
+
+/** The products on a listing page, so search engines see the list as a list. */
+export function itemListJsonLd(name: string, products: Pick<Product, "slug" | "name">[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name,
+    itemListElement: products.map((p, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: p.name,
+      url: absoluteUrl(`/product/${p.slug}`),
+    })),
   };
 }

@@ -1,0 +1,38 @@
+@layer components {
+  .ds-notice {
+    --ds-notice-tone: var(--ds-on-light);
+
+    display: flex;
+    gap: var(--ds-space-3);
+    padding: var(--ds-space-4);
+    color: var(--ds-text-primary);
+    background: var(--ds-surface-raised);
+    border: var(--ds-border-default) solid var(--ds-color-steel-300);
+    border-inline-start: 0.25rem solid var(--ds-notice-tone);
+    border-radius: var(--ds-radius-field);
+  }
+
+  .ds-notice--success { --ds-notice-tone: var(--ds-on-light); }
+  .ds-notice--warning { --ds-notice-tone: var(--ds-color-signal-warn); }
+  .ds-notice--error { --ds-notice-tone: var(--ds-color-signal-bad); }
+  .ds-notice--info { --ds-notice-tone: var(--ds-color-steel-600); }
+
+  .ds-notice__icon {
+    flex: none;
+    margin-block-start: 0.125rem;
+    color: var(--ds-notice-tone);
+  }
+
+  .ds-notice__title {
+    margin: 0;
+    font-size: var(--ds-text-body-strong-size);
+    font-weight: var(--ds-text-body-strong-weight);
+    line-height: var(--ds-text-body-strong-line);
+  }
+
+  .ds-notice__text {
+    color: var(--ds-text-secondary);
+    font-size: var(--ds-text-body-size);
+    line-height: var(--ds-text-body-line);
+  }
+}

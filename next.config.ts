@@ -8,6 +8,16 @@ import type { NextConfig } from "next";
  */
 const nextConfig: NextConfig = {
   output: "standalone",
+  // Lets CI build a second, indexable copy (DEMO_MODE=false) for Lighthouse next to the demo build used by e2e tests.
+  distDir: process.env.NEXT_DIST_DIR || ".next",
+  // Image pipeline decision (docs/images.md): local files only, modern formats first, long-lived cache.
+  images: {
+    formats: ["image/avif", "image/webp"],
+    deviceSizes: [360, 414, 640, 768, 1024, 1280, 1600],
+    imageSizes: [64, 128, 256, 384],
+    qualities: [70, 82],
+    minimumCacheTTL: 31_536_000,
+  },
   poweredByHeader: false,
   reactStrictMode: true,
   async headers() {
